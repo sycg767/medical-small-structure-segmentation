@@ -1,0 +1,44 @@
+{
+  "spec_version": "1.3",
+  "model_id": "medsam",
+  "task_id": "chase_db1",
+  "checkpoint_path": "checkpoints/medsam/shared/medsam_vit_b.pth",
+  "checkpoint_sha256": "34b34b78c1d18cb8c6bf84cf9c00e135d6d6c965699f3c0e31ef1bc9dcb5be74",
+  "source": "https://zenodo.org/records/10689643",
+  "preprocess": "RGB uint8; cubic resize with antialiasing to 1024x1024; per-image min-max normalization",
+  "input_size_or_patch": 1024,
+  "threshold": 0.5,
+  "postprocess": "Bilinear resize of probabilities to original HxW; threshold then per-box union",
+  "prompt_strategy": {
+    "region": "retinal_field",
+    "field_min_intensity": 20,
+    "min_dynamic_range": 8,
+    "columns": 2,
+    "rows": 2,
+    "overlap": 0.12,
+    "strategy_id": "retinal_quadrants",
+    "source": "auto",
+    "protocol": "image_only_boxes_v1",
+    "selection_split_sha256": "5661c87da511c07cf0392af0e11d9700ce5d1e024a6c3d67aa5a355de4ef4103",
+    "selection_rule": "max gt_positive patient-macro Dice; ties by all patient-macro Dice",
+    "validation_pilot": "all images of the frozen validation split",
+    "validation_runs": {
+      "retinal_quadrants": {
+        "run_id": "C_medsam_chase_db1_val_retinal_quadrants_001",
+        "n_images": 4,
+        "dice_gt_positive_and_all": [
+          0.14143396302597752,
+          0.14143396302597752
+        ]
+      },
+      "retinal_grid_3x3": {
+        "run_id": "C_medsam_chase_db1_val_retinal_grid_3x3_001",
+        "n_images": 4,
+        "dice_gt_positive_and_all": [
+          0.13641099417193953,
+          0.13641099417193953
+        ]
+      }
+    }
+  }
+}

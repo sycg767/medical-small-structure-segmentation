@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>微小结构分割</title>
+<style>
+  :root { color-scheme: dark; font: 15px/1.55 system-ui, sans-serif; background: #10181d; color: #edf4f4; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 1440px; padding: clamp(16px, 3vw, 42px); }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(1.55rem, 3vw, 2.45rem); letter-spacing: -.04em; }
+  h2 { font-size: 1rem; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+  #device { color: #9ee3cb; font: 14px monospace; }
+  main { display: grid; gap: 16px; grid-template-columns: minmax(235px, 278px) minmax(0, 1fr); }
+  aside, article, figure { border: 1px solid #35464e; background: #18252b; border-radius: 12px; }
+  aside, article { padding: 16px; }
+  aside { display: flex; flex-direction: column; gap: 15px; align-self: start; }
+  label { display: grid; gap: 5px; }
+  select, input, button, a { font: inherit; }
+  select, input[type=file], button, a { min-width: 0; }
+  select, input[type=file], button, a[download] { border: 1px solid #527078; border-radius: 7px; background: #22333b; color: inherit; padding: 7px; }
+  input[type=file] { width: 100%; }
+  input[type=range] { accent-color: #83e8be; }
+  button, a[download] { cursor: pointer; }
+  button:disabled { cursor: default; opacity: .55; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, canvas:focus-visible { outline: 2px solid #83e8be; outline-offset: 2px; }
+  #run { color: #09221c; background: #83e8be; border-color: #83e8be; font-weight: 700; }
+  #status { color: #bfd4d8; min-height: 1.5em; overflow-wrap: anywhere; }
+  #status[data-error=true] { color: #ffb5aa; }
+  .subtle { color: #b1c2c8; font-size: .89rem; }
+  .workspace { display: grid; gap: 16px; min-width: 0; }
+  .views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  figure { margin: 0; min-width: 0; overflow: hidden; }
+  figcaption { padding: 9px 12px; border-bottom: 1px solid #35464e; }
+  .viewport { display: grid; place-items: center; min-height: 150px; background: #0a1013; }
+  canvas { display: block; width: 100%; height: auto; touch-action: none; }
+  #source[data-boxes=true] { cursor: crosshair; }
+  [hidden] { display: none !important; }
+  .buttons { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  dl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+  dd { margin: 0; font-variant-numeric: tabular-nums; }
+  a[download] { text-decoration: none; }
+  #mock { color: #ffdc90; }
+  @media(max-width:900px) { .views { grid-template-columns: 1fr; } }
+  @media(max-width:620px) { main { grid-template-columns: 1fr; } }
+</style>
+<header><h1>微小结构分割</h1><span id="device"></span></header>
+<main>
+  <aside aria-label="分割设置">
+    <label>任务<select id="task"></select></label>
+    <label>模型<select id="model"></select></label>
+    <label>原图<input id="image-file" type="file" accept=".png,.jpg,.jpeg,.tif,.tiff"></label>
+    <label>真实标注（可选）<input id="gt-file" type="file" accept=".png,.tif,.tiff"></label>
+    <section id="box-controls" hidden>
+      <p class="subtle">在原图上拖动添加矩形，或输入原图坐标。</p>
+      <label>坐标 x0,y0,x1,y1<input id="box-input" type="text" inputmode="text" placeholder="40,60,180,230"></label>
+      <div class="buttons"><button id="add" type="button">添加框</button><button id="clear" type="button">清除框</button></div>
+      <output id="box-count" class="subtle">0 个框</output>
+    </section>
+    <button id="run" type="button" disabled>开始分割</button>
+    <p id="status" role="status" aria-live="polite">选择任务和原图。</p>
+  </aside>
+  <section class="workspace" aria-label="图像和结果">
+    <div class="views">
+      <figure><figcaption>原图</figcaption><div class="viewport"><canvas id="source" hidden aria-label="原图和提示框"></canvas></div></figure>
+      <figure><figcaption>分割掩膜</figcaption><div class="viewport"><canvas id="mask" hidden aria-label="二值掩膜"></canvas></div></figure>
+      <figure><figcaption>叠加结果</figcaption><div class="viewport"><canvas id="overlay" hidden aria-label="图像与掩膜叠加"></canvas></div></figure>
+    </div>
+    <article>
+      <label>叠加透明度<input id="opacity" type="range" min="0" max="100" value="45"></label>
+      <p id="mock" hidden>开发 Mock · 模拟输出</p>
+      <h2>分割指标</h2>
+      <p id="metrics-empty" class="subtle">上传真实标注后计算。</p>
+      <dl id="metrics" hidden></dl>
+      <div class="buttons" id="exports" hidden>
+        <a id="download-mask" download="mask.png">掩膜 PNG</a>
+        <a id="download-json" download="result.json">结果 JSON</a>
+        <a id="download-csv" download="result.csv">结果 CSV</a>
+      </div>
+    </article>
+  </section>
+</main>
+<script src="/app.js" defer></script>
+</html>

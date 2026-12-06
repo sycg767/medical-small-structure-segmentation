@@ -1,0 +1,16 @@
+experiment_id,kind,owner,model_id,task_id,prompt_protocol,status,result_path,all_n_images,all_n_patients,all_dice,all_iou,all_precision,all_recall,all_hd95,all_hd95_n_valid,all_hd95_coverage,gt_positive_n_images,gt_positive_n_patients,gt_positive_dice,gt_positive_iou,gt_positive_precision,gt_positive_recall,gt_positive_hd95,gt_positive_hd95_n_valid,gt_positive_hd95_coverage
+A-EXP-001,baseline,A,otsu,chase_db1,none,PENDING,,,,,,,,,,,,,,,,,,,
+A-EXP-002,baseline,A,otsu,duke_dme,none,PENDING,,,,,,,,,,,,,,,,,,,
+A-EXP-003,baseline,A,otsu,ultrasound,none,PENDING,,,,,,,,,,,,,,,,,,,
+A-EXP-004,baseline,A,adaptive_threshold,chase_db1,none,PENDING,,,,,,,,,,,,,,,,,,,
+A-EXP-005,baseline,A,adaptive_threshold,duke_dme,none,PENDING,,,,,,,,,,,,,,,,,,,
+A-EXP-006,baseline,A,adaptive_threshold,ultrasound,none,PENDING,,,,,,,,,,,,,,,,,,,
+B-EXP-001,baseline,B,unet,chase_db1,none,PENDING,,,,,,,,,,,,,,,,,,,
+B-EXP-002,baseline,B,unet,duke_dme,none,PENDING,,,,,,,,,,,,,,,,,,,
+B-EXP-003,baseline,B,unet,ultrasound,none,PENDING,,,,,,,,,,,,,,,,,,,
+B-EXP-004,baseline,B,swin_unet,chase_db1,none,PENDING,,,,,,,,,,,,,,,,,,,
+B-EXP-005,baseline,B,swin_unet,duke_dme,none,PENDING,,,,,,,,,,,,,,,,,,,
+B-EXP-006,baseline,B,swin_unet,ultrasound,none,PENDING,,,,,,,,,,,,,,,,,,,
+C-EXP-001,baseline,C,medsam,chase_db1,auto,PASS,results/member_c/C-EXP-001/summary.json,8,4,0.15517168565384776,0.08416992072854146,0.08560306559662807,0.8420341341348158,144.31002878371083,8,1.0,8,4,0.15517168565384776,0.08416992072854146,0.08560306559662807,0.8420341341348158,144.31002878371083,8,1.0
+C-EXP-002,baseline,C,medsam,duke_dme,auto,PASS,results/member_c/C-EXP-002/summary.json,22,2,0.03393058314074715,0.017497885137860283,0.01784441724916471,0.7467021808324263,417.89385194240833,16,0.7272727272727273,16,2,0.045629845247367504,0.023511689600572212,0.023936232264430535,0.7467021808324263,417.89385194240833,16,1.0
+C-EXP-003,baseline,C,medsam,ultrasound,auto,PASS,results/member_c/C-EXP-003/summary.json,813,7,0.1462803053491872,0.09137542514886035,0.09267704842952952,0.9177982323244367,130.27278892156224,325,0.3997539975399754,325,7,0.3500181262827364,0.21730661742265692,0.21969222451539264,0.9177982323244367,130.27278892156224,325,1.0

@@ -1,0 +1,26 @@
+{
+  "chase_db1": {
+    "dataset_version": "chase_db1_v1",
+    "hashes": {
+      "splits.csv": "5661c87da511c07cf0392af0e11d9700ce5d1e024a6c3d67aa5a355de4ef4103",
+      "dataset_files.sha256": "67380bde8c3364ecf9fae89cc192280bc5a05bfe9b180bf6fd037399c45dd85e",
+      "dataset_meta.json": "824441f7629dc98f2217983557c1b34c280ab52c543463c6ddc8f1befc4bc5cd"
+    }
+  },
+  "duke_dme": {
+    "dataset_version": "duke_dme_v1",
+    "hashes": {
+      "splits.csv": "a1456b78fb51a04a93cde5dbc435b9191c66196ab71e79d11e88017e108359eb",
+      "dataset_files.sha256": "f22d409b699b0f7b951b8359b7e54ba40c822de5d6d90767e1c3e2ffca802c03",
+      "dataset_meta.json": "77023e60df7f33e3ab7c6be6b4c426b0c55f48a890d2dcd6644073f81cc6ac92"
+    }
+  },
+  "ultrasound": {
+    "dataset_version": "ultrasound_v1",
+    "hashes": {
+      "dataset_meta.json": "23bed6ee12f08d42c6f840c00d449c6ffb989e448001679408fd7ca2bea45634",
+      "splits.csv": "c3c5f051950cb0f7c4460a3497f6314b7c38d1cb158675cefabb78b25da25298",
+      "dataset_files.sha256": "c0ffbeebecbc8a765716f03ae9d18625f5120876ad1ffb42680632be2c018a6c"
+    }
+  }
+}

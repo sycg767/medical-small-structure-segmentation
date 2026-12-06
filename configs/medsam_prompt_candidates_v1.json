@@ -1,0 +1,22 @@
+{
+  "chase_db1": {
+    "retinal_quadrants": {
+      "region": "retinal_field", "field_min_intensity": 20, "min_dynamic_range": 8,
+      "columns": 2, "rows": 2, "overlap": 0.12
+    },
+    "retinal_grid_3x3": {
+      "region": "retinal_field", "field_min_intensity": 20, "min_dynamic_range": 8,
+      "columns": 3, "rows": 3, "overlap": 0.10
+    }
+  },
+  "duke_dme": {
+    "oct_fixed_band": {
+      "region": "fixed", "relative_roi": [0.03, 0.19, 0.97, 0.70], "min_dynamic_range": 8,
+      "columns": 2, "rows": 1, "overlap": 0.18
+    },
+    "oct_bright_band": {
+      "region": "oct_bright_band", "profile_sigma_fraction": 0.015, "band_half_height": 0.16,
+      "min_dynamic_range": 8, "columns": 2, "rows": 1, "overlap": 0.18
+    }
+  }
+}

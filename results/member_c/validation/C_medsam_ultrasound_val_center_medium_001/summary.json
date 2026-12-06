@@ -1,0 +1,113 @@
+{
+  "hd95_unit": "px",
+  "all": {
+    "n_images": 56,
+    "n_patients": 7,
+    "n_gt_positive_images": 28,
+    "n_complete_misses": 0,
+    "n_negative_false_positives": 28,
+    "empty_cases": {
+      "both_empty": 0,
+      "gt_only": 0,
+      "pred_only": 28,
+      "both_nonempty": 28
+    },
+    "metrics": {
+      "dice": {
+        "patient_macro": 0.14903634080243472,
+        "image_macro": 0.14903634080243472,
+        "n_valid_images": 56,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "patient_macro": 0.09173798153612069,
+        "image_macro": 0.09173798153612069,
+        "n_valid_images": 56,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "patient_macro": 0.09638518997320833,
+        "image_macro": 0.09638518997320833,
+        "n_valid_images": 56,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      },
+      "recall": {
+        "patient_macro": 0.7116705499472994,
+        "image_macro": 0.7116705499472994,
+        "n_valid_images": 28,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 0.5
+      },
+      "hd95": {
+        "patient_macro": 170.2411357446681,
+        "image_macro": 170.2411357446681,
+        "n_valid_images": 28,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 0.5
+      }
+    }
+  },
+  "gt_positive": {
+    "n_images": 28,
+    "n_patients": 7,
+    "n_gt_positive_images": 28,
+    "n_complete_misses": 0,
+    "n_negative_false_positives": 0,
+    "empty_cases": {
+      "both_empty": 0,
+      "gt_only": 0,
+      "pred_only": 0,
+      "both_nonempty": 28
+    },
+    "metrics": {
+      "dice": {
+        "patient_macro": 0.29807268160486944,
+        "image_macro": 0.29807268160486944,
+        "n_valid_images": 28,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "patient_macro": 0.18347596307224137,
+        "image_macro": 0.18347596307224137,
+        "n_valid_images": 28,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "patient_macro": 0.19277037994641666,
+        "image_macro": 0.19277037994641666,
+        "n_valid_images": 28,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      },
+      "recall": {
+        "patient_macro": 0.7116705499472994,
+        "image_macro": 0.7116705499472994,
+        "n_valid_images": 28,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      },
+      "hd95": {
+        "patient_macro": 170.2411357446681,
+        "image_macro": 170.2411357446681,
+        "n_valid_images": 28,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      }
+    }
+  },
+  "strategy_id": "center_medium",
+  "split": "val",
+  "run_id": "C_medsam_ultrasound_val_center_medium_001",
+  "status": "PASS",
+  "zero_proposals": 0,
+  "mean_timing_ms": {
+    "inference_ms": 1584.0312321428526,
+    "prompt_ms": 0.1049660714897982,
+    "total_ms": 1584.1361982143424
+  }
+}

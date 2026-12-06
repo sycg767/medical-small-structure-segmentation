@@ -1,0 +1,48 @@
+{
+  "spec_version": "1.3",
+  "task_id": "ultrasound",
+  "release_status": "frozen",
+  "dataset_version": "ultrasound_v1",
+  "split_version": "ultrasound_split_v1",
+  "split_seed": 42,
+  "split_method": "Replay Phase 00 audited patient assignment; no new random split",
+  "source_url": "https://www.kaggle.com/competitions/ultrasound-nerve-segmentation/data",
+  "citation": "Morelia et al., Ultrasound Nerve Segmentation, Kaggle, 2016",
+  "license_or_terms": "Local coursework use per user confirmation in Phase 00; redistribution unverified",
+  "patient_id_rule": "official train subject prefix before underscore",
+  "label_mapping": "TIFF binary mask with nonzero foreground -> PNG 255, background -> PNG 0",
+  "image_conversion": "Grayscale uint8 TIFF to original-resolution grayscale PNG without changes; compress_level=3",
+  "encoder_versions": {
+    "pillow": "12.3.0",
+    "zlib": "1.3.1"
+  },
+  "raw_archive_sha256": "f8d89d8ce64015ea7c346b2d52f730ea622151b5e46981c913005dfc46b26a99",
+  "mapping_sha256": "b2d6e7cc8b298a1c6c0f3e1b22e20c74083f88342b4ea65d1bbfc8fe1ac82649",
+  "duplicates_sha256": "9db72c207c246d00b095ead0f592ff3fc90e491284548d0047102870c2593e36",
+  "splits_sha256": "c3c5f051950cb0f7c4460a3497f6314b7c38d1cb158675cefabb78b25da25298",
+  "dataset_files_sha256": "c0ffbeebecbc8a765716f03ae9d18625f5120876ad1ffb42680632be2c018a6c",
+  "excluded_samples_sha256": "c5c81bf75b9eaaaa275f36587037fd5cbac79b41c88e7ad1b18b9c0461d02da3",
+  "split_counts": {
+    "train": {
+      "n_samples": 3908,
+      "n_patients": 33,
+      "n_positive_samples": 1596,
+      "n_positive_patients": 33
+    },
+    "val": {
+      "n_samples": 837,
+      "n_patients": 7,
+      "n_positive_samples": 345,
+      "n_positive_patients": 7
+    },
+    "test": {
+      "n_samples": 813,
+      "n_patients": 7,
+      "n_positive_samples": 325,
+      "n_positive_patients": 7
+    }
+  },
+  "audit_report": "reports/data_audit/ultrasound.md",
+  "parent_candidate_sha256": "c6621c3b8bbe3fb877330aef29903cc42153e099f136f59fa53d0eccf9afd953",
+  "team_confirmation": "2026-12-06：成员 C 在当前聊天确认小组核准并要求执行"
+}

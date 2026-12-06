@@ -1,0 +1,4 @@
+-r training.txt
+scikit-image==0.26.0
+matplotlib==3.11.1
+segment-anything @ https://codeload.github.com/facebookresearch/segment-anything/zip/6fdee8f2727f4506cfbbe553e23b895e27956588a#sha256=5ea74a4eb6b427494522b6a2bea54f3c686bea4c1544d7865d9b332b1c72234c

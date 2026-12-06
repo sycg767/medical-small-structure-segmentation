@@ -1,0 +1,113 @@
+{
+  "hd95_unit": "px",
+  "all": {
+    "n_images": 22,
+    "n_patients": 2,
+    "n_gt_positive_images": 15,
+    "n_complete_misses": 0,
+    "n_negative_false_positives": 7,
+    "empty_cases": {
+      "both_empty": 0,
+      "gt_only": 0,
+      "pred_only": 7,
+      "both_nonempty": 15
+    },
+    "metrics": {
+      "dice": {
+        "patient_macro": 0.0554589929769123,
+        "image_macro": 0.0554589929769123,
+        "n_valid_images": 22,
+        "n_valid_patients": 2,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "patient_macro": 0.030176509945035887,
+        "image_macro": 0.03017650994503589,
+        "n_valid_images": 22,
+        "n_valid_patients": 2,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "patient_macro": 0.03019015618827389,
+        "image_macro": 0.03019015618827389,
+        "n_valid_images": 22,
+        "n_valid_patients": 2,
+        "valid_image_fraction": 1.0
+      },
+      "recall": {
+        "patient_macro": 0.9594971500496376,
+        "image_macro": 0.9500118845957867,
+        "n_valid_images": 15,
+        "n_valid_patients": 2,
+        "valid_image_fraction": 0.6818181818181818
+      },
+      "hd95": {
+        "patient_macro": 274.97861928925226,
+        "image_macro": 258.5874927127273,
+        "n_valid_images": 15,
+        "n_valid_patients": 2,
+        "valid_image_fraction": 0.6818181818181818
+      }
+    }
+  },
+  "gt_positive": {
+    "n_images": 15,
+    "n_patients": 2,
+    "n_gt_positive_images": 15,
+    "n_complete_misses": 0,
+    "n_negative_false_positives": 0,
+    "empty_cases": {
+      "both_empty": 0,
+      "gt_only": 0,
+      "pred_only": 0,
+      "both_nonempty": 15
+    },
+    "metrics": {
+      "dice": {
+        "patient_macro": 0.06576147383504255,
+        "image_macro": 0.08133985636613804,
+        "n_valid_images": 15,
+        "n_valid_patients": 2,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "patient_macro": 0.035602642465999604,
+        "image_macro": 0.044258881252719304,
+        "n_valid_images": 15,
+        "n_valid_patients": 2,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "patient_macro": 0.03561774645181386,
+        "image_macro": 0.0442788957428017,
+        "n_valid_images": 15,
+        "n_valid_patients": 2,
+        "valid_image_fraction": 1.0
+      },
+      "recall": {
+        "patient_macro": 0.9594971500496376,
+        "image_macro": 0.9500118845957867,
+        "n_valid_images": 15,
+        "n_valid_patients": 2,
+        "valid_image_fraction": 1.0
+      },
+      "hd95": {
+        "patient_macro": 274.97861928925226,
+        "image_macro": 258.5874927127273,
+        "n_valid_images": 15,
+        "n_valid_patients": 2,
+        "valid_image_fraction": 1.0
+      }
+    }
+  },
+  "strategy_id": "oct_fixed_band",
+  "split": "val",
+  "run_id": "C_medsam_duke_dme_val_oct_fixed_band_001",
+  "status": "PASS",
+  "zero_proposals": 0,
+  "mean_timing_ms": {
+    "inference_ms": 1511.6494818182466,
+    "prompt_ms": 0.14658181804737647,
+    "total_ms": 1511.796063636294
+  }
+}

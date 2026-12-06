@@ -1,0 +1,41 @@
+{
+  "raw_sha256": "bb750b73633492d700e56d91578ee3cdb7e4dbd08279e7465583e9efd26790b6",
+  "source_url": "https://researchinnovation.kingston.ac.uk/en/datasets/chasedb1-retinal-vessel-reference-dataset-4/",
+  "citation": "Fraz et al., IEEE Transactions on Biomedical Engineering, 2012",
+  "license_or_terms": "CC BY 4.0, retain attribution",
+  "patient_id_rule": "Image_NNL/R: NN groups both eyes",
+  "label_mapping": "First observer _1stHO.png, original binary values mapped to PNG 0/255",
+  "image_conversion": "Decode original 8-bit JPEG to RGB PNG at native size",
+  "spec_version": "1.3",
+  "task_id": "chase_db1",
+  "dataset_version": "chase_db1_v1",
+  "split_version": "chase_db1_split_v1",
+  "split_seed": null,
+  "split_method": "Replayed existing Phase 00 patient assignments, no regrouping",
+  "release_status": "frozen",
+  "mapping_sha256": "b2d6e7cc8b298a1c6c0f3e1b22e20c74083f88342b4ea65d1bbfc8fe1ac82649",
+  "split_counts": {
+    "train": {
+      "n_samples": 16,
+      "n_patients": 8,
+      "n_positive_samples": 16,
+      "n_positive_patients": 8
+    },
+    "val": {
+      "n_samples": 4,
+      "n_patients": 2,
+      "n_positive_samples": 4,
+      "n_positive_patients": 2
+    },
+    "test": {
+      "n_samples": 8,
+      "n_patients": 4,
+      "n_positive_samples": 8,
+      "n_positive_patients": 4
+    }
+  },
+  "splits_sha256": "5661c87da511c07cf0392af0e11d9700ce5d1e024a6c3d67aa5a355de4ef4103",
+  "dataset_files_sha256": "67380bde8c3364ecf9fae89cc192280bc5a05bfe9b180bf6fd037399c45dd85e",
+  "audit_report": "reports/Phase00_Dataset_Eligibility_Audit.md",
+  "encoder": "Pillow 12.3.0, PNG compress_level=3"
+}

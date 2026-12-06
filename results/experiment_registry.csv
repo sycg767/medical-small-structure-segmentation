@@ -1,0 +1,16 @@
+experiment_id,kind,owner,model_id,task_id,code_commit_sha,dataset_version,splits_sha256,config_path,weight_source,checkpoint_sha256,seed,evaluation_version,prompt_protocol,status,result_path
+A-EXP-001,baseline,A,otsu,chase_db1,,chase_db1_v1,5661c87da511c07cf0392af0e11d9700ce5d1e024a6c3d67aa5a355de4ef4103,,none,,,1.3,none,PENDING,
+A-EXP-002,baseline,A,otsu,duke_dme,,duke_dme_v1,a1456b78fb51a04a93cde5dbc435b9191c66196ab71e79d11e88017e108359eb,,none,,,1.3,none,PENDING,
+A-EXP-003,baseline,A,otsu,ultrasound,,ultrasound_v1,c3c5f051950cb0f7c4460a3497f6314b7c38d1cb158675cefabb78b25da25298,,none,,,1.3,none,PENDING,
+A-EXP-004,baseline,A,adaptive_threshold,chase_db1,,chase_db1_v1,5661c87da511c07cf0392af0e11d9700ce5d1e024a6c3d67aa5a355de4ef4103,,none,,,1.3,none,PENDING,
+A-EXP-005,baseline,A,adaptive_threshold,duke_dme,,duke_dme_v1,a1456b78fb51a04a93cde5dbc435b9191c66196ab71e79d11e88017e108359eb,,none,,,1.3,none,PENDING,
+A-EXP-006,baseline,A,adaptive_threshold,ultrasound,,ultrasound_v1,c3c5f051950cb0f7c4460a3497f6314b7c38d1cb158675cefabb78b25da25298,,none,,,1.3,none,PENDING,
+B-EXP-001,baseline,B,unet,chase_db1,,chase_db1_v1,5661c87da511c07cf0392af0e11d9700ce5d1e024a6c3d67aa5a355de4ef4103,,,,,1.3,none,PENDING,
+B-EXP-002,baseline,B,unet,duke_dme,,duke_dme_v1,a1456b78fb51a04a93cde5dbc435b9191c66196ab71e79d11e88017e108359eb,,,,,1.3,none,PENDING,
+B-EXP-003,baseline,B,unet,ultrasound,,ultrasound_v1,c3c5f051950cb0f7c4460a3497f6314b7c38d1cb158675cefabb78b25da25298,,,,,1.3,none,PENDING,
+B-EXP-004,baseline,B,swin_unet,chase_db1,,chase_db1_v1,5661c87da511c07cf0392af0e11d9700ce5d1e024a6c3d67aa5a355de4ef4103,,,,,1.3,none,PENDING,
+B-EXP-005,baseline,B,swin_unet,duke_dme,,duke_dme_v1,a1456b78fb51a04a93cde5dbc435b9191c66196ab71e79d11e88017e108359eb,,,,,1.3,none,PENDING,
+B-EXP-006,baseline,B,swin_unet,ultrasound,,ultrasound_v1,c3c5f051950cb0f7c4460a3497f6314b7c38d1cb158675cefabb78b25da25298,,,,,1.3,none,PENDING,
+C-EXP-001,baseline,C,medsam,chase_db1,PRE_GIT,chase_db1_v1,5661c87da511c07cf0392af0e11d9700ce5d1e024a6c3d67aa5a355de4ef4103,results/member_c/C-EXP-001/config.json,https://zenodo.org/records/10689643,34b34b78c1d18cb8c6bf84cf9c00e135d6d6c965699f3c0e31ef1bc9dcb5be74,42,1.3,auto,PASS,results/member_c/C-EXP-001/summary.json
+C-EXP-002,baseline,C,medsam,duke_dme,PRE_GIT,duke_dme_v1,a1456b78fb51a04a93cde5dbc435b9191c66196ab71e79d11e88017e108359eb,results/member_c/C-EXP-002/config.json,https://zenodo.org/records/10689643,34b34b78c1d18cb8c6bf84cf9c00e135d6d6c965699f3c0e31ef1bc9dcb5be74,42,1.3,auto,PASS,results/member_c/C-EXP-002/summary.json
+C-EXP-003,baseline,C,medsam,ultrasound,PRE_GIT,ultrasound_v1,c3c5f051950cb0f7c4460a3497f6314b7c38d1cb158675cefabb78b25da25298,results/member_c/C-EXP-003/config.json,https://zenodo.org/records/10689643,34b34b78c1d18cb8c6bf84cf9c00e135d6d6c965699f3c0e31ef1bc9dcb5be74,42,1.3,auto,PASS,results/member_c/C-EXP-003/summary.json
