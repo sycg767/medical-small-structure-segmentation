@@ -11,4 +11,4 @@ Issue 标签 `role:a`、`role:b`、`role:c`、`role:shared` 表示责任归属�
 
 GitHub Actions 运行轻量 CPU 测试、清单病例泄漏检查、实验登记格式检查、上传文件检查。真实数据准备、训练和 GUI 验证在自己机器上进行。仓库支持分支保护时可设置 PR 和 CI 门禁，否则仍执行相同复核约定。
 
-首次加入需要仓库所有者按实际 GitHub 用户名邀请，成员接受后可克隆私有仓库。代码同步后继续各自合法准备三套原始归档。正式比较前在公共数据同步 Issue 留下三套本地 `verify_all.py` 的验收摘要。
+首次加入需要仓库所有者按实际 GitHub 用户名邀请，成员接受后可克隆私有仓库。代码同步后继续各自合法准备三套原始归档。正式比较前在公共数据同步 Issue 留下三套本地 `verify_all.py` 的验收摘要。 [仓库 Issues](https://github.com/sycg767/medical-small-structure-segmentation/issues) · [成员启动](QUICKSTART.md)

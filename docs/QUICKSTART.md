@@ -1,6 +1,14 @@
 # A、B、C 快速启动
 
-每个人先完成 README 的环境、三套原包获取、`prepare_all.py`、`verify_all.py` 及公共测试。已有合法同版归档可复用。建议把三套 `verify_all.py` 的 `PASS` 摘要和 `splits_sha256` 写入数据验收 Issue。
+收到私有仓库邀请后，使用自己的 GitHub 账号克隆工程：
+
+```bash
+git clone https://github.com/sycg767/medical-small-structure-segmentation.git
+cd medical-small-structure-segmentation
+python -m venv .venv
+```
+
+Windows PowerShell 运行 `.\.venv\Scripts\Activate.ps1`，Linux shell 运行 `source .venv/bin/activate`。每个人先完成 README 的环境、三套原包获取、`prepare_all.py`、`verify_all.py` 及公共测试。旧工作区已匹配的合法原包可复用。把三套 `verify_all.py` 的 `PASS` 摘要和 `splits_sha256` 写入数据验收 Issue。
 
 ## A
 

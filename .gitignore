@@ -45,6 +45,9 @@ kaggle.json
 *.nii.gz
 *.mat
 *.zip
+*.tar
+*.tar.gz
+*.tgz
 *.part
 *.pth
 *.pt
@@ -52,6 +55,9 @@ kaggle.json
 *.ckpt
 *.safetensors
 *.pkl
+*.h5
+*.hdf5
+*.bin
 *.npy
 *.npz
 *.docx
