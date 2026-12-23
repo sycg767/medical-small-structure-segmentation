@@ -1,0 +1,239 @@
+{
+  "task_id": "ultrasound",
+  "experiment_id": "B-EXP-017",
+  "model_id": "nnunet",
+  "spec_version": "1.3",
+  "dataset_json": {
+    "channel_names": {
+      "0": "gray"
+    },
+    "labels": {
+      "background": 0,
+      "foreground": 1
+    },
+    "numTraining": 3908,
+    "file_ending": ".png",
+    "overwrite_image_reader_writer": "NaturalImage2DIO"
+  },
+  "plans": {
+    "dataset_name": "Dataset717_ultrasound",
+    "plans_name": "nnUNetPlans",
+    "original_median_spacing_after_transp": [
+      999.0,
+      1.0,
+      1.0
+    ],
+    "original_median_shape_after_transp": [
+      1,
+      420,
+      580
+    ],
+    "image_reader_writer": "NaturalImage2DIO",
+    "transpose_forward": [
+      0,
+      1,
+      2
+    ],
+    "transpose_backward": [
+      0,
+      1,
+      2
+    ],
+    "configurations": {
+      "2d": {
+        "data_identifier": "nnUNetPlans_2d",
+        "preprocessor_name": "DefaultPreprocessor",
+        "batch_size": 6,
+        "patch_size": [
+          448,
+          640
+        ],
+        "median_image_size_in_voxels": [
+          420.0,
+          580.0
+        ],
+        "spacing": [
+          1.0,
+          1.0
+        ],
+        "normalization_schemes": [
+          "ZScoreNormalization"
+        ],
+        "use_mask_for_norm": [
+          false
+        ],
+        "resampling_fn_data": "resample_data_or_seg_to_shape",
+        "resampling_fn_seg": "resample_data_or_seg_to_shape",
+        "resampling_fn_data_kwargs": {
+          "is_seg": false,
+          "order": 3,
+          "order_z": 0,
+          "force_separate_z": null
+        },
+        "resampling_fn_seg_kwargs": {
+          "is_seg": true,
+          "order": 1,
+          "order_z": 0,
+          "force_separate_z": null
+        },
+        "resampling_fn_probabilities": "resample_data_or_seg_to_shape",
+        "resampling_fn_probabilities_kwargs": {
+          "is_seg": false,
+          "order": 1,
+          "order_z": 0,
+          "force_separate_z": null
+        },
+        "architecture": {
+          "network_class_name": "dynamic_network_architectures.architectures.unet.PlainConvUNet",
+          "arch_kwargs": {
+            "n_stages": 7,
+            "features_per_stage": [
+              32,
+              64,
+              128,
+              256,
+              512,
+              512,
+              512
+            ],
+            "conv_op": "torch.nn.modules.conv.Conv2d",
+            "kernel_sizes": [
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                3
+              ]
+            ],
+            "strides": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                2
+              ]
+            ],
+            "n_conv_per_stage": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "n_conv_per_stage_decoder": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "conv_bias": true,
+            "norm_op": "torch.nn.modules.instancenorm.InstanceNorm2d",
+            "norm_op_kwargs": {
+              "eps": 1e-05,
+              "affine": true
+            },
+            "dropout_op": null,
+            "dropout_op_kwargs": null,
+            "nonlin": "torch.nn.LeakyReLU",
+            "nonlin_kwargs": {
+              "inplace": true
+            }
+          },
+          "_kw_requires_import": [
+            "conv_op",
+            "norm_op",
+            "dropout_op",
+            "nonlin"
+          ]
+        },
+        "batch_dice": true
+      }
+    },
+    "experiment_planner_used": "ExperimentPlanner",
+    "label_manager": "LabelManager",
+    "foreground_intensity_properties_per_channel": {
+      "0": {
+        "max": 255.0,
+        "mean": 124.13947422308703,
+        "median": 114.0,
+        "min": 0.0,
+        "percentile_00_5": 15.0,
+        "percentile_99_5": 255.0,
+        "std": 58.997976576510155
+      }
+    }
+  },
+  "seed": 42,
+  "epochs": 60,
+  "iterations": 250,
+  "patch": [
+    448,
+    640
+  ],
+  "batch_size": 6,
+  "validation_subset": "gt_positive",
+  "threshold": 0.5,
+  "step_fraction": 0.5,
+  "mirror_tta": false,
+  "precision": "fp32",
+  "configuration": "2d",
+  "optimizer": "SGD Nesterov",
+  "momentum": 0.99,
+  "initial_lr": 0.01,
+  "weight_decay": 3e-05,
+  "schedule": "PolyLR",
+  "selection": "full validation every 5 epochs plus epoch 1",
+  "train_only_planning": true,
+  "best_epoch": 20,
+  "best_val_dice": 0.6245786814064697,
+  "checkpoint_path": "checkpoints/nnunet/ultrasound/B-EXP-017.pt",
+  "checkpoint_sha256": "9a1f4650df1f547fd0638570bcc2cdbce962aad8349705fe4ad7c1bfcacf6557"
+}

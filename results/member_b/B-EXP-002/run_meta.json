@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "experiment_id": "B-EXP-002",
+  "model_id": "unet",
+  "task_id": "duke_dme",
+  "split": "test",
+  "prompt_mode": "none",
+  "dataset_version": "duke_dme_v1",
+  "splits_sha256": "a1456b78fb51a04a93cde5dbc435b9191c66196ab71e79d11e88017e108359eb",
+  "code_commit_sha": "PRE_GIT",
+  "runner_source_sha256": "ce039516094ce8c77e092e737b3c808ded1329c930c7db8ec41aae6b171ecc48",
+  "adapter_source_sha256": "9ee92e5178a7549744829a767728bb89292ba050806c05c60523c369e1d7bdda",
+  "config_sha256": "9402f920065126bca852573ba39193372e363796c4eec4da820c14912d58238d",
+  "checkpoint_sha256": "922f81f43923d721eb5a8ed0591cda7c60623c729699b4a1c5eae764f6a2f5a5",
+  "weight_source": "random initialization",
+  "seed": 42,
+  "evaluation_version": "1.3",
+  "device": "PPU-ZW810E",
+  "dependencies": {
+    "torch": "2.9.0",
+    "numpy": "1.26.0",
+    "Pillow": "12.1.1",
+    "scipy": "1.11.3"
+  },
+  "expected_samples": 22,
+  "completed_samples": 22,
+  "failed_samples": 0
+}

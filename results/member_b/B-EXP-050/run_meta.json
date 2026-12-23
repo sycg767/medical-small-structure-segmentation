@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "experiment_id": "B-EXP-050",
+  "model_id": "nnunet",
+  "task_id": "octa500_3m_faz",
+  "split": "test",
+  "prompt_mode": "none",
+  "dataset_version": "octa500_3m_faz_2d_local_v1",
+  "splits_sha256": "8b17624a176a5892a3a0f43ebda1f400ce767518eb645bdeaab0aa664ef1b97e",
+  "code_commit_sha": "PRE_GIT",
+  "config_sha256": "43b0dcdae2f1c9c4f8fb9eff5c7420909abc283ad2c95f8bd5593de50c6d7dd2",
+  "checkpoint_sha256": "141863d4ed52da66b600696c004074a6f9af93d030b8e75e564e89fd318c1475",
+  "weight_source": "random initialization",
+  "seed": 42,
+  "evaluation_version": "1.3",
+  "device": "PPU-ZW810E",
+  "torch": "2.9.0",
+  "expected_samples": 40,
+  "completed_samples": 40,
+  "failed_samples": 0,
+  "source_files": {
+    "common.py": "f2ba98ef6fbf395d6e9524ce6e8a4b77c0f7d351d0e8b36f1bce8ad5ce9511db",
+    "nn_adapter.py": "9f7fc6adafbd1ba3d022482e0342834efcdd00f79570ce1deb866ef47c406396",
+    "prepare.py": "9840d04794a536608dd7942135e5e383defe563f78de45e993202a648650a13e",
+    "train_nn.py": "52156fd5e4c7a02e80b2d9733ba0db713430752f814cdb2abc91ff6de5722998"
+  },
+  "upstream_commit": "4a0a0b54731f74a0b67fe85bef111ea09d47f7b2",
+  "best_epoch": 30
+}

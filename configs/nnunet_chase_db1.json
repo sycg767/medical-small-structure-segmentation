@@ -1,0 +1,274 @@
+{
+  "task_id": "chase_db1",
+  "experiment_id": "B-EXP-015",
+  "model_id": "nnunet",
+  "spec_version": "1.3",
+  "dataset_json": {
+    "channel_names": {
+      "0": "R",
+      "1": "G",
+      "2": "B"
+    },
+    "labels": {
+      "background": 0,
+      "foreground": 1
+    },
+    "numTraining": 16,
+    "file_ending": ".png",
+    "overwrite_image_reader_writer": "NaturalImage2DIO"
+  },
+  "plans": {
+    "dataset_name": "Dataset715_chase_db1",
+    "plans_name": "nnUNetPlans",
+    "original_median_spacing_after_transp": [
+      999.0,
+      1.0,
+      1.0
+    ],
+    "original_median_shape_after_transp": [
+      1,
+      930,
+      930
+    ],
+    "image_reader_writer": "NaturalImage2DIO",
+    "transpose_forward": [
+      0,
+      1,
+      2
+    ],
+    "transpose_backward": [
+      0,
+      1,
+      2
+    ],
+    "configurations": {
+      "2d": {
+        "data_identifier": "nnUNetPlans_2d",
+        "preprocessor_name": "DefaultPreprocessor",
+        "batch_size": 2,
+        "patch_size": [
+          896,
+          896
+        ],
+        "median_image_size_in_voxels": [
+          930.0,
+          930.0
+        ],
+        "spacing": [
+          1.0,
+          1.0
+        ],
+        "normalization_schemes": [
+          "ZScoreNormalization",
+          "ZScoreNormalization",
+          "ZScoreNormalization"
+        ],
+        "use_mask_for_norm": [
+          false,
+          false,
+          false
+        ],
+        "resampling_fn_data": "resample_data_or_seg_to_shape",
+        "resampling_fn_seg": "resample_data_or_seg_to_shape",
+        "resampling_fn_data_kwargs": {
+          "is_seg": false,
+          "order": 3,
+          "order_z": 0,
+          "force_separate_z": null
+        },
+        "resampling_fn_seg_kwargs": {
+          "is_seg": true,
+          "order": 1,
+          "order_z": 0,
+          "force_separate_z": null
+        },
+        "resampling_fn_probabilities": "resample_data_or_seg_to_shape",
+        "resampling_fn_probabilities_kwargs": {
+          "is_seg": false,
+          "order": 1,
+          "order_z": 0,
+          "force_separate_z": null
+        },
+        "architecture": {
+          "network_class_name": "dynamic_network_architectures.architectures.unet.PlainConvUNet",
+          "arch_kwargs": {
+            "n_stages": 8,
+            "features_per_stage": [
+              32,
+              64,
+              128,
+              256,
+              512,
+              512,
+              512,
+              512
+            ],
+            "conv_op": "torch.nn.modules.conv.Conv2d",
+            "kernel_sizes": [
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                3
+              ]
+            ],
+            "strides": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                2
+              ]
+            ],
+            "n_conv_per_stage": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "n_conv_per_stage_decoder": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "conv_bias": true,
+            "norm_op": "torch.nn.modules.instancenorm.InstanceNorm2d",
+            "norm_op_kwargs": {
+              "eps": 1e-05,
+              "affine": true
+            },
+            "dropout_op": null,
+            "dropout_op_kwargs": null,
+            "nonlin": "torch.nn.LeakyReLU",
+            "nonlin_kwargs": {
+              "inplace": true
+            }
+          },
+          "_kw_requires_import": [
+            "conv_op",
+            "norm_op",
+            "dropout_op",
+            "nonlin"
+          ]
+        },
+        "batch_dice": true
+      }
+    },
+    "experiment_planner_used": "ExperimentPlanner",
+    "label_manager": "LabelManager",
+    "foreground_intensity_properties_per_channel": {
+      "0": {
+        "max": 255.0,
+        "mean": 163.92076110839844,
+        "median": 160.0,
+        "min": 0.0,
+        "percentile_00_5": 34.0,
+        "percentile_99_5": 255.0,
+        "std": 54.99101638793945
+      },
+      "1": {
+        "max": 255.0,
+        "mean": 52.871456146240234,
+        "median": 50.0,
+        "min": 0.0,
+        "percentile_00_5": 5.0,
+        "percentile_99_5": 130.0,
+        "std": 22.73659324645996
+      },
+      "2": {
+        "max": 150.0,
+        "mean": 8.22087287902832,
+        "median": 6.0,
+        "min": 0.0,
+        "percentile_00_5": 0.0,
+        "percentile_99_5": 39.0,
+        "std": 8.354952812194824
+      }
+    }
+  },
+  "seed": 42,
+  "epochs": 60,
+  "iterations": 250,
+  "patch": [
+    896,
+    896
+  ],
+  "batch_size": 2,
+  "validation_subset": "all",
+  "threshold": 0.5,
+  "step_fraction": 0.5,
+  "mirror_tta": false,
+  "precision": "fp32",
+  "configuration": "2d",
+  "optimizer": "SGD Nesterov",
+  "momentum": 0.99,
+  "initial_lr": 0.01,
+  "weight_decay": 3e-05,
+  "schedule": "PolyLR",
+  "selection": "full validation every 5 epochs plus epoch 1",
+  "train_only_planning": true,
+  "best_epoch": 45,
+  "best_val_dice": 0.7911524886598765,
+  "checkpoint_path": "checkpoints/nnunet/chase_db1/B-EXP-015.pt",
+  "checkpoint_sha256": "2d82b28a6cda1c443d9f76bf44bb897dc20a501e8f8f52fb42561062828fb931"
+}

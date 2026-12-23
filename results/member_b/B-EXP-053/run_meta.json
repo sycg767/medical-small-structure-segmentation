@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "experiment_id": "B-EXP-053",
+  "model_id": "segformer_b2",
+  "task_id": "octa500_3m_faz",
+  "split": "test",
+  "prompt_mode": "none",
+  "dataset_version": "octa500_3m_faz_2d_local_v1",
+  "splits_sha256": "8b17624a176a5892a3a0f43ebda1f400ce767518eb645bdeaab0aa664ef1b97e",
+  "code_commit_sha": "PRE_GIT",
+  "config_sha256": "016960afb2be6e5505c420bb48bb2509e70f6be27dd64e15ac8a1ad3be72fb72",
+  "checkpoint_sha256": "87510cf3b31b2dcda1ed77584739a186f5717d318f971f64a8d098526f84a20b",
+  "weight_source": "nvidia/mit-b2 ImageNet encoder, random decode head",
+  "seed": 42,
+  "evaluation_version": "1.3",
+  "device": "PPU-ZW810E",
+  "dependencies": {
+    "torch": "2.9.0",
+    "numpy": "1.26.0",
+    "scipy": "1.11.3",
+    "Pillow": "12.1.1",
+    "transformers": "5.2.0"
+  },
+  "expected_samples": 40,
+  "completed_samples": 40,
+  "failed_samples": 0,
+  "source_files": {
+    "experiments/B_SegFormerB2_3M_FAZ_053/retrain.py": "591e77f0390f34dc67fd2d9ef63a069344567a6d77debef0284114c5a59fc58a",
+    "experiments/B_SegFormerB2_3M_FAZ_053/merge.py": "2641b375f696534651fe27e13d029620761406ad67305bae7bace55bf7c2c8ad",
+    "experiments/B_OCTA500_3M_FAZ_048_052/B-EXP-052/training_config.json": "790276857733779e6623fa22fc5bc98021964ac76b3cd81c30434f9c14bf099b",
+    "experiments/B_OCTA500_3M_FAZ_048_052/common.py": "f2ba98ef6fbf395d6e9524ce6e8a4b77c0f7d351d0e8b36f1bce8ad5ce9511db",
+    "experiments/B_OCTA500_3M_FAZ_048_052/train.py": "592b9ca53065ca39220c03b031c84ccebfacbb6a5bd4545c21b6e3f3312829bf",
+    "experiments/B_OCTA500_3M_FAZ_048_052/adapter.py": "8f633f8ca9779221fb46268943a5b4493fb442ffe87ea47ece08e2949581775b",
+    "experiments/B_OCTA500_3M_FAZ_048_052/mit.py": "3e0fac043949e5e7499af1c81176ed2cd3f1ab01f8935b6909a436e256e6cf8d",
+    "models/swin_unet/train.py": "9968c6ff953c7cb56b776dd9c2a2d0c7d4bf581927c5ecde4bb1271cc17a3191",
+    "models/swin_unet/adapter.py": "5a32219e902728c74ce3523ce3dcaa7e786630ddeb8e8e167f5abb5312a9fc0b",
+    "shared/metrics.py": "469921c2fdc6bc91e74ccf79458ab31c341e5ee42ce7a405acf71cb9e9cd05a8",
+    "shared/aggregate.py": "80de247cf96d0c2dd9527664302c84e97ffef7671432d0f764b024b4e49d02f7",
+    "shared/dataset.py": "98a4de6f6ca67016d3f3b153821439df75b3858c72bebc18f6c30cd0147c3abf"
+  },
+  "upstream_commit": "3bb39e8739149c3777d0325349b2a6c32c6413db",
+  "best_epoch": 55
+}

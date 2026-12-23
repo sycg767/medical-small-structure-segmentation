@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "experiment_id": "B-EXP-041",
+  "model_id": "segformer_b2",
+  "task_id": "chase_db1",
+  "split": "test",
+  "prompt_mode": "none",
+  "dataset_version": "chase_db1_v1",
+  "splits_sha256": "5661c87da511c07cf0392af0e11d9700ce5d1e024a6c3d67aa5a355de4ef4103",
+  "code_commit_sha": "PRE_GIT",
+  "config_sha256": "1d93b055e98620813160f2bc8618387448b47d97e093865cefc45eb4c2a41f37",
+  "checkpoint_sha256": "55c10436bf7bed277b47c535cf40782c1e50c79444a36c308f5006cd3c339802",
+  "weight_source": "nvidia/mit-b2 ImageNet encoder, random decode head",
+  "seed": 42,
+  "evaluation_version": "1.3",
+  "device": "PPU-ZW810E",
+  "dependencies": {
+    "torch": "2.9.0",
+    "numpy": "1.26.0",
+    "scipy": "1.11.3",
+    "Pillow": "12.1.1",
+    "transformers": "5.2.0"
+  },
+  "expected_samples": 8,
+  "completed_samples": 8,
+  "failed_samples": 0,
+  "source_files": {
+    "experiments/B_SegFormerB2_041_044/compare.py": "6b91be2e62905a4583da7172a880840a1cdecc9c02d4319000762e9ad506f646",
+    "experiments/B_SegFormerB2_041_044/adapter.py": "495d99793a1a086bc7619c2db37622e669a581c89947b536a5cb6a298962f5de",
+    "experiments/B_SegFormerB2_041_044/train.py": "09eea7b982ac4a1d9a8f10bc769f7d083660f966c8172656ad864b9437128923",
+    "experiments/B_SegFormerB2_041_044/common.py": "994613d845ea8036283ce49fd9e78417b5e6f1ef79114183867cb975053d2827",
+    "models/swin_unet/train.py": "9968c6ff953c7cb56b776dd9c2a2d0c7d4bf581927c5ecde4bb1271cc17a3191",
+    "models/swin_unet/adapter.py": "5a32219e902728c74ce3523ce3dcaa7e786630ddeb8e8e167f5abb5312a9fc0b",
+    "shared/metrics.py": "469921c2fdc6bc91e74ccf79458ab31c341e5ee42ce7a405acf71cb9e9cd05a8",
+    "shared/aggregate.py": "80de247cf96d0c2dd9527664302c84e97ffef7671432d0f764b024b4e49d02f7",
+    "shared/dataset.py": "98a4de6f6ca67016d3f3b153821439df75b3858c72bebc18f6c30cd0147c3abf"
+  },
+  "upstream_commit": "3bb39e8739149c3777d0325349b2a6c32c6413db",
+  "best_epoch": 55
+}

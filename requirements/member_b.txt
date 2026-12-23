@@ -1,0 +1,11 @@
+# Python 3.12 recommended. Install the matching torch + torchvision build first.
+# Full inference environment for the 4 backends (not the historical PPU training environment).
+numpy>=1.26
+scipy>=1.11
+Pillow>=10
+transformers==5.2.0
+nnunetv2==2.9.0
+dynamic-network-architectures==0.4.4
+acvl-utils==0.2.8
+batchgenerators==0.25.6
+batchgeneratorsv2==0.3.10

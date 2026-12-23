@@ -5,9 +5,9 @@ A-EXP-003,baseline,A,otsu,ultrasound,none,PENDING,,,,,,,,,,,,,,,,,,,
 A-EXP-004,baseline,A,adaptive_threshold,chase_db1,none,PENDING,,,,,,,,,,,,,,,,,,,
 A-EXP-005,baseline,A,adaptive_threshold,duke_dme,none,PENDING,,,,,,,,,,,,,,,,,,,
 A-EXP-006,baseline,A,adaptive_threshold,ultrasound,none,PENDING,,,,,,,,,,,,,,,,,,,
-B-EXP-001,baseline,B,unet,chase_db1,none,PENDING,,,,,,,,,,,,,,,,,,,
-B-EXP-002,baseline,B,unet,duke_dme,none,PENDING,,,,,,,,,,,,,,,,,,,
-B-EXP-003,baseline,B,unet,ultrasound,none,PENDING,,,,,,,,,,,,,,,,,,,
+B-EXP-001,baseline,B,unet,chase_db1,none,PASS,results/member_b/B-EXP-001/summary.json,8,4,0.7740618610674764,0.6319201929641025,0.7236898742693727,0.8340993173260737,24.248131134217218,8,1.0,8,4,0.7740618610674764,0.6319201929641025,0.7236898742693727,0.8340993173260737,24.248131134217218,8,1.0
+B-EXP-002,baseline,B,unet,duke_dme,none,PASS,results/member_b/B-EXP-002/summary.json,22,2,0.39449906725598016,0.2822377378574121,0.3525120621315635,0.6590206210254073,214.63795004554464,16,0.7272727272727273,16,2,0.5389213374597388,0.38457518137824553,0.4790155724166737,0.6590206210254073,214.63795004554464,16,1.0
+B-EXP-003,baseline,B,unet,ultrasound,none,PASS,results/member_b/B-EXP-003/summary.json,813,7,0.5409595310291729,0.5006076593804298,0.35009513123399655,0.41363098239726886,80.50100799228376,266,0.32718327183271834,325,7,0.4512128741830247,0.36157840045968354,0.6879406142194063,0.41363098239726886,80.50100799228376,266,0.8184615384615385
 B-EXP-004,baseline,B,swin_unet,chase_db1,none,PENDING,,,,,,,,,,,,,,,,,,,
 B-EXP-005,baseline,B,swin_unet,duke_dme,none,PENDING,,,,,,,,,,,,,,,,,,,
 B-EXP-006,baseline,B,swin_unet,ultrasound,none,PENDING,,,,,,,,,,,,,,,,,,,

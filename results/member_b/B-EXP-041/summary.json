@@ -1,0 +1,103 @@
+{
+  "hd95_unit": "px",
+  "all": {
+    "n_images": 8,
+    "n_patients": 4,
+    "n_gt_positive_images": 8,
+    "n_complete_misses": 0,
+    "n_negative_false_positives": 0,
+    "empty_cases": {
+      "both_empty": 0,
+      "gt_only": 0,
+      "pred_only": 0,
+      "both_nonempty": 8
+    },
+    "metrics": {
+      "dice": {
+        "patient_macro": 0.7880604863147727,
+        "image_macro": 0.7880604863147727,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "patient_macro": 0.6504785282027779,
+        "image_macro": 0.6504785282027779,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "patient_macro": 0.7404686087976631,
+        "image_macro": 0.7404686087976631,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "recall": {
+        "patient_macro": 0.84429630706069,
+        "image_macro": 0.84429630706069,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "hd95": {
+        "patient_macro": 21.885468582536582,
+        "image_macro": 21.885468582536582,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      }
+    }
+  },
+  "gt_positive": {
+    "n_images": 8,
+    "n_patients": 4,
+    "n_gt_positive_images": 8,
+    "n_complete_misses": 0,
+    "n_negative_false_positives": 0,
+    "empty_cases": {
+      "both_empty": 0,
+      "gt_only": 0,
+      "pred_only": 0,
+      "both_nonempty": 8
+    },
+    "metrics": {
+      "dice": {
+        "patient_macro": 0.7880604863147727,
+        "image_macro": 0.7880604863147727,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "patient_macro": 0.6504785282027779,
+        "image_macro": 0.6504785282027779,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "patient_macro": 0.7404686087976631,
+        "image_macro": 0.7404686087976631,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "recall": {
+        "patient_macro": 0.84429630706069,
+        "image_macro": 0.84429630706069,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "hd95": {
+        "patient_macro": 21.885468582536582,
+        "image_macro": 21.885468582536582,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      }
+    }
+  }
+}

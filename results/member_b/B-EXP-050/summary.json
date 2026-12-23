@@ -1,0 +1,103 @@
+{
+  "hd95_unit": "px",
+  "all": {
+    "n_images": 40,
+    "n_patients": 40,
+    "n_gt_positive_images": 40,
+    "n_complete_misses": 0,
+    "n_negative_false_positives": 0,
+    "empty_cases": {
+      "both_empty": 0,
+      "gt_only": 0,
+      "pred_only": 0,
+      "both_nonempty": 40
+    },
+    "metrics": {
+      "dice": {
+        "patient_macro": 0.9202748470861356,
+        "image_macro": 0.9202748470861356,
+        "n_valid_images": 40,
+        "n_valid_patients": 40,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "patient_macro": 0.8604587999159576,
+        "image_macro": 0.8604587999159576,
+        "n_valid_images": 40,
+        "n_valid_patients": 40,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "patient_macro": 0.9211451792758087,
+        "image_macro": 0.9211451792758087,
+        "n_valid_images": 40,
+        "n_valid_patients": 40,
+        "valid_image_fraction": 1.0
+      },
+      "recall": {
+        "patient_macro": 0.926941380500972,
+        "image_macro": 0.926941380500972,
+        "n_valid_images": 40,
+        "n_valid_patients": 40,
+        "valid_image_fraction": 1.0
+      },
+      "hd95": {
+        "patient_macro": 15.353748175187308,
+        "image_macro": 15.353748175187308,
+        "n_valid_images": 40,
+        "n_valid_patients": 40,
+        "valid_image_fraction": 1.0
+      }
+    }
+  },
+  "gt_positive": {
+    "n_images": 40,
+    "n_patients": 40,
+    "n_gt_positive_images": 40,
+    "n_complete_misses": 0,
+    "n_negative_false_positives": 0,
+    "empty_cases": {
+      "both_empty": 0,
+      "gt_only": 0,
+      "pred_only": 0,
+      "both_nonempty": 40
+    },
+    "metrics": {
+      "dice": {
+        "patient_macro": 0.9202748470861356,
+        "image_macro": 0.9202748470861356,
+        "n_valid_images": 40,
+        "n_valid_patients": 40,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "patient_macro": 0.8604587999159576,
+        "image_macro": 0.8604587999159576,
+        "n_valid_images": 40,
+        "n_valid_patients": 40,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "patient_macro": 0.9211451792758087,
+        "image_macro": 0.9211451792758087,
+        "n_valid_images": 40,
+        "n_valid_patients": 40,
+        "valid_image_fraction": 1.0
+      },
+      "recall": {
+        "patient_macro": 0.926941380500972,
+        "image_macro": 0.926941380500972,
+        "n_valid_images": 40,
+        "n_valid_patients": 40,
+        "valid_image_fraction": 1.0
+      },
+      "hd95": {
+        "patient_macro": 15.353748175187308,
+        "image_macro": 15.353748175187308,
+        "n_valid_images": 40,
+        "n_valid_patients": 40,
+        "valid_image_fraction": 1.0
+      }
+    }
+  }
+}
