@@ -1,0 +1,14 @@
+{
+  "task_id": "chase_db1",
+  "model_id": "member_a_v3",
+  "spec_version": "1.3",
+  "checkpoint_path": null,
+  "checkpoint_sha256": null,
+  "settings": {
+    "mix": 0.6,
+    "threshold": 0.19
+  },
+  "all_dice": 0.6292134637965326,
+  "positive_dice": 0.6292134637965326,
+  "neg_fp": null
+}

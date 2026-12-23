@@ -1,0 +1,126 @@
+{
+  "candidate_count": 36,
+  "dataset_version": "chase_db1_v1",
+  "model_id": "adaptive_threshold",
+  "n_images": 4,
+  "n_patients": 2,
+  "run_id": "A_adaptive_threshold_chase_db1_val_000",
+  "selected_image_macro_dice": 0.14232300877642487,
+  "selected_score": 0.14232300877642487,
+  "selection_metric": "patient_macro_dice",
+  "spec_version": "1.3",
+  "split": "val",
+  "splits_sha256": "5661c87da511c07cf0392af0e11d9700ce5d1e024a6c3d67aa5a355de4ef4103",
+  "status": "PASS",
+  "task_id": "chase_db1",
+  "top_candidates": [
+    {
+      "config": {
+        "checkpoint_path": null,
+        "checkpoint_sha256": null,
+        "model_id": "adaptive_threshold",
+        "postprocess": {
+          "min_component_area": 0,
+          "morphology": null
+        },
+        "preprocess": {
+          "channel": "green",
+          "clahe": {
+            "clip_limit": 2.0,
+            "enabled": true,
+            "tile_grid_size": [
+              8,
+              8
+            ]
+          },
+          "denoise": {
+            "median_kernel": 0
+          },
+          "gaussian_sigma": 0.0,
+          "invert": true
+        },
+        "spec_version": "1.3",
+        "task_id": "chase_db1",
+        "threshold": {
+          "block_size": 61,
+          "c": 2.0,
+          "method": "adaptive_gaussian"
+        }
+      },
+      "image_macro_dice": 0.14232300877642487,
+      "patient_macro_dice": 0.14232300877642487
+    },
+    {
+      "config": {
+        "checkpoint_path": null,
+        "checkpoint_sha256": null,
+        "model_id": "adaptive_threshold",
+        "postprocess": {
+          "min_component_area": 0,
+          "morphology": null
+        },
+        "preprocess": {
+          "channel": "green",
+          "clahe": {
+            "clip_limit": 2.0,
+            "enabled": true,
+            "tile_grid_size": [
+              8,
+              8
+            ]
+          },
+          "denoise": {
+            "median_kernel": 3
+          },
+          "gaussian_sigma": 0.0,
+          "invert": true
+        },
+        "spec_version": "1.3",
+        "task_id": "chase_db1",
+        "threshold": {
+          "block_size": 61,
+          "c": 2.0,
+          "method": "adaptive_gaussian"
+        }
+      },
+      "image_macro_dice": 0.14217600333262653,
+      "patient_macro_dice": 0.14217600333262653
+    },
+    {
+      "config": {
+        "checkpoint_path": null,
+        "checkpoint_sha256": null,
+        "model_id": "adaptive_threshold",
+        "postprocess": {
+          "min_component_area": 0,
+          "morphology": null
+        },
+        "preprocess": {
+          "channel": "green",
+          "clahe": {
+            "clip_limit": 1.0,
+            "enabled": true,
+            "tile_grid_size": [
+              8,
+              8
+            ]
+          },
+          "denoise": {
+            "median_kernel": 0
+          },
+          "gaussian_sigma": 0.0,
+          "invert": true
+        },
+        "spec_version": "1.3",
+        "task_id": "chase_db1",
+        "threshold": {
+          "block_size": 61,
+          "c": 2.0,
+          "method": "adaptive_gaussian"
+        }
+      },
+      "image_macro_dice": 0.1384589929495056,
+      "patient_macro_dice": 0.1384589929495056
+    }
+  ]
+}

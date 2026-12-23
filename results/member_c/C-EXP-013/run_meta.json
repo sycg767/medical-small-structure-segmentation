@@ -1,0 +1,66 @@
+{
+  "task_id": "duke_dme",
+  "model_id": "medsam",
+  "experiment_id": "C-EXP-013",
+  "code_commit_sha": "332692aed415f1fed4ae12a3b66e2708031e7cf5",
+  "dataset_version": "duke_dme_v1",
+  "splits_sha256": "a1456b78fb51a04a93cde5dbc435b9191c66196ab71e79d11e88017e108359eb",
+  "checkpoint_sha256": "0c4c00c9205bc61fc09e0d9754278fbf4077978b5851f75f9cb6873bef2a0fd8",
+  "split": "test",
+  "prompt_mode": "auto",
+  "seed": 42,
+  "status": "PASS",
+  "expected_samples": 22,
+  "completed_samples": 22,
+  "failed_samples": 0,
+  "config_sha256": "ceb550e086b2130df7453abce929d6cc6ac391d0b98a8009e85efd5f06ac4154",
+  "training": {
+    "train": 66,
+    "train_prompted": 43,
+    "val": 22,
+    "train_prompted_negative": 1,
+    "val_prompted": 14,
+    "lora_params": 49152,
+    "decoder_params": 4058340,
+    "best": {
+      "epoch": 2,
+      "key": [
+        0.6656269511996944,
+        0.6017664603047443
+      ],
+      "scores": {
+        "all": 0.7294874420946444,
+        "positive": 0.6017664603047443
+      }
+    },
+    "checkpoint_path": "checkpoints/medsam/finetuned/medsam_duke_dme_joint_lora_001.pth",
+    "checkpoint_sha256": "0c4c00c9205bc61fc09e0d9754278fbf4077978b5851f75f9cb6873bef2a0fd8",
+    "recipe_sha256": "ff52f974484e8c31370e3f64fab55585c4a3d578971be751e0b38283e758ed0a",
+    "dataset_version": "duke_dme_v1",
+    "best_sha256": "744d8f4b01b3bec1a5544d0c5f30ac52403952c09afa4d29c53d43a140310cb5",
+    "train_time_s": 188.38999999999942,
+    "train_peak_bytes": 3887790592,
+    "command": [
+      "python",
+      "-m",
+      "tools.finetune_medsam_lora",
+      "--task",
+      "all"
+    ],
+    "ended_at": "2026-12-17T07:10:55.288891+00:00"
+  },
+  "prompted_samples": 16,
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "evaluation_version": "1.3",
+  "torch_version": "2.10.0+cu126",
+  "command": [
+    "python",
+    "-m",
+    "tools.evaluate_medsam_lora",
+    "--task",
+    "duke_dme"
+  ],
+  "eval_session_s": 14.437999999994645,
+  "eval_peak_bytes": 2903860224
+}

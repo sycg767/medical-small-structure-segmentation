@@ -1,0 +1,4 @@
+# Member A V3 uses OpenCV morphology, Hessian filters and resizing.
+# Headless keeps the Web runtime free of desktop GUI dependencies.
+-r shared.txt
+opencv-python-headless==5.1.0.95

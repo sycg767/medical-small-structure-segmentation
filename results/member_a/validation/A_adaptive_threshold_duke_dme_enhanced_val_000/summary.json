@@ -1,0 +1,100 @@
+{
+  "base_all_patient_macro_dice": 0.019299256528430935,
+  "base_pred_only_negative_images": 7,
+  "base_score": 0.022997632405011383,
+  "candidate_count": 24,
+  "dataset_version": "duke_dme_v1",
+  "model_id": "adaptive_threshold",
+  "n_images": 22,
+  "n_patients": 2,
+  "run_id": "A_adaptive_threshold_duke_dme_enhanced_val_000",
+  "selected_all_patient_macro_dice": 0.028146307989664245,
+  "selected_pred_only_negative_images": 7,
+  "selected_score": 0.03323829338385306,
+  "selection_metric": "gt_positive_patient_macro_dice",
+  "spec_version": "1.3",
+  "split": "val",
+  "splits_sha256": "a1456b78fb51a04a93cde5dbc435b9191c66196ab71e79d11e88017e108359eb",
+  "status": "PASS",
+  "task_id": "duke_dme",
+  "top_candidates": [
+    {
+      "all_patient_macro_dice": 0.028146307989664245,
+      "gt_positive_patient_macro_dice": 0.03323829338385306,
+      "postprocess": {
+        "fov_mask": {
+          "enabled": false,
+          "fill_holes": true,
+          "largest_component": true,
+          "min_intensity": 20
+        },
+        "global_contrast_gate": {
+          "enabled": false,
+          "max_foreground_fraction": 1.0,
+          "min_dynamic_range": 0.0
+        },
+        "min_component_area": 200,
+        "morphology": {
+          "kernel_size": [
+            3,
+            3
+          ],
+          "operation": "open"
+        }
+      },
+      "pred_only_negative_images": 7
+    },
+    {
+      "all_patient_macro_dice": 0.1182201569602625,
+      "gt_positive_patient_macro_dice": 0.03140076111916926,
+      "postprocess": {
+        "fov_mask": {
+          "enabled": false,
+          "fill_holes": true,
+          "largest_component": true,
+          "min_intensity": 20
+        },
+        "global_contrast_gate": {
+          "enabled": true,
+          "max_foreground_fraction": 0.45,
+          "min_dynamic_range": 10.0
+        },
+        "min_component_area": 200,
+        "morphology": {
+          "kernel_size": [
+            3,
+            3
+          ],
+          "operation": "open"
+        }
+      },
+      "pred_only_negative_images": 5
+    },
+    {
+      "all_patient_macro_dice": 0.1182201569602625,
+      "gt_positive_patient_macro_dice": 0.03140076111916926,
+      "postprocess": {
+        "fov_mask": {
+          "enabled": false,
+          "fill_holes": true,
+          "largest_component": true,
+          "min_intensity": 20
+        },
+        "global_contrast_gate": {
+          "enabled": true,
+          "max_foreground_fraction": 0.45,
+          "min_dynamic_range": 20.0
+        },
+        "min_component_area": 200,
+        "morphology": {
+          "kernel_size": [
+            3,
+            3
+          ],
+          "operation": "open"
+        }
+      },
+      "pred_only_negative_images": 5
+    }
+  ]
+}

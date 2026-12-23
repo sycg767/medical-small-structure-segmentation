@@ -1,0 +1,33 @@
+{
+  "spec_version": "1.3",
+  "run_id": "C_medsam_chase_db1_oracle_001",
+  "experiment_id": "C-EXP-004",
+  "model_id": "medsam",
+  "task_id": "chase_db1",
+  "split": "test",
+  "dataset_version": "chase_db1_v1",
+  "splits_sha256": "5661c87da511c07cf0392af0e11d9700ce5d1e024a6c3d67aa5a355de4ef4103",
+  "dataset_files_sha256": "67380bde8c3364ecf9fae89cc192280bc5a05bfe9b180bf6fd037399c45dd85e",
+  "dataset_meta_sha256": "824441f7629dc98f2217983557c1b34c280ab52c543463c6ddc8f1befc4bc5cd",
+  "checkpoint_sha256": "34b34b78c1d18cb8c6bf84cf9c00e135d6d6c965699f3c0e31ef1bc9dcb5be74",
+  "config_sha256": "38fd84e328f691c7b0ece448ed835f1ff830e4a3f2886768d963419f6babaaa1",
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "seed": 42,
+  "prompt_mode": "oracle",
+  "expected_samples": 8,
+  "completed_samples": 8,
+  "failed_samples": 0,
+  "status": "PASS",
+  "command": [
+    "python",
+    "-m",
+    "tools.run_medsam_oracle",
+    "--task",
+    "chase_db1",
+    "--device",
+    "cuda:0"
+  ],
+  "cuda_peak_allocated_bytes": 2903204864,
+  "code_commit_sha": "332692aed415f1fed4ae12a3b66e2708031e7cf5"
+}

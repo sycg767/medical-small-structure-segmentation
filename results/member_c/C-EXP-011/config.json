@@ -1,0 +1,65 @@
+{
+  "spec_version": "1.3",
+  "model_id": "medsam",
+  "task_id": "ultrasound",
+  "checkpoint_path": "checkpoints/medsam/shared/medsam_vit_b.pth",
+  "checkpoint_sha256": "34b34b78c1d18cb8c6bf84cf9c00e135d6d6c965699f3c0e31ef1bc9dcb5be74",
+  "source": "https://zenodo.org/records/10689643",
+  "preprocess": "RGB uint8; cubic resize with antialiasing to 1024x1024; per-image min-max normalization",
+  "input_size_or_patch": 1024,
+  "threshold": 0.5,
+  "postprocess": "Bilinear resize of probabilities to original HxW; threshold then per-box union",
+  "prompt_strategy": {
+    "task_id": "ultrasound",
+    "protocol": "learned_heatmap_box_presence_v1",
+    "score_threshold": 0.8855048131942749,
+    "padding": 0.04,
+    "max_boxes": 1,
+    "fallback_size": [
+      0.14655172413793102,
+      0.2761904761904762
+    ],
+    "localizer_sha256": "87d41ff5a7a651c3480a2ee792635d80846af07ae514654c62c8dcbfbcbdcfd0",
+    "input_shape": [
+      128,
+      192
+    ],
+    "baseline_checkpoint_sha256": "34b34b78c1d18cb8c6bf84cf9c00e135d6d6c965699f3c0e31ef1bc9dcb5be74",
+    "score": "heat_top_1_over_256",
+    "localizer_path": "experiments/C_medsam_ultrasound_val_learned_prompts_001/localizer.pth",
+    "box_device": "cuda:0",
+    "score_device": "cpu",
+    "score_batch_size": 24
+  },
+  "experiment_id": "C-EXP-011",
+  "split": "test",
+  "prompt_mode": "auto",
+  "seed": 42,
+  "dataset_version": "ultrasound_v1",
+  "splits_sha256": "c3c5f051950cb0f7c4460a3497f6314b7c38d1cb158675cefabb78b25da25298",
+  "release_hashes": {
+    "dataset_meta.json": "23bed6ee12f08d42c6f840c00d449c6ffb989e448001679408fd7ca2bea45634",
+    "splits.csv": "c3c5f051950cb0f7c4460a3497f6314b7c38d1cb158675cefabb78b25da25298",
+    "dataset_files.sha256": "c0ffbeebecbc8a765716f03ae9d18625f5120876ad1ffb42680632be2c018a6c"
+  },
+  "validation_selection": {
+    "path": "results/member_c/validation/C_medsam_ultrasound_val_learned_prompts_001/heat_gate/config.json",
+    "sha256": "b7d22fe0e23eca934458ab47fedde3471e186edfd77c0e474f01df87cac66363",
+    "summary_sha256": "3feb3312fd24f3035ee50d05be4510607f8927b848bd33fce1615db8f155995b"
+  },
+  "baseline_config_sha256": "37da9f4c276ddd026203fd0bd21302a18fbd1e885d3521b1e91f7ea971eb0827",
+  "baseline_summary_sha256": "f6175b19026d6aa53e63f4967a6b7403d2464eec783ef3d035e17b2079260e0e",
+  "baseline_experiment_id": "C-EXP-003",
+  "code_commit_sha": "332692aed415f1fed4ae12a3b66e2708031e7cf5",
+  "source_sha256": {
+    "tools/run_medsam_frozen_prompts.py": "8f2ce4ba7d5d5862f5346de018865f3383d7f55536e7942bd18db413ffb8c980",
+    "tools/calibrate_medsam_heat_gate.py": "b12877060dc8a21b81cf88d76ac9addcfef6451566d5efdf707bea0bcac86b9b",
+    "models/medsam/learned_prompts.py": "b6eb99df02051edb6c60ebf6c4e7a4af8fd3b0dd6ebe7a5ff31e681c7c4fa4b8",
+    "models/medsam/adapter.py": "96cfb02619ac926f18499e9464419285bcc1fcd96f44bf7c62452aad96769a41",
+    "shared/dataset.py": "98a4de6f6ca67016d3f3b153821439df75b3858c72bebc18f6c30cd0147c3abf",
+    "shared/metrics.py": "469921c2fdc6bc91e74ccf79458ab31c341e5ee42ce7a405acf71cb9e9cd05a8",
+    "shared/aggregate.py": "80de247cf96d0c2dd9527664302c84e97ffef7671432d0f764b024b4e49d02f7",
+    "scripts/evaluate.py": "8431a7e9a22c5cfb44bc4e74d5b8c5ce2c33a65158c1ac0eeb2f983d3a6b19e7"
+  },
+  "frozen_at_utc": "2026-12-10T07:36:14.566708+00:00"
+}

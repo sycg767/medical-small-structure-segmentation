@@ -1,0 +1,151 @@
+{
+  "completed_at_utc": "2026-12-23T08:14:59.001143+00:00",
+  "variants": [
+    {
+      "variant": "wo_early_vit",
+      "use_early_vit": false,
+      "use_mote": true,
+      "best_epoch": 45,
+      "gate": {
+        "threshold": 0.6,
+        "min_area": 0,
+        "min_peak": 0.0
+      },
+      "mean_infer_ms": 61.36,
+      "chase_test": {
+        "dice": {
+          "patient_macro": 0.7475345305582629,
+          "image_macro": 0.7475345305582629,
+          "n_valid_images": 8,
+          "n_valid_patients": 4,
+          "valid_image_fraction": 1.0
+        },
+        "iou": {
+          "patient_macro": 0.5970181567603594,
+          "image_macro": 0.5970181567603594,
+          "n_valid_images": 8,
+          "n_valid_patients": 4,
+          "valid_image_fraction": 1.0
+        },
+        "precision": {
+          "patient_macro": 0.7273829411147037,
+          "image_macro": 0.7273829411147037,
+          "n_valid_images": 8,
+          "n_valid_patients": 4,
+          "valid_image_fraction": 1.0
+        },
+        "recall": {
+          "patient_macro": 0.7699578468830813,
+          "image_macro": 0.7699578468830813,
+          "n_valid_images": 8,
+          "n_valid_patients": 4,
+          "valid_image_fraction": 1.0
+        },
+        "hd95": {
+          "patient_macro": 45.86966112863956,
+          "image_macro": 45.86966112863956,
+          "n_valid_images": 8,
+          "n_valid_patients": 4,
+          "valid_image_fraction": 1.0
+        }
+      },
+      "drive_zero_shot": {
+        "n_cases": 20,
+        "threshold": 0.6,
+        "dice": {
+          "mean": 0.7104129759478808,
+          "std": 0.01992830408688807
+        },
+        "iou": {
+          "mean": 0.5512552116590778,
+          "std": 0.024024897544042773
+        },
+        "precision": {
+          "mean": 0.8188661695380036,
+          "std": 0.03799766901516248
+        },
+        "recall": {
+          "mean": 0.6299299456086377,
+          "std": 0.039021696852453706
+        },
+        "hd95": {
+          "mean": 23.10087791529571,
+          "std": 3.592264433159436
+        }
+      }
+    },
+    {
+      "variant": "wo_mote",
+      "use_early_vit": true,
+      "use_mote": false,
+      "best_epoch": 35,
+      "gate": {
+        "threshold": 0.5,
+        "min_area": 0,
+        "min_peak": 0.0
+      },
+      "mean_infer_ms": 58.79,
+      "chase_test": {
+        "dice": {
+          "patient_macro": 0.7550618334653049,
+          "image_macro": 0.7550618334653049,
+          "n_valid_images": 8,
+          "n_valid_patients": 4,
+          "valid_image_fraction": 1.0
+        },
+        "iou": {
+          "patient_macro": 0.606685321907372,
+          "image_macro": 0.6066853219073721,
+          "n_valid_images": 8,
+          "n_valid_patients": 4,
+          "valid_image_fraction": 1.0
+        },
+        "precision": {
+          "patient_macro": 0.7405164276119381,
+          "image_macro": 0.7405164276119381,
+          "n_valid_images": 8,
+          "n_valid_patients": 4,
+          "valid_image_fraction": 1.0
+        },
+        "recall": {
+          "patient_macro": 0.7725984562895525,
+          "image_macro": 0.7725984562895525,
+          "n_valid_images": 8,
+          "n_valid_patients": 4,
+          "valid_image_fraction": 1.0
+        },
+        "hd95": {
+          "patient_macro": 37.337696270298515,
+          "image_macro": 37.337696270298515,
+          "n_valid_images": 8,
+          "n_valid_patients": 4,
+          "valid_image_fraction": 1.0
+        }
+      },
+      "drive_zero_shot": {
+        "n_cases": 20,
+        "threshold": 0.5,
+        "dice": {
+          "mean": 0.7171712663386651,
+          "std": 0.029329922040818565
+        },
+        "iou": {
+          "mean": 0.5598630040669004,
+          "std": 0.03537235251246896
+        },
+        "precision": {
+          "mean": 0.8500064958138134,
+          "std": 0.03459352039199364
+        },
+        "recall": {
+          "mean": 0.6240336572850633,
+          "std": 0.05460409732069806
+        },
+        "hd95": {
+          "mean": 20.10759668322094,
+          "std": 3.841155474301807
+        }
+      }
+    }
+  ]
+}

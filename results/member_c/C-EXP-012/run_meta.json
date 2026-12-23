@@ -1,0 +1,66 @@
+{
+  "task_id": "chase_db1",
+  "model_id": "medsam",
+  "experiment_id": "C-EXP-012",
+  "code_commit_sha": "332692aed415f1fed4ae12a3b66e2708031e7cf5",
+  "dataset_version": "chase_db1_v1",
+  "splits_sha256": "5661c87da511c07cf0392af0e11d9700ce5d1e024a6c3d67aa5a355de4ef4103",
+  "checkpoint_sha256": "c6ca21c067304501d9f0c46b852081f896c49a84fe6bae65ae18789f933a52b5",
+  "split": "test",
+  "prompt_mode": "auto",
+  "seed": 42,
+  "status": "PASS",
+  "expected_samples": 8,
+  "completed_samples": 8,
+  "failed_samples": 0,
+  "config_sha256": "79bcd4000d5a5d2eadf21e88f151249322f2f82b71898a59f1615f4be4194e65",
+  "training": {
+    "train": 16,
+    "train_prompted": 16,
+    "val": 4,
+    "train_prompted_negative": 0,
+    "val_prompted": 4,
+    "lora_params": 49152,
+    "decoder_params": 4058340,
+    "best": {
+      "epoch": 16,
+      "key": [
+        0.631963339983162,
+        0.631963339983162
+      ],
+      "scores": {
+        "all": 0.631963339983162,
+        "positive": 0.631963339983162
+      }
+    },
+    "checkpoint_path": "checkpoints/medsam/finetuned/medsam_chase_db1_joint_lora_001.pth",
+    "checkpoint_sha256": "c6ca21c067304501d9f0c46b852081f896c49a84fe6bae65ae18789f933a52b5",
+    "recipe_sha256": "0fd70d4614fb76f40d0ed544efd876e11691b0f4e6f252c2d46ca733a7e3c77a",
+    "dataset_version": "chase_db1_v1",
+    "best_sha256": "97ad88fc657fc26146d5fd2c126eeeb9e36b6d52710531e419787b1dee493fd8",
+    "train_time_s": 98.0,
+    "train_peak_bytes": 3887526400,
+    "command": [
+      "python",
+      "-m",
+      "tools.finetune_medsam_lora",
+      "--task",
+      "all"
+    ],
+    "ended_at": "2026-12-17T07:07:46.384236+00:00"
+  },
+  "prompted_samples": 8,
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "evaluation_version": "1.3",
+  "torch_version": "2.10.0+cu126",
+  "command": [
+    "python",
+    "-m",
+    "tools.evaluate_medsam_lora",
+    "--task",
+    "chase_db1"
+  ],
+  "eval_session_s": 11.469000000011874,
+  "eval_peak_bytes": 2903204864
+}

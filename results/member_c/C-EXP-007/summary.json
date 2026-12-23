@@ -1,0 +1,118 @@
+{
+  "hd95_unit": "px",
+  "all": {
+    "n_images": 8,
+    "n_patients": 4,
+    "n_gt_positive_images": 8,
+    "n_complete_misses": 0,
+    "n_negative_false_positives": 0,
+    "empty_cases": {
+      "both_empty": 0,
+      "gt_only": 0,
+      "pred_only": 0,
+      "both_nonempty": 8
+    },
+    "metrics": {
+      "dice": {
+        "patient_macro": 0.584859711962184,
+        "image_macro": 0.584859711962184,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "patient_macro": 0.4134878135647996,
+        "image_macro": 0.41348781356479963,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "patient_macro": 0.6192284101229081,
+        "image_macro": 0.6192284101229081,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "recall": {
+        "patient_macro": 0.5563951620661377,
+        "image_macro": 0.5563951620661377,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "hd95": {
+        "patient_macro": 48.56480090721422,
+        "image_macro": 48.56480090721422,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      }
+    }
+  },
+  "gt_positive": {
+    "n_images": 8,
+    "n_patients": 4,
+    "n_gt_positive_images": 8,
+    "n_complete_misses": 0,
+    "n_negative_false_positives": 0,
+    "empty_cases": {
+      "both_empty": 0,
+      "gt_only": 0,
+      "pred_only": 0,
+      "both_nonempty": 8
+    },
+    "metrics": {
+      "dice": {
+        "patient_macro": 0.584859711962184,
+        "image_macro": 0.584859711962184,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "patient_macro": 0.4134878135647996,
+        "image_macro": 0.41348781356479963,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "patient_macro": 0.6192284101229081,
+        "image_macro": 0.6192284101229081,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "recall": {
+        "patient_macro": 0.5563951620661377,
+        "image_macro": 0.5563951620661377,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "hd95": {
+        "patient_macro": 48.56480090721422,
+        "image_macro": 48.56480090721422,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      }
+    }
+  },
+  "task_id": "chase_db1",
+  "model_id": "medsam",
+  "split": "test",
+  "prompt_mode": "auto",
+  "strategy_id": "retinal_quadrants",
+  "scope": "full split (fine-tuned mask decoder)",
+  "dataset_version": "chase_db1_v1",
+  "splits_sha256": "5661c87da511c07cf0392af0e11d9700ce5d1e024a6c3d67aa5a355de4ef4103",
+  "run_id": "C_medsam_chase_db1_decoder_ft_001",
+  "status": "PASS",
+  "mean_timing_ms": {
+    "prompt_ms": 27.303462499730813,
+    "inference_ms": 1705.846337499679,
+    "total_ms": 1733.1497999994099
+  }
+}

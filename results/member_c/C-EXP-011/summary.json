@@ -1,0 +1,112 @@
+{
+  "hd95_unit": "px",
+  "all": {
+    "n_images": 813,
+    "n_patients": 7,
+    "n_gt_positive_images": 325,
+    "n_complete_misses": 21,
+    "n_negative_false_positives": 262,
+    "empty_cases": {
+      "both_empty": 226,
+      "gt_only": 21,
+      "pred_only": 262,
+      "both_nonempty": 304
+    },
+    "metrics": {
+      "dice": {
+        "patient_macro": 0.5836456045097265,
+        "image_macro": 0.5814460267180915,
+        "n_valid_images": 813,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "patient_macro": 0.5424718297087348,
+        "image_macro": 0.5408755119457483,
+        "n_valid_images": 813,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "patient_macro": 0.40205638790738246,
+        "image_macro": 0.44566062857900657,
+        "n_valid_images": 566,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 0.6961869618696187
+      },
+      "recall": {
+        "patient_macro": 0.6866254803553615,
+        "image_macro": 0.7652459404473522,
+        "n_valid_images": 325,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 0.3997539975399754
+      },
+      "hd95": {
+        "patient_macro": 30.239232719108127,
+        "image_macro": 25.88939838639769,
+        "n_valid_images": 304,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 0.37392373923739236
+      }
+    }
+  },
+  "gt_positive": {
+    "n_images": 325,
+    "n_patients": 7,
+    "n_gt_positive_images": 325,
+    "n_complete_misses": 21,
+    "n_negative_false_positives": 0,
+    "empty_cases": {
+      "both_empty": 0,
+      "gt_only": 21,
+      "pred_only": 0,
+      "both_nonempty": 304
+    },
+    "metrics": {
+      "dice": {
+        "patient_macro": 0.6808435234344288,
+        "image_macro": 0.7591249837594106,
+        "n_valid_images": 325,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "patient_macro": 0.5880553332578549,
+        "image_macro": 0.6576362806519799,
+        "n_valid_images": 325,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "patient_macro": 0.7941627351408735,
+        "image_macro": 0.8297497229464398,
+        "n_valid_images": 304,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 0.9353846153846154
+      },
+      "recall": {
+        "patient_macro": 0.6866254803553615,
+        "image_macro": 0.7652459404473522,
+        "n_valid_images": 325,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      },
+      "hd95": {
+        "patient_macro": 30.239232719108127,
+        "image_macro": 25.88939838639769,
+        "n_valid_images": 304,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 0.9353846153846154
+      }
+    }
+  },
+  "task_id": "ultrasound",
+  "model_id": "medsam",
+  "split": "test",
+  "prompt_mode": "auto",
+  "scope": "full split",
+  "dataset_version": "ultrasound_v1",
+  "splits_sha256": "c3c5f051950cb0f7c4460a3497f6314b7c38d1cb158675cefabb78b25da25298",
+  "prompt_strategy_id": "learned_tight_box_heat_gate_v1",
+  "baseline_experiment_id": "C-EXP-003"
+}

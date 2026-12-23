@@ -1,0 +1,110 @@
+{
+  "all": {
+    "empty_cases": {
+      "both_empty": 0,
+      "both_nonempty": 325,
+      "gt_only": 0,
+      "pred_only": 488
+    },
+    "metrics": {
+      "dice": {
+        "image_macro": 0.025793212688418603,
+        "n_valid_images": 813,
+        "n_valid_patients": 7,
+        "patient_macro": 0.026294411949457377,
+        "valid_image_fraction": 1.0
+      },
+      "hd95": {
+        "image_macro": 297.03174655490375,
+        "n_valid_images": 325,
+        "n_valid_patients": 7,
+        "patient_macro": 296.1547238573917,
+        "valid_image_fraction": 0.3997539975399754
+      },
+      "iou": {
+        "image_macro": 0.013357951951677507,
+        "n_valid_images": 813,
+        "n_valid_patients": 7,
+        "patient_macro": 0.013619834842591553,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "image_macro": 0.013970480920867645,
+        "n_valid_images": 813,
+        "n_valid_patients": 7,
+        "patient_macro": 0.014246985539716412,
+        "valid_image_fraction": 1.0
+      },
+      "recall": {
+        "image_macro": 0.4454984165061057,
+        "n_valid_images": 325,
+        "n_valid_patients": 7,
+        "patient_macro": 0.4428589571736784,
+        "valid_image_fraction": 0.3997539975399754
+      }
+    },
+    "n_complete_misses": 0,
+    "n_gt_positive_images": 325,
+    "n_images": 813,
+    "n_negative_false_positives": 488,
+    "n_patients": 7
+  },
+  "dataset_version": "ultrasound_v1",
+  "gt_positive": {
+    "empty_cases": {
+      "both_empty": 0,
+      "both_nonempty": 325,
+      "gt_only": 0,
+      "pred_only": 0
+    },
+    "metrics": {
+      "dice": {
+        "image_macro": 0.064522713586721,
+        "n_valid_images": 325,
+        "n_valid_patients": 7,
+        "patient_macro": 0.06140208545882383,
+        "valid_image_fraction": 1.0
+      },
+      "hd95": {
+        "image_macro": 297.03174655490375,
+        "n_valid_images": 325,
+        "n_valid_patients": 7,
+        "patient_macro": 296.1547238573917,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "image_macro": 0.033415430574504044,
+        "n_valid_images": 325,
+        "n_valid_patients": 7,
+        "patient_macro": 0.0317410673816511,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "image_macro": 0.034947695349739676,
+        "n_valid_images": 325,
+        "n_valid_patients": 7,
+        "patient_macro": 0.03314269774555852,
+        "valid_image_fraction": 1.0
+      },
+      "recall": {
+        "image_macro": 0.4454984165061057,
+        "n_valid_images": 325,
+        "n_valid_patients": 7,
+        "patient_macro": 0.4428589571736784,
+        "valid_image_fraction": 1.0
+      }
+    },
+    "n_complete_misses": 0,
+    "n_gt_positive_images": 325,
+    "n_images": 325,
+    "n_negative_false_positives": 0,
+    "n_patients": 7
+  },
+  "hd95_unit": "px",
+  "model_id": "adaptive_threshold",
+  "prompt_mode": "none",
+  "scope": "full split",
+  "split": "test",
+  "splits_sha256": "c3c5f051950cb0f7c4460a3497f6314b7c38d1cb158675cefabb78b25da25298",
+  "task_id": "ultrasound"
+}

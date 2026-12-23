@@ -3,18 +3,22 @@
 import argparse
 import base64
 import binascii
+import csv
 import importlib.util
 import io
 import json
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 import numpy as np
 from PIL import Image, UnidentifiedImageError
 
 from shared.contracts import MODEL_IDS, Prompt, validate_image, validate_mask, validate_prompt
+from shared.dataset import load_sample, read_samples
 from shared.metrics import evaluate
+from shared.paths import ROOT, data_root, task_root
 from shared.registry import load, settings
 
 TASKS = {"chase_db1": "CHASE_DB1 · 眼底血管", "duke_dme": "Duke DME · 视网膜积液", "ultrasound": "Ultrasound · 臂丛神经"}
@@ -38,6 +42,113 @@ def registry(device, allow_mock):
         if allow_mock:
             result[task].append(dict(id="mock", title=NAMES["mock"], available=True, reason="模拟输出"))
     return dict(tasks=TASKS, models=result, device=device, mock_enabled=allow_mock)
+
+
+def benchmarks():
+    path = ROOT / "results" / "benchmark_summary.csv"
+    if not path.is_file():
+        return {"rows": []}
+    with path.open(newline="", encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
+    return {"rows": rows}
+
+
+def list_local_samples(task, limit=18):
+    if task not in TASKS:
+        raise ValueError("不支持该任务")
+    try:
+        dataset = task_root(data_root(), task)
+        if not (dataset / "splits.csv").is_file():
+            return {"available": False, "samples": []}
+        rows = read_samples(dataset, "test")
+    except (OSError, ValueError):
+        return {"available": False, "samples": []}
+    positives = [r for r in rows if r.get("has_foreground") == "1"]
+    negatives = [r for r in rows if r.get("has_foreground") != "1"]
+    chosen = positives[: max(1, limit - 4)] + negatives[:4]
+    if len(chosen) < limit:
+        seen = {r["sample_id"] for r in chosen}
+        for r in rows:
+            if r["sample_id"] not in seen:
+                chosen.append(r)
+                seen.add(r["sample_id"])
+            if len(chosen) >= limit:
+                break
+    return {
+        "available": True,
+        "total_test": len(rows),
+        "samples": [
+            dict(
+                sample_id=r["sample_id"],
+                patient_id=r["patient_id"],
+                has_foreground=r.get("has_foreground") == "1",
+                width=int(r["width"]),
+                height=int(r["height"]),
+            )
+            for r in chosen
+        ],
+    }
+
+
+def load_local_sample(task, sample_id):
+    if task not in TASKS:
+        raise ValueError("不支持该任务")
+    dataset = task_root(data_root(), task)
+    rows = read_samples(dataset, "test")
+    match = next((r for r in rows if r["sample_id"] == sample_id), None)
+    if match is None:
+        raise ValueError(f"未在冻结测试集中找到样本：{sample_id}")
+    image, mask = load_sample(dataset, match)
+    image_uri = png_uri(image)
+    gt_uri = png_uri((mask * 255).astype(np.uint8))
+    return dict(
+        sample_id=sample_id,
+        patient_id=match["patient_id"],
+        has_foreground=match.get("has_foreground") == "1",
+        width=int(image.shape[1]),
+        height=int(image.shape[0]),
+        image_png=image_uri,
+        image_b64=image_uri.split(",", 1)[1],
+        gt_png=gt_uri,
+        gt_b64=gt_uri.split(",", 1)[1],
+    )
+
+
+def auto_prompt(task, encoded_image):
+    if task not in TASKS:
+        raise ValueError("不支持该任务")
+    config_path = ROOT / "configs" / f"medsam_{task}_auto_v1.json"
+    if not config_path.is_file():
+        raise ValueError("未找到该任务的 MedSAM 自动提示配置")
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    strategy = config.get("prompt_strategy")
+    if not strategy:
+        raise ValueError("自动提示配置缺少 prompt_strategy")
+    from models.medsam.automatic_prompts import candidate_prompt
+
+    image = decode(encoded_image)
+    if "relative_box" in strategy and "region" not in strategy:
+        validate_image(image)
+        h, w = image.shape[:2]
+        if int(image.max()) - int(image.min()) < strategy.get("min_dynamic_range", 8):
+            prompt = Prompt((), "auto")
+        else:
+            x0, y0, x1, y1 = strategy["relative_box"]
+            box = (
+                max(0, int(round(x0 * w))),
+                max(0, int(round(y0 * h))),
+                min(w, int(round(x1 * w))),
+                min(h, int(round(y1 * h))),
+            )
+            prompt = Prompt((box,), "auto")
+            validate_prompt(prompt, (h, w))
+    else:
+        prompt = candidate_prompt(image, strategy)
+    return dict(
+        boxes=[list(box) for box in prompt.boxes],
+        strategy_id=strategy.get("strategy_id", "auto"),
+        source="auto",
+    )
 
 
 def decode(encoded, *, is_mask=False):
@@ -72,6 +183,9 @@ def infer(payload, device, allow_mock):
     task, model = payload["task"], payload["model"]
     if task not in TASKS or (model not in MODEL_IDS and (model != "mock" or not allow_mock)):
         raise ValueError("不支持该任务或模型")
+    # CPU-only classical adapters remain usable alongside CUDA neural models.
+    if model in {"otsu", "adaptive_threshold"}:
+        device = "cpu"
     image = decode(payload["image"])
     validate_image(image)
     gt = decode(payload["gt"], is_mask=True) if payload.get("gt") else None
@@ -82,7 +196,10 @@ def infer(payload, device, allow_mock):
     boxes = tuple(tuple(box) for box in payload.get("boxes", ()))
     prompt = None
     if model == "medsam":
-        prompt = Prompt(boxes, "manual")
+        prompt_source = payload.get("prompt_source", "manual")
+        if prompt_source not in {"manual", "auto"}:
+            prompt_source = "manual"
+        prompt = Prompt(boxes, prompt_source)
         validate_prompt(prompt, image.shape[:2])
     elif boxes:
         raise ValueError("所选模型不接受框提示")
@@ -105,10 +222,12 @@ def infer(payload, device, allow_mock):
         start = time.perf_counter()
         prediction = predictor.predict(image, prompt=prompt)
         if device.startswith("cuda"):
+            import torch
             torch.cuda.synchronize(device)
         elapsed_ms = (time.perf_counter() - start) * 1000
     validate_mask(prediction, image.shape[:2])
-    return dict(mask_png=png_uri(prediction * 255), metrics=evaluate(prediction, gt) if gt is not None else None,
+    return dict(mask_png=png_uri(prediction * 255), gt_png=png_uri(gt * 255) if gt is not None else None,
+                metrics=evaluate(prediction, gt) if gt is not None else None,
                 task_id=task, model_id=model, config_sha256=config_hash, checkpoint_sha256=weight_hash,
                 prompt_source=prompt.source if prompt else "none", boxes=boxes, inference_ms=elapsed_ms,
                 device=device if model != "mock" else None, mock=model == "mock")
@@ -128,10 +247,21 @@ class Handler(BaseHTTPRequestHandler):
         self.respond(status, json.dumps(payload, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
 
     def do_GET(self):
-        if self.path == "/registry":
+        parsed = urlparse(self.path)
+        route = parsed.path
+        if route == "/registry":
             self.json_response(200, registry(self.server.device, self.server.allow_mock))
-        elif self.path in STATIC:
-            filename, mime = STATIC[self.path]
+        elif route == "/benchmarks":
+            self.json_response(200, benchmarks())
+        elif route == "/samples":
+            params = parse_qs(parsed.query)
+            task = params.get("task", [""])[0]
+            try:
+                self.json_response(200, list_local_samples(task))
+            except ValueError as error:
+                self.json_response(400, {"error": str(error)})
+        elif route in STATIC:
+            filename, mime = STATIC[route]
             self.respond(200, Path(__file__).with_name(filename).read_bytes(), mime)
         else:
             self.json_response(404, {"error": "页面不存在"})
@@ -143,7 +273,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get("Host") not in allowed or (origin and origin not in {f"http://{host}" for host in allowed}):
             self.json_response(403, {"error": "只接受本机页面发起的请求"})
             return
-        if self.path not in {"/preview", "/infer"}:
+        if self.path not in {"/preview", "/infer", "/sample-load", "/auto-prompt"}:
             self.json_response(404, {"error": "接口不存在"})
             return
         try:
@@ -154,6 +284,10 @@ class Handler(BaseHTTPRequestHandler):
             if self.path == "/preview":
                 pixels = decode(payload["image"])
                 result = dict(image_png=png_uri(pixels), height=pixels.shape[0], width=pixels.shape[1])
+            elif self.path == "/sample-load":
+                result = load_local_sample(payload["task"], payload["sample_id"])
+            elif self.path == "/auto-prompt":
+                result = auto_prompt(payload["task"], payload["image"])
             else:
                 result = infer(payload, self.server.device, self.server.allow_mock)
         except (OSError, ValueError, TypeError, KeyError, RuntimeError, ImportError) as error:

@@ -1,0 +1,179 @@
+{
+  "qualification_level": "ENGINEERING QUALIFICATION",
+  "timestamp_utc": "2026-12-17T09:09:14Z",
+  "hostname": "nb-11aaf4060110304f58-64df5bf48f-xqrk8",
+  "paths": {
+    "weights_path": "/root/cv-work-sam-octa/inputs/sam_vit_h_4b8939.pth",
+    "dataset_root": "/root/cv-work-sam-octa/datasets/OCTA-500",
+    "mapping_path": "/root/cv-work-sam-octa/code/octa500_3m_mapping.json",
+    "sam_octa_code_root": "/root/cv-work-sam-octa/code/SAM-OCTA-extend",
+    "project_root": "/workspace/research/cv-work-sam-octa",
+    "failover_root": "/root/cv-work-sam-octa/failover"
+  },
+  "tests": {
+    "1_ppu_device": {
+      "status": "PASS",
+      "torch_version": "2.10.0",
+      "torch_file": "/usr/local/lib/python3.12/site-packages/torch/__init__.py",
+      "torchvision_version": "0.25.0",
+      "torchvision_file": "/usr/local/lib/python3.12/site-packages/torchvision/__init__.py",
+      "cuda_available": true,
+      "device_count": 1,
+      "device_name": "PPU-ZW810E",
+      "device_capability": [
+        8,
+        0
+      ],
+      "accelerator_info": [
+        {
+          "id": 0,
+          "name": "PPU-ZW810E",
+          "total_gib": 96.0,
+          "used_gib": 0.0,
+          "free_gib": 96.02,
+          "total_bytes": 103079215104,
+          "free_bytes": 103097705456
+        }
+      ],
+      "ppu_smi_available": true,
+      "fp32_matmul_backward_ok": true,
+      "bf16_matmul_ok": true
+    },
+    "2_sam_vit_h_strict_load": {
+      "status": "PASS",
+      "size_bytes": 2564550879,
+      "sha256": "a7bf3b02f3ebf1267aba913ff637d9a2d5c33d3173bb679e46d9f338c26f262e",
+      "strict_load_missing_keys": 0,
+      "strict_load_unexpected_keys": 0,
+      "total_sam_params": 641090608,
+      "elapsed_sec": 14.47
+    },
+    "3_lora_injection": {
+      "status": "PASS",
+      "lora_rank": 4,
+      "num_lora_a_layers": 64,
+      "num_lora_b_layers": 64,
+      "trainable_param_tensors": 128,
+      "trainable_param_count": 655360,
+      "frozen_param_count": 641090608,
+      "trainable_ratio_pct": 0.1021
+    },
+    "4_real_image_forward": {
+      "status": "PASS",
+      "case_id": "10301",
+      "input_shape": [
+        1,
+        3,
+        304,
+        304
+      ],
+      "resized_input_shape": [
+        1,
+        3,
+        1024,
+        1024
+      ],
+      "output_shape": [
+        1,
+        1,
+        304,
+        304
+      ],
+      "zero_prompt_pred_range": [
+        0.305758,
+        0.697671
+      ],
+      "point_prompt_pred_range": [
+        0.0,
+        1.0
+      ],
+      "elapsed_sec": 14.05
+    },
+    "5_dice_loss_backward": {
+      "status": "PASS",
+      "dice_loss_step0": 0.930159,
+      "trainable_tensors_with_grad": 128,
+      "nonzero_grad_tensors": 64,
+      "total_grad_l2_norm": 0.009436,
+      "frozen_grads_all_none": true,
+      "peak_memory_gib": 18.74,
+      "elapsed_sec": 1.98
+    },
+    "6_optimizer_update": {
+      "status": "PASS",
+      "optimizer": "AdamW(lr=1e-3, weight_decay=1e-4)",
+      "changed_trainable_tensors": 128,
+      "total_weight_delta_l2": 0.560944,
+      "frozen_probe_delta": 0.0,
+      "loss_after_1_step": 0.927365
+    },
+    "7_checkpoint_save_sha_reload": {
+      "status": "PASS",
+      "checkpoint_path": "/root/cv-work-sam-octa/failover/smoke_test_ckpt/lora_sam_smoke.pth",
+      "size_bytes": 8008639,
+      "sha256": "60045f445582514e8dd2c544ea12f50ddd32f4d814fe0233fc01188e6ddd23ca",
+      "max_abs_diff_after_reload": 0.0,
+      "max_abs_diff_when_zeroed": 0.027277,
+      "elapsed_sec": 0.95
+    },
+    "8_dataset_verification": {
+      "status": "PASS",
+      "total_cases": 200,
+      "total_files": 800,
+      "splits": {
+        "train": 140,
+        "val": 10,
+        "test": 50
+      },
+      "image_shape": [
+        304,
+        304
+      ],
+      "mask_values": [
+        0,
+        255
+      ],
+      "faz_fg_pixels": {
+        "min": 667,
+        "median": 3430,
+        "max": 14703,
+        "mean": 3701.82
+      },
+      "physiological_layer_check": "200/200",
+      "duplicate_full_projection_groups": [
+        [
+          [
+            "10333",
+            "train"
+          ],
+          [
+            "10388",
+            "train"
+          ]
+        ]
+      ],
+      "cross_split_duplicates": 0,
+      "sha256sums_file_sha256": "1c3c265af820c021b7e7885cfd27adf55fb67d1d2dda4dd459456bbfae73702d",
+      "albumentations_pipeline_ok": true,
+      "elapsed_sec": 1.05
+    },
+    "9_oss_failover_and_recovery": {
+      "status": "PASS",
+      "live_oss_probe": {
+        "writable": false,
+        "target": "/workspace/research/cv-work-sam-octa",
+        "errno": 5,
+        "errno_name": "EIO",
+        "error": "[Errno 5] Input/output error: '/workspace/research/cv-work-sam-octa'"
+      },
+      "failover_triggered_by": "real_oss_error",
+      "local_manifest_path": "/root/cv-work-sam-octa/failover/smoke_failover_qual_001/failover_manifest.json",
+      "failover_status_before_replay": "LOCAL_COMPLETE_OSS_MIRROR_PENDING",
+      "recovery_replay_synced_files": 3,
+      "recovery_replay_status": "OSS_MIRRORED_COMPLETE",
+      "actual_oss_failover_status": "LOCAL_COMPLETE_OSS_MIRROR_PENDING"
+    }
+  },
+  "overall_status": "PASS",
+  "total_elapsed_sec": 37.4
+}

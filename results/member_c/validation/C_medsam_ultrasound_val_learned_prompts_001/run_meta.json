@@ -1,0 +1,18 @@
+{
+  "status": "VAL_COMPLETE",
+  "command": [
+    "python",
+    "-m",
+    "tools.validate_medsam_learned_prompts",
+    "--task",
+    "ultrasound",
+    "--run-id",
+    "C_medsam_ultrasound_val_learned_prompts_001",
+    "--resume"
+  ],
+  "config_sha256": "d98fc520b87a963f70c1b62eb993333a2e9e997c3c0673bfb41686aa67133d35",
+  "localizer_sha256": "87d41ff5a7a651c3480a2ee792635d80846af07ae514654c62c8dcbfbcbdcfd0",
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "completed_samples": 837
+}

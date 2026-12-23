@@ -1,0 +1,39 @@
+{
+  "checkpoint_path": null,
+  "checkpoint_sha256": null,
+  "model_id": "otsu",
+  "postprocess": {
+    "min_component_area": 0,
+    "morphology": null
+  },
+  "preprocess": {
+    "channel": "gray",
+    "clahe": {
+      "clip_limit": 2.0,
+      "enabled": true,
+      "tile_grid_size": [
+        8,
+        8
+      ]
+    },
+    "denoise": {
+      "median_kernel": 0
+    },
+    "gaussian_sigma": 0.0,
+    "invert": true
+  },
+  "selection": {
+    "candidate_count": 16,
+    "image_macro_dice": 0.015232689975354003,
+    "metric": "patient_macro_dice",
+    "run_id": "A_otsu_duke_dme_val_000",
+    "score": 0.015232689975354003,
+    "seed": 0,
+    "split": "val"
+  },
+  "spec_version": "1.3",
+  "task_id": "duke_dme",
+  "threshold": {
+    "method": "otsu"
+  }
+}

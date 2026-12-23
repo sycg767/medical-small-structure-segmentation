@@ -9,9 +9,13 @@ from pathlib import PurePosixPath
 MAX_BYTES = 2 * 1024 * 1024
 ROOT_FILES = {"README.md", "AGENTS.md", "pyproject.toml", ".gitignore", ".gitattributes",
               "datasets/README.md", "experiments/README.md", "reports/README.md"}
-CODE_DIRS = {"tools", "scripts", "shared", "models", "web", "tests", "configs", "requirements", "docs", ".github"}
-TEXT_SUFFIXES = {".py", ".json", ".txt", ".md", ".html", ".js", ".toml", ".yml", ".yaml"}
-PUBLIC_RESULTS = {"summary.json", "config.json", "run_meta.json", "README.md", "experiment_registry.csv", "benchmark_summary.csv"}
+CODE_DIRS = {"tools", "scripts", "shared", "models", "web", "tests", "configs", "requirements", "docs", ".github", "server_tools"}
+TEXT_SUFFIXES = {".py", ".sh", ".json", ".txt", ".md", ".html", ".js", ".ts", ".tsx", ".css", ".svg", ".cjs", ".mjs", ".toml", ".yml", ".yaml"}
+PUBLIC_RESULTS = {
+    "summary.json", "config.json", "run_meta.json", "README.md",
+    "experiment_registry.csv", "benchmark_summary.csv",
+    "ablation_summary.json", "overall_summary.json", "test_summary.json", "drive_zero_shot_summary.json",
+}
 PUBLIC_RELEASES = {"dataset_meta.json", "dataset_files.sha256", "splits.csv", "excluded_samples.csv", "index.json"}
 PRIVATE_NAMES = {"kaggle.json", ".netrc", ".npmrc", "credentials.json", "credentials", "secret", "secrets", "token.json"}
 SECRET = re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{25,}|github_pat_[A-Za-z0-9_]{25,}|AKIA[A-Z0-9]{16}|sk-(?:proj-)?[A-Za-z0-9_-]{32,})\b|-----BEGIN (?:[A-Z0-9]+ )?PRIVATE KEY-----")

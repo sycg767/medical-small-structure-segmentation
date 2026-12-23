@@ -1,0 +1,61 @@
+{
+  "base_config_path": "configs\\adaptive_threshold_duke_dme.json",
+  "base_config_sha256": "e6a94617e7a1e6ce1577ed52315777baae7a7b70bc23207f7dc32293135cb052",
+  "checkpoint_sha256": "",
+  "code_commit_sha": "PRE_GIT",
+  "command": [
+    "python",
+    "-m",
+    "tools.run_a_enhanced",
+    "--stage",
+    "test",
+    "--model",
+    "adaptive_threshold",
+    "--task",
+    "duke_dme"
+  ],
+  "completed_samples": 22,
+  "config_sha256": "5d2e5c12c17221ee2eb371da60d183137e82ef399481d7a01c5154d577f81454",
+  "dataset_files_sha256": "f22d409b699b0f7b951b8359b7e54ba40c822de5d6d90767e1c3e2ffca802c03",
+  "dataset_meta_sha256": "77023e60df7f33e3ab7c6be6b4c426b0c55f48a890d2dcd6644073f81cc6ac92",
+  "dataset_version": "duke_dme_v1",
+  "device": "cpu",
+  "environment_versions": {
+    "Pillow": "12.3.0",
+    "numpy": "2.4.6",
+    "opencv": null,
+    "python": "3.14.3",
+    "scipy": "1.18.0"
+  },
+  "expected_samples": 22,
+  "failed_samples": 0,
+  "model_id": "adaptive_threshold",
+  "predictor_source_sha256": "3a1eeed6210b6098aba2ea9fb0ed08a6daca4b935a7a1f42698766e79b42deab",
+  "prompt_mode": "none",
+  "run_id": "A_adaptive_threshold_duke_dme_enhanced_test_000",
+  "runner_source_sha256": "9b662a22a47f70d3a1cc3e5f6fb90a5d85152b49f7972b1cbc8b8a85bae28ab9",
+  "samples_in_summary": 22,
+  "seed": 0,
+  "shared_metrics_sha256": "469921c2fdc6bc91e74ccf79458ab31c341e5ee42ce7a405acf71cb9e9cd05a8",
+  "spec_version": "1.3",
+  "split": "test",
+  "splits_sha256": "a1456b78fb51a04a93cde5dbc435b9191c66196ab71e79d11e88017e108359eb",
+  "status": "PASS",
+  "task_id": "duke_dme",
+  "timing": {
+    "device": "cpu",
+    "excludes": [
+      "image loading",
+      "PNG writing",
+      "metric computation"
+    ],
+    "mean_inference_ms": 76.551968,
+    "measured_in_separate_pass": false,
+    "median_inference_ms": 74.52585,
+    "n_images": 22,
+    "p95_inference_ms": 95.5975,
+    "split": "test",
+    "total_inference_s": 1.684143
+  },
+  "variant": "enhanced_postprocess_v1"
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "ultrasound",
+  "protocol": "learned_heatmap_box_presence_v1",
+  "score_threshold": 0.8855048131942749,
+  "padding": 0.04,
+  "max_boxes": 1,
+  "fallback_size": [
+    0.14655172413793102,
+    0.2761904761904762
+  ],
+  "localizer_sha256": "87d41ff5a7a651c3480a2ee792635d80846af07ae514654c62c8dcbfbcbdcfd0",
+  "input_shape": [
+    128,
+    192
+  ],
+  "baseline_checkpoint_sha256": "34b34b78c1d18cb8c6bf84cf9c00e135d6d6c965699f3c0e31ef1bc9dcb5be74",
+  "score": "heat_top_1_over_256"
+}

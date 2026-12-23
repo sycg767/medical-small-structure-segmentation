@@ -1,0 +1,114 @@
+{
+  "hd95_unit": "px",
+  "all": {
+    "n_images": 22,
+    "n_patients": 2,
+    "n_gt_positive_images": 16,
+    "n_complete_misses": 0,
+    "n_negative_false_positives": 0,
+    "empty_cases": {
+      "both_empty": 6,
+      "gt_only": 0,
+      "pred_only": 0,
+      "both_nonempty": 16
+    },
+    "metrics": {
+      "dice": {
+        "patient_macro": 0.6544256612380976,
+        "image_macro": 0.6544256612380976,
+        "n_valid_images": 22,
+        "n_valid_patients": 2,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "patient_macro": 0.5382017240161864,
+        "image_macro": 0.5382017240161864,
+        "n_valid_images": 22,
+        "n_valid_patients": 2,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "patient_macro": 0.44884439555744227,
+        "image_macro": 0.4530700330082815,
+        "n_valid_images": 16,
+        "n_valid_patients": 2,
+        "valid_image_fraction": 0.7272727272727273
+      },
+      "recall": {
+        "patient_macro": 0.6711352702533016,
+        "image_macro": 0.6705164293810244,
+        "n_valid_images": 16,
+        "n_valid_patients": 2,
+        "valid_image_fraction": 0.7272727272727273
+      },
+      "hd95": {
+        "patient_macro": 68.08143812426003,
+        "image_macro": 70.15898286558355,
+        "n_valid_images": 16,
+        "n_valid_patients": 2,
+        "valid_image_fraction": 0.7272727272727273
+      }
+    }
+  },
+  "gt_positive": {
+    "n_images": 16,
+    "n_patients": 2,
+    "n_gt_positive_images": 16,
+    "n_complete_misses": 0,
+    "n_negative_false_positives": 0,
+    "empty_cases": {
+      "both_empty": 0,
+      "gt_only": 0,
+      "pred_only": 0,
+      "both_nonempty": 16
+    },
+    "metrics": {
+      "dice": {
+        "patient_macro": 0.5212683000504134,
+        "image_macro": 0.5248352842023842,
+        "n_valid_images": 16,
+        "n_valid_patients": 2,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "patient_macro": 0.36143097251535694,
+        "image_macro": 0.36502737052225626,
+        "n_valid_images": 16,
+        "n_valid_patients": 2,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "patient_macro": 0.44884439555744227,
+        "image_macro": 0.4530700330082815,
+        "n_valid_images": 16,
+        "n_valid_patients": 2,
+        "valid_image_fraction": 1.0
+      },
+      "recall": {
+        "patient_macro": 0.6711352702533016,
+        "image_macro": 0.6705164293810244,
+        "n_valid_images": 16,
+        "n_valid_patients": 2,
+        "valid_image_fraction": 1.0
+      },
+      "hd95": {
+        "patient_macro": 68.08143812426003,
+        "image_macro": 70.15898286558355,
+        "n_valid_images": 16,
+        "n_valid_patients": 2,
+        "valid_image_fraction": 1.0
+      }
+    }
+  },
+  "task_id": "duke_dme",
+  "model_id": "medsam",
+  "split": "test",
+  "prompt_mode": "auto",
+  "scope": "full split",
+  "dataset_version": "duke_dme_v1",
+  "splits_sha256": "a1456b78fb51a04a93cde5dbc435b9191c66196ab71e79d11e88017e108359eb",
+  "baseline_experiment_id": "C-EXP-010",
+  "experiment_id": "C-EXP-013",
+  "status": "PASS",
+  "prompt_strategy_id": "learned_heatmap_box_presence_v1"
+}

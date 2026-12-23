@@ -25,11 +25,35 @@ python scripts/verify_all.py
 
 从 [三人快速启动](docs/QUICKSTART.md) 选择 A、B 或 C。从模型推理到结果聚合均使用 `shared/`。模型配置沿用 `configs/<model_id>_<task_id>.json`，适配器在 `models/<model_id>/adapter.py`。数据和权重可通过 `MEDSEG_RAW_ROOT`、`MEDSEG_DATA_ROOT` 和 `MEDSEG_CHECKPOINT_ROOT` 更换本地位置。
 
+### MicroSeg Studio 新版 Web
+
+界面采用浅色医学科研风：灰白操作区、蓝色主操作和深色影像画布，关键文字及指标针对课堂展示放大。配色约定与验证记录见 [Web 展示样式](docs/WEB_VISUAL_STYLE.md)。
+
+在已准备好所选模型、数据和权重的环境中运行。新版使用已有的 FastAPI 后端和 Node.js 构建工具，后端同时提供静态页面与推理接口。首次运行需要安装依赖，前端源码变更后需重新构建。
+
 ```bash
-python -m web.app --device cpu --port 7860
+python -m pip install fastapi==0.139.2 uvicorn==0.51.0
+python -m pip install -r requirements/traditional.txt
+npm --prefix web/frontend ci
+npm --prefix web/frontend run build
+python -m web.backend.main --host 127.0.0.1 --port 8000 --device cpu --no-mock
 ```
 
-安装所选模型依赖并准备相应权重后，可把设备改为 `cuda:0`。MedSAM Web 接收原图框选，正式自动提示实验使用已冻结的任务配置。未交接模型在界面中显示不可用；开发 Mock 需显式开启。
+打开 [本机工作站](http://127.0.0.1:8000/)。有可用 CUDA 环境时可改为 `--device cuda:0`。演示时保留 `--no-mock`，未接入的模型会显示为不可用。
+
+成员 A 的 Otsu、自适应阈值、两种增强版和传统 V3 已接入眼底、Duke、超声与 FAZ；超声另提供 V3 置信度门控版本。它们在 CUDA 服务中仍明确使用 CPU，支持单图分割、模型对比与导出。FAZ 五种方法使用 `OCTA(ILM_OPL)`，已按官方 140/10/50 划分完成验证集选参及全量测试，详见 [FAZ 复跑报告](docs/MEMBER_A_FAZ_OFFICIAL_REPORT.md)。其余交付来源与验证范围见 [A 接入记录](docs/MEMBER_A_WEB_INTEGRATION.md)。
+
+- **图像分割**　按“01 选择影像 → 02 配置与分割 → 03 查看与保存结果”完成演示。支持示例选择及单帧 PNG、JPEG、TIFF 上传，显示影像来源、尺寸及完整模型名称。首次加载优先选用本机可用的 MedSAM 微调版；提示方式按模型能力展示。完成后自动滚动到结果区，集中显示方法、提示来源、推理耗时、GT 状态与单图指标。支持彩色叠加、二值掩膜、提取目标、轮廓和误差分布，并可保存原图尺寸的 PNG、指标 CSV 和结果 JSON。
+- **模型对比**　在同一张图上运行已接入的模型，查看预测、真实标注和单图指标。没有真实标注时不计算质量指标。
+- **实验分析**　从汇总表中分别查看基础实验、扩展实验和 Oracle 参考，缺失指标显示为横线。单图演示不会写入实验登记。
+
+“配置与分割”中的“高级设置”在当前页面展开：支持提示模型的自动提示预览、手动框选和坐标输入，上传或移除 GT，以及调整图层颜色和透明度。无 GT 时不计算质量指标，误差视图不可用。结果下方的“更多导出”提供原始掩膜、CSV 和 JSON。
+
+高级设置底部的“多视图工作台”保留病例筛选、胶片浏览、四宫格、卷帘和原有工具，顶部可返回分割演示，当前影像、提示和结果保持不变。焦点不在输入框、下拉框或按钮上时，可用方向键切换样本；F 切换演示模式，Esc 退出。缩放百分比以适应窗口为基准，标尺使用原图像素。
+
+“选择示例”中可预览原图与标注，展开数据集信息查看授权和划分。右上角的“系统设置”提供推理环境与模型管理，“关于项目”展示项目概览和进度。
+
+旧版单页工具仍可用 `python -m web.app --device cpu --port 7860` 启动。
 
 ## 验收入口
 

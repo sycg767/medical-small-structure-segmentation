@@ -1,0 +1,63 @@
+{
+  "checkpoint_path": null,
+  "checkpoint_sha256": null,
+  "model_id": "otsu",
+  "postprocess": {
+    "fov_mask": {
+      "enabled": false,
+      "fill_holes": true,
+      "largest_component": true,
+      "min_intensity": 20
+    },
+    "global_contrast_gate": {
+      "enabled": false,
+      "max_foreground_fraction": 1.0,
+      "min_dynamic_range": 0.0
+    },
+    "min_component_area": 200,
+    "morphology": {
+      "kernel_size": [
+        3,
+        3
+      ],
+      "operation": "open"
+    }
+  },
+  "preprocess": {
+    "channel": "gray",
+    "clahe": {
+      "clip_limit": 2.0,
+      "enabled": true,
+      "tile_grid_size": [
+        8,
+        8
+      ]
+    },
+    "denoise": {
+      "median_kernel": 0
+    },
+    "gaussian_sigma": 0.0,
+    "invert": true
+  },
+  "selection": {
+    "all_patient_macro_dice": 0.015507227323868219,
+    "base_all_patient_macro_dice": 0.015232689975354003,
+    "base_config": "configs/otsu_duke_dme.json",
+    "base_pred_only_negative_images": 7,
+    "base_score": 0.018147835924405362,
+    "candidate_count": 24,
+    "metric": "gt_positive_patient_macro_dice",
+    "pred_only_negative_images": 7,
+    "run_id": "A_otsu_duke_dme_enhanced_val_000",
+    "score": 0.018459736277579332,
+    "seed": 0,
+    "source_of_enhancement": "validation split only",
+    "split": "val",
+    "variant": "enhanced_postprocess_v1"
+  },
+  "spec_version": "1.3",
+  "task_id": "duke_dme",
+  "threshold": {
+    "method": "otsu"
+  }
+}

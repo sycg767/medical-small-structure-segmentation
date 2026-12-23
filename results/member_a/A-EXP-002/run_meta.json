@@ -1,0 +1,58 @@
+{
+  "checkpoint_sha256": "",
+  "code_commit_sha": "PRE_GIT",
+  "command": [
+    "python",
+    "-m",
+    "tools.run_a_baselines",
+    "--stage",
+    "test",
+    "--model",
+    "otsu",
+    "--task",
+    "duke_dme"
+  ],
+  "completed_samples": 22,
+  "config_sha256": "aaa749ee357ec10fa98172708f9264271528bd1521f7acf38610848c3c1fd76b",
+  "dataset_files_sha256": "f22d409b699b0f7b951b8359b7e54ba40c822de5d6d90767e1c3e2ffca802c03",
+  "dataset_meta_sha256": "77023e60df7f33e3ab7c6be6b4c426b0c55f48a890d2dcd6644073f81cc6ac92",
+  "dataset_version": "duke_dme_v1",
+  "device": "cpu",
+  "environment_versions": {
+    "Pillow": "12.3.0",
+    "numpy": "2.4.6",
+    "opencv": null,
+    "python": "3.14.3",
+    "scipy": "1.18.0"
+  },
+  "expected_samples": 22,
+  "failed_samples": 0,
+  "model_id": "otsu",
+  "predictor_source_sha256": "1d7d1ef94f40c464f1dd8e86f501bbbb23145627249052933df450cc05be8c42",
+  "prompt_mode": "none",
+  "run_id": "A_otsu_duke_dme_test_000",
+  "runner_source_sha256": "7d0517d59c054bbaabe48be408054eab615a0ef24cf8266171120cf98c8e6ff6",
+  "samples_in_summary": 22,
+  "seed": 0,
+  "shared_metrics_sha256": "469921c2fdc6bc91e74ccf79458ab31c341e5ee42ce7a405acf71cb9e9cd05a8",
+  "spec_version": "1.3",
+  "split": "test",
+  "splits_sha256": "a1456b78fb51a04a93cde5dbc435b9191c66196ab71e79d11e88017e108359eb",
+  "status": "PASS",
+  "task_id": "duke_dme",
+  "timing": {
+    "device": "cpu",
+    "excludes": [
+      "image loading",
+      "PNG writing",
+      "metric computation"
+    ],
+    "mean_inference_ms": 31.682091,
+    "measured_in_separate_pass": true,
+    "median_inference_ms": 31.32055,
+    "n_images": 22,
+    "p95_inference_ms": 34.1838,
+    "split": "test",
+    "total_inference_s": 0.697006
+  }
+}

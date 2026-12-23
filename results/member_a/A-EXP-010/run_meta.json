@@ -1,0 +1,61 @@
+{
+  "base_config_path": "configs\\adaptive_threshold_chase_db1.json",
+  "base_config_sha256": "41702ee4ba58963b16fe13e05df8c2a32cb49c00a475990924a0d900d673bf90",
+  "checkpoint_sha256": "",
+  "code_commit_sha": "PRE_GIT",
+  "command": [
+    "python",
+    "-m",
+    "tools.run_a_enhanced",
+    "--stage",
+    "test",
+    "--model",
+    "adaptive_threshold",
+    "--task",
+    "chase_db1"
+  ],
+  "completed_samples": 8,
+  "config_sha256": "ae5282983c8f1f07c032e4e232078da639d3ec71ea7bac17de76e47012e0d2d3",
+  "dataset_files_sha256": "67380bde8c3364ecf9fae89cc192280bc5a05bfe9b180bf6fd037399c45dd85e",
+  "dataset_meta_sha256": "824441f7629dc98f2217983557c1b34c280ab52c543463c6ddc8f1befc4bc5cd",
+  "dataset_version": "chase_db1_v1",
+  "device": "cpu",
+  "environment_versions": {
+    "Pillow": "12.3.0",
+    "numpy": "2.4.6",
+    "opencv": null,
+    "python": "3.14.3",
+    "scipy": "1.18.0"
+  },
+  "expected_samples": 8,
+  "failed_samples": 0,
+  "model_id": "adaptive_threshold",
+  "predictor_source_sha256": "3a1eeed6210b6098aba2ea9fb0ed08a6daca4b935a7a1f42698766e79b42deab",
+  "prompt_mode": "none",
+  "run_id": "A_adaptive_threshold_chase_db1_enhanced_test_000",
+  "runner_source_sha256": "9b662a22a47f70d3a1cc3e5f6fb90a5d85152b49f7972b1cbc8b8a85bae28ab9",
+  "samples_in_summary": 8,
+  "seed": 0,
+  "shared_metrics_sha256": "469921c2fdc6bc91e74ccf79458ab31c341e5ee42ce7a405acf71cb9e9cd05a8",
+  "spec_version": "1.3",
+  "split": "test",
+  "splits_sha256": "5661c87da511c07cf0392af0e11d9700ce5d1e024a6c3d67aa5a355de4ef4103",
+  "status": "PASS",
+  "task_id": "chase_db1",
+  "timing": {
+    "device": "cpu",
+    "excludes": [
+      "image loading",
+      "PNG writing",
+      "metric computation"
+    ],
+    "mean_inference_ms": 191.84375,
+    "measured_in_separate_pass": false,
+    "median_inference_ms": 189.4189,
+    "n_images": 8,
+    "p95_inference_ms": 223.4545,
+    "split": "test",
+    "total_inference_s": 1.53475
+  },
+  "variant": "enhanced_postprocess_v1"
+}

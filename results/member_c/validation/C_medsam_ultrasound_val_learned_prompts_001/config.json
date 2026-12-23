@@ -1,0 +1,67 @@
+{
+  "task_id": "ultrasound",
+  "model_id": "medsam",
+  "split": "val",
+  "train_split": "train",
+  "prompt_mode": "auto",
+  "prompt_protocol": "learned_heatmap_box_presence_v1",
+  "spec_version": "1.3",
+  "seed": 42,
+  "dataset_version": "ultrasound_v1",
+  "splits_sha256": "c3c5f051950cb0f7c4460a3497f6314b7c38d1cb158675cefabb78b25da25298",
+  "release_hashes": {
+    "dataset_meta.json": "23bed6ee12f08d42c6f840c00d449c6ffb989e448001679408fd7ca2bea45634",
+    "splits.csv": "c3c5f051950cb0f7c4460a3497f6314b7c38d1cb158675cefabb78b25da25298",
+    "dataset_files.sha256": "c0ffbeebecbc8a765716f03ae9d18625f5120876ad1ffb42680632be2c018a6c"
+  },
+  "base_config": "configs/medsam_ultrasound_auto_v1.json",
+  "base_config_sha256": "37da9f4c276ddd026203fd0bd21302a18fbd1e885d3521b1e91f7ea971eb0827",
+  "checkpoint_sha256": "34b34b78c1d18cb8c6bf84cf9c00e135d6d6c965699f3c0e31ef1bc9dcb5be74",
+  "device": "cuda:0",
+  "torch_version": "2.10.0+cu126",
+  "python_version": "3.12.10",
+  "code_commit_sha": "332692aed415f1fed4ae12a3b66e2708031e7cf5",
+  "source_sha256": {
+    "tools/validate_medsam_learned_prompts.py": "b9cb0dec349ea8852e32a9e5de5b1f2168e0d0523e80af9f0e5e0b01ed76e883",
+    "models/medsam/learned_prompts.py": "b6eb99df02051edb6c60ebf6c4e7a4af8fd3b0dd6ebe7a5ff31e681c7c4fa4b8",
+    "models/medsam/adapter.py": "96cfb02619ac926f18499e9464419285bcc1fcd96f44bf7c62452aad96769a41",
+    "models/medsam/automatic_prompts.py": "14000a6a3fcefb72b807224120bf161fe6fb90b7d9ffecf98ed55101c96bf822",
+    "shared/metrics.py": "469921c2fdc6bc91e74ccf79458ab31c341e5ee42ce7a405acf71cb9e9cd05a8",
+    "shared/aggregate.py": "80de247cf96d0c2dd9527664302c84e97ffef7671432d0f764b024b4e49d02f7",
+    "tools/run_medsam_ultrasound.py": "611013b4b45b54d33a4b343d80965ae374af3722cb7c913d9c1ca3701386af05"
+  },
+  "training": {
+    "n_images": 3908,
+    "input_shape": [
+      128,
+      192
+    ],
+    "epochs": 22,
+    "batch_size": 24,
+    "positive_heat_weight": 4.0,
+    "optimizer": "AdamW",
+    "lr": 0.0015
+  },
+  "validation": {
+    "n_images": 837,
+    "max_boxes": 1,
+    "paddings": {
+      "tight": 0.04,
+      "padded": 0.2
+    },
+    "gate_candidates": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      0.95
+    ],
+    "gate_rule": "min negative FP with at most 10% added complete misses and <=0.02 positive Dice loss"
+  }
+}

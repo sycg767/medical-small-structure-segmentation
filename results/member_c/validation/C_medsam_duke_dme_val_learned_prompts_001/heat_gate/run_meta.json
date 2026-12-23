@@ -1,0 +1,19 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "tools.calibrate_medsam_heat_gate",
+    "experiments/C_medsam_duke_dme_val_learned_prompts_001"
+  ],
+  "status": "VAL_COMPLETE",
+  "split": "val",
+  "task_id": "duke_dme",
+  "completed_samples": 22,
+  "config_sha256": "cef21832f9f48f7c75c1b429310115779f6f77f5f0248e100ce9225cdb093fc5",
+  "localizer_sha256": "507fdc0dd69a039872472b0089154f4bd5019f5b928e83938c6d7c4473d76f27",
+  "parent_config_sha256": "c5244bea4765bc59fe6f3f266742023e0221e44174b2cfcc86a8dc1717be9052",
+  "parent_summary_sha256": "ed4cf1d803229c8c0326df6d35f3ffb04008330f52398234ee2f6d8becca3954",
+  "calibrator_sha256": "b12877060dc8a21b81cf88d76ac9addcfef6451566d5efdf707bea0bcac86b9b",
+  "device": "cpu",
+  "torch_version": "2.10.0+cu126"
+}

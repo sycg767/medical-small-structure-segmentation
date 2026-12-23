@@ -1,0 +1,15 @@
+{
+  "task_id": "ultrasound",
+  "model_id": "member_a_v3",
+  "spec_version": "1.3",
+  "checkpoint_path": null,
+  "checkpoint_sha256": null,
+  "settings": {
+    "penalty": 0.7,
+    "radius": 13,
+    "gate": 0.4613377094268799
+  },
+  "all_dice": 0.27720354130892344,
+  "positive_dice": 0.49820597549964774,
+  "neg_fp": 436
+}

@@ -1,0 +1,59 @@
+{
+  "task_id": "chase_db1",
+  "model_id": "medsam",
+  "experiment_id": "C-EXP-015",
+  "code_commit_sha": "332692aed415f1fed4ae12a3b66e2708031e7cf5",
+  "dataset_version": "chase_db1_v1",
+  "splits_sha256": "5661c87da511c07cf0392af0e11d9700ce5d1e024a6c3d67aa5a355de4ef4103",
+  "checkpoint_sha256": "06e1d464e51985d5cd9761cd84f7c6f79d923f90869310c552ca86f004f70e61",
+  "split": "test",
+  "prompt_mode": "auto",
+  "seed": 42,
+  "status": "PASS",
+  "expected_samples": 8,
+  "completed_samples": 8,
+  "failed_samples": 0,
+  "config_sha256": "57ac0f5c60469be9fa2de7c9d11a5431ec11a78147dd15d5a7a15859f168a3c6",
+  "training": {
+    "train_images": 16,
+    "active_train": 16,
+    "steps_per_epoch": 80,
+    "active_negative": 0,
+    "validation_images": 4,
+    "selected": {
+      "epoch": 9,
+      "threshold": 0.6,
+      "tile_weight": 0.9,
+      "dice": {
+        "all": 0.7225777901202529,
+        "positive": 0.7225777901202529
+      },
+      "negative_specificity": null,
+      "score": 0.7225777901202528,
+      "negative_fp": 0,
+      "positive_empty": 0
+    },
+    "checkpoint_path": "checkpoints/medsam/finetuned/medsam_chase_db1_joint_lora_002.pth",
+    "checkpoint_sha256": "06e1d464e51985d5cd9761cd84f7c6f79d923f90869310c552ca86f004f70e61",
+    "peak_bytes": 3889328640,
+    "train_time_s": 527.0469999999914,
+    "best_sha256": "f60643ea2abd2910a24ddc5225906c4f83c59f168f28a0507a393d458759d0d4",
+    "history_sha256": "80c224d4f3460af19bae2b8fd5ff3a31a9367f9b94d3897593c5e8891f84b124",
+    "recipe_sha256": "018c30b579762c379654885f1895c8508ababb254010128754d9bc65e7be6e4c",
+    "finished_utc": "2026-12-17T07:58:10.170888+00:00"
+  },
+  "prompted_samples": 8,
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "evaluation_version": "1.3",
+  "torch_version": "2.10.0+cu126",
+  "command": [
+    "python",
+    "-m",
+    "tools.run_medsam_round2",
+    "--task",
+    "chase_db1"
+  ],
+  "eval_session_s": 67.14100000000326,
+  "eval_peak_bytes": 2941739520
+}

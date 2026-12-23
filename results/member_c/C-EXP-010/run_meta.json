@@ -1,0 +1,48 @@
+{
+  "config_sha256": "3e1a84d9ce6e6a2d538ad4b02e5b46ecbba4b2af3029a401b2d19a2c12aa7c55",
+  "torch_version": "2.10.0+cu126",
+  "python_version": "3.12.10",
+  "package_versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.18.0",
+    "Pillow": "12.3.0",
+    "scikit-image": "0.26.0"
+  },
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "device": "cuda:0",
+  "task_id": "duke_dme",
+  "model_id": "medsam",
+  "split": "test",
+  "prompt_mode": "auto",
+  "dataset_version": "duke_dme_v1",
+  "splits_sha256": "a1456b78fb51a04a93cde5dbc435b9191c66196ab71e79d11e88017e108359eb",
+  "checkpoint_sha256": "34b34b78c1d18cb8c6bf84cf9c00e135d6d6c965699f3c0e31ef1bc9dcb5be74",
+  "seed": 42,
+  "code_commit_sha": "332692aed415f1fed4ae12a3b66e2708031e7cf5",
+  "source_sha256": {
+    "tools/run_medsam_frozen_prompts.py": "8f2ce4ba7d5d5862f5346de018865f3383d7f55536e7942bd18db413ffb8c980",
+    "tools/calibrate_medsam_heat_gate.py": "b12877060dc8a21b81cf88d76ac9addcfef6451566d5efdf707bea0bcac86b9b",
+    "models/medsam/learned_prompts.py": "b6eb99df02051edb6c60ebf6c4e7a4af8fd3b0dd6ebe7a5ff31e681c7c4fa4b8",
+    "models/medsam/adapter.py": "96cfb02619ac926f18499e9464419285bcc1fcd96f44bf7c62452aad96769a41",
+    "shared/dataset.py": "98a4de6f6ca67016d3f3b153821439df75b3858c72bebc18f6c30cd0147c3abf",
+    "shared/metrics.py": "469921c2fdc6bc91e74ccf79458ab31c341e5ee42ce7a405acf71cb9e9cd05a8",
+    "shared/aggregate.py": "80de247cf96d0c2dd9527664302c84e97ffef7671432d0f764b024b4e49d02f7",
+    "scripts/evaluate.py": "8431a7e9a22c5cfb44bc4e74d5b8c5ce2c33a65158c1ac0eeb2f983d3a6b19e7"
+  },
+  "status": "PASS",
+  "expected_samples": 22,
+  "completed_samples": 22,
+  "failed_samples": 0,
+  "localizer_sha256": "507fdc0dd69a039872472b0089154f4bd5019f5b928e83938c6d7c4473d76f27",
+  "prompted_samples": 16,
+  "baseline_source": "archived_original_auto_predictions_verified_and_recomputed",
+  "command": [
+    "python",
+    "-m",
+    "tools.run_medsam_frozen_prompts",
+    "run",
+    "--task",
+    "duke_dme"
+  ],
+  "last_session_elapsed_s": 43.02
+}

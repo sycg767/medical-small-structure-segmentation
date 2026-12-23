@@ -1,0 +1,65 @@
+{
+  "checkpoint_path": null,
+  "checkpoint_sha256": null,
+  "model_id": "adaptive_threshold",
+  "postprocess": {
+    "fov_mask": {
+      "enabled": false,
+      "fill_holes": true,
+      "largest_component": true,
+      "min_intensity": 20
+    },
+    "global_contrast_gate": {
+      "enabled": false,
+      "max_foreground_fraction": 1.0,
+      "min_dynamic_range": 0.0
+    },
+    "min_component_area": 300,
+    "morphology": {
+      "kernel_size": [
+        3,
+        3
+      ],
+      "operation": "open"
+    }
+  },
+  "preprocess": {
+    "channel": "gray",
+    "clahe": {
+      "clip_limit": 2.0,
+      "enabled": false,
+      "tile_grid_size": [
+        8,
+        8
+      ]
+    },
+    "denoise": {
+      "median_kernel": 5
+    },
+    "gaussian_sigma": 0.0,
+    "invert": false
+  },
+  "selection": {
+    "all_patient_macro_dice": 0.024537033906760906,
+    "base_all_patient_macro_dice": 0.023475773811693294,
+    "base_config": "configs/adaptive_threshold_ultrasound.json",
+    "base_pred_only_negative_images": 492,
+    "base_score": 0.056028175384268755,
+    "candidate_count": 6,
+    "metric": "gt_positive_patient_macro_dice",
+    "pred_only_negative_images": 492,
+    "run_id": "A_adaptive_threshold_ultrasound_enhanced_val_000",
+    "score": 0.05852106196050493,
+    "seed": 0,
+    "source_of_enhancement": "validation split only",
+    "split": "val",
+    "variant": "enhanced_postprocess_v1"
+  },
+  "spec_version": "1.3",
+  "task_id": "ultrasound",
+  "threshold": {
+    "block_size": 61,
+    "c": 1.0,
+    "method": "adaptive_gaussian"
+  }
+}

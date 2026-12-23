@@ -1,85 +1,1069 @@
 <!doctype html>
 <html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>微小结构分割</title>
+<title>MedSeg · 微小结构医学图像分割</title>
 <style>
-  :root { color-scheme: dark; font: 15px/1.55 system-ui, sans-serif; background: #10181d; color: #edf4f4; }
+  :root {
+    --bg: #ffffff;
+    --bg-subtle: #fafafa;
+    --bg-muted: #f3f4f6;
+    --border: #e5e7eb;
+    --border-strong: #d1d5db;
+    --ink: #111827;
+    --ink-2: #4b5563;
+    --ink-3: #6b7280;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --ok: #047857;
+    --ok-bg: #ecfdf5;
+    --well: #0f1115;
+    --radius: 6px;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei UI", sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Consolas, monospace;
+  }
+
   * { box-sizing: border-box; }
-  body { margin: 0 auto; max-width: 1440px; padding: clamp(16px, 3vw, 42px); }
-  h1, h2, p { margin: 0; }
-  h1 { font-size: clamp(1.55rem, 3vw, 2.45rem); letter-spacing: -.04em; }
-  h2 { font-size: 1rem; }
-  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
-  #device { color: #9ee3cb; font: 14px monospace; }
-  main { display: grid; gap: 16px; grid-template-columns: minmax(235px, 278px) minmax(0, 1fr); }
-  aside, article, figure { border: 1px solid #35464e; background: #18252b; border-radius: 12px; }
-  aside, article { padding: 16px; }
-  aside { display: flex; flex-direction: column; gap: 15px; align-self: start; }
-  label { display: grid; gap: 5px; }
-  select, input, button, a { font: inherit; }
-  select, input[type=file], button, a { min-width: 0; }
-  select, input[type=file], button, a[download] { border: 1px solid #527078; border-radius: 7px; background: #22333b; color: inherit; padding: 7px; }
-  input[type=file] { width: 100%; }
-  input[type=range] { accent-color: #83e8be; }
-  button, a[download] { cursor: pointer; }
-  button:disabled { cursor: default; opacity: .55; }
-  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, canvas:focus-visible { outline: 2px solid #83e8be; outline-offset: 2px; }
-  #run { color: #09221c; background: #83e8be; border-color: #83e8be; font-weight: 700; }
-  #status { color: #bfd4d8; min-height: 1.5em; overflow-wrap: anywhere; }
-  #status[data-error=true] { color: #ffb5aa; }
-  .subtle { color: #b1c2c8; font-size: .89rem; }
-  .workspace { display: grid; gap: 16px; min-width: 0; }
-  .views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  figure { margin: 0; min-width: 0; overflow: hidden; }
-  figcaption { padding: 9px 12px; border-bottom: 1px solid #35464e; }
-  .viewport { display: grid; place-items: center; min-height: 150px; background: #0a1013; }
-  canvas { display: block; width: 100%; height: auto; touch-action: none; }
-  #source[data-boxes=true] { cursor: crosshair; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 13.5px/1.5 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
   [hidden] { display: none !important; }
-  .buttons { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  dl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
-  dd { margin: 0; font-variant-numeric: tabular-nums; }
-  a[download] { text-decoration: none; }
-  #mock { color: #ffdc90; }
-  @media(max-width:900px) { .views { grid-template-columns: 1fr; } }
-  @media(max-width:620px) { main { grid-template-columns: 1fr; } }
+  button, select, input, a { font: inherit; color: inherit; }
+  button, a[download] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.4; }
+  button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .brand-sub {
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+
+  .nav-tabs {
+    display: flex;
+    align-items: stretch;
+    height: 52px;
+    gap: 4px;
+  }
+  .nav-tab {
+    position: relative;
+    border: 0;
+    background: transparent;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-3);
+    transition: color 0.15s;
+  }
+  .nav-tab:hover { color: var(--ink); }
+  .nav-tab[aria-selected="true"] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .nav-tab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+    height: 2px;
+    background: var(--ink);
+  }
+
+  .device-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font: 12px var(--mono);
+    color: var(--ink-3);
+  }
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ok);
+  }
+
+  /* Workspace Two-Column Layout */
+  .workspace-grid {
+    display: grid;
+    grid-template-columns: 288px minmax(0, 1fr);
+    min-height: calc(100vh - 52px);
+  }
+
+  /* Left Control Rail */
+  .sidebar {
+    background: var(--bg-subtle);
+    border-right: 1px solid var(--border);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .group-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .divider {
+    height: 1px;
+    background: var(--border);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .field-label {
+    font-size: 12px;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+  select, input[type="text"] {
+    width: 100%;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13px;
+    transition: border-color 0.12s;
+  }
+  select:hover, input[type="text"]:hover { border-color: #9ca3af; }
+  select:focus, input[type="text"]:focus { border-color: var(--ink); }
+
+  .sample-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+
+  /* Clean File Inputs */
+  .file-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--bg);
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .file-row:hover {
+    border-color: #9ca3af;
+    background: var(--bg-subtle);
+  }
+  .file-row input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+  .file-name {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .file-action {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    flex-shrink: 0;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--bg-muted);
+    border-color: #9ca3af;
+  }
+  .btn-sm {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .btn-primary {
+    width: 100%;
+    height: 38px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--ink);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.15s;
+  }
+  .btn-primary:hover:not(:disabled) { background: #1f2937; }
+  .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  /* Prompt Box Section */
+  .prompt-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+  }
+  .box-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    max-height: 84px;
+    overflow-y: auto;
+  }
+  .box-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg-subtle);
+    font: 11px var(--mono);
+    color: var(--ink-2);
+  }
+  .box-chip:hover { border-color: var(--ink-2); }
+  .box-chip button {
+    border: 0;
+    background: transparent;
+    padding: 0 1px;
+    color: var(--ink-3);
+    line-height: 1;
+  }
+  .box-chip button:hover { color: var(--danger); }
+
+  .status-line {
+    font-size: 12px;
+    color: var(--ink-3);
+    padding: 8px 10px;
+    border-radius: var(--radius);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    min-height: 34px;
+    overflow-wrap: anywhere;
+  }
+  .status-line[data-error="true"] {
+    color: var(--danger);
+    background: var(--danger-bg);
+    border-color: #fecaca;
+  }
+
+  /* Main Stage */
+  .stage {
+    padding: 20px 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  .stage-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .segmented {
+    display: inline-flex;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .segmented button {
+    border: 0;
+    border-right: 1px solid var(--border);
+    background: transparent;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-2);
+    transition: background 0.12s, color 0.12s;
+  }
+  .segmented button:last-child { border-right: 0; }
+  .segmented button:hover { background: var(--bg-subtle); color: var(--ink); }
+  .segmented button.active {
+    background: var(--ink);
+    color: #ffffff;
+  }
+
+  .swatch-row { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    padding: 0;
+  }
+  .swatch.active {
+    box-shadow: 0 0 0 1.5px var(--bg), 0 0 0 3px var(--ink);
+  }
+
+  .slider-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  input[type="range"] {
+    accent-color: var(--ink);
+    width: 96px;
+    cursor: pointer;
+  }
+  .coord-hud {
+    font: 11.5px var(--mono);
+    color: var(--ink-3);
+  }
+
+  /* Figure Plates */
+  .views {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .figure-plate {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+  }
+  .figure-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-subtle);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .figure-meta {
+    font: 11px var(--mono);
+    color: var(--ink-3);
+  }
+  .viewport {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 250px;
+    background: var(--well);
+    overflow: hidden;
+  }
+  .viewport canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: none;
+  }
+  #source[data-boxes="true"] { cursor: crosshair; }
+  .empty-state {
+    font-size: 12px;
+    color: #9ca3af;
+    padding: 28px 16px;
+    text-align: center;
+  }
+
+  /* Split Curtain */
+  .split-plate {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .split-stage {
+    position: relative;
+    background: var(--well);
+    min-height: 360px;
+    display: grid;
+    place-items: center;
+    user-select: none;
+  }
+  .split-wrap {
+    position: relative;
+    max-width: 100%;
+    line-height: 0;
+  }
+  .split-wrap canvas {
+    display: block;
+    max-width: 100%;
+    max-height: 540px;
+    width: auto;
+    height: auto;
+  }
+  .split-top {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .split-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1.5px;
+    background: #ffffff;
+    cursor: ew-resize;
+    z-index: 5;
+  }
+  .split-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #111827;
+    border: 1px solid #d1d5db;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .split-tag {
+    position: absolute;
+    top: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(17, 24, 39, 0.72);
+    color: #ffffff;
+    font-size: 11px;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .split-tag.left { left: 10px; }
+  .split-tag.right { right: 10px; }
+
+  /* Legend */
+  .legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11.5px;
+    color: var(--ink-2);
+  }
+  .legend-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    margin-right: 4px;
+    vertical-align: -0.5px;
+  }
+
+  /* Metrics Editorial Strip */
+  .inspector {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+  }
+  .inspector-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-subtle);
+  }
+  .inspector-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .mock-pill {
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--warn-bg);
+    border: 1px solid #fde68a;
+    color: var(--warn);
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+  .run-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    font: 11.5px var(--mono);
+    color: var(--ink-3);
+  }
+
+  .inspector-body { padding: 16px; }
+  .metrics-empty {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .metric-cell {
+    padding: 14px 16px;
+    border-right: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .metric-cell:last-child { border-right: 0; }
+  .metric-cell dt {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+  }
+  .metric-cell dd {
+    margin: 5px 0 0;
+    font: 600 21px/1.2 var(--mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  .exports-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Secondary Tabs Container */
+  .page-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 28px 40px;
+  }
+  .page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .page-head h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .page-head p {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+
+  /* Compare Grid */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .compare-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .compare-card img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: var(--well);
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-body {
+    padding: 12px 14px;
+    font-size: 12.5px;
+  }
+
+  /* Benchmark */
+  .bench-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    margin-bottom: 20px;
+  }
+  .bar-list {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr) 74px;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+  }
+  .bar-track {
+    height: 8px;
+    border-radius: 2px;
+    background: var(--bg-muted);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--ink);
+    transition: width 0.45s ease;
+  }
+  .bar-val {
+    font: 500 12.5px var(--mono);
+    text-align: right;
+    color: var(--ink-2);
+  }
+
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  th, td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  th {
+    background: var(--bg-subtle);
+    color: var(--ink-3);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .badge-pass {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 4px;
+    background: var(--ok-bg);
+    color: var(--ok);
+    font: 600 11px var(--mono);
+  }
+  .badge-pending {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 4px;
+    background: var(--bg-muted);
+    color: var(--ink-3);
+    font: 500 11px var(--mono);
+  }
+
+  /* Quiet Toast */
+  .toast-host {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    pointer-events: none;
+  }
+  .toast {
+    padding: 8px 13px;
+    border-radius: var(--radius);
+    background: var(--ink);
+    color: #ffffff;
+    font-size: 12.5px;
+  }
+
+  @media (max-width: 1140px) {
+    .views { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metrics-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .metric-cell { border-bottom: 1px solid var(--border); }
+  }
+  @media (max-width: 860px) {
+    .workspace-grid { grid-template-columns: 1fr; }
+    .sidebar { border-right: 0; border-bottom: 1px solid var(--border); }
+    .views { grid-template-columns: 1fr; }
+    .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 </style>
-<header><h1>微小结构分割</h1><span id="device"></span></header>
-<main>
-  <aside aria-label="分割设置">
-    <label>任务<select id="task"></select></label>
-    <label>模型<select id="model"></select></label>
-    <label>原图<input id="image-file" type="file" accept=".png,.jpg,.jpeg,.tif,.tiff"></label>
-    <label>真实标注（可选）<input id="gt-file" type="file" accept=".png,.tif,.tiff"></label>
-    <section id="box-controls" hidden>
-      <p class="subtle">在原图上拖动添加矩形，或输入原图坐标。</p>
-      <label>坐标 x0,y0,x1,y1<input id="box-input" type="text" inputmode="text" placeholder="40,60,180,230"></label>
-      <div class="buttons"><button id="add" type="button">添加框</button><button id="clear" type="button">清除框</button></div>
-      <output id="box-count" class="subtle">0 个框</output>
-    </section>
-    <button id="run" type="button" disabled>开始分割</button>
-    <p id="status" role="status" aria-live="polite">选择任务和原图。</p>
-  </aside>
-  <section class="workspace" aria-label="图像和结果">
-    <div class="views">
-      <figure><figcaption>原图</figcaption><div class="viewport"><canvas id="source" hidden aria-label="原图和提示框"></canvas></div></figure>
-      <figure><figcaption>分割掩膜</figcaption><div class="viewport"><canvas id="mask" hidden aria-label="二值掩膜"></canvas></div></figure>
-      <figure><figcaption>叠加结果</figcaption><div class="viewport"><canvas id="overlay" hidden aria-label="图像与掩膜叠加"></canvas></div></figure>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-title">MedSeg</span>
+    <span class="brand-sub">微小结构医学图像分割</span>
+  </div>
+
+  <nav class="nav-tabs" role="tablist" aria-label="视图切换">
+    <button class="nav-tab" role="tab" data-tab="workspace" aria-selected="true" type="button">单图分析</button>
+    <button class="nav-tab" role="tab" data-tab="compare" aria-selected="false" type="button">多模型对比</button>
+    <button class="nav-tab" role="tab" data-tab="benchmark" aria-selected="false" type="button">基准实验</button>
+  </nav>
+
+  <div class="device-meta">
+    <span class="status-dot" aria-hidden="true"></span>
+    <span id="device">连接中…</span>
+  </div>
+</header>
+
+<!-- TAB 1: WORKSPACE -->
+<section id="panel-workspace" class="workspace-grid">
+  <aside class="sidebar" aria-label="分割设置">
+    <div class="group">
+      <div class="group-title"><span>任务与模型</span></div>
+      <label class="field">
+        <span class="field-label">任务</span>
+        <select id="task"></select>
+      </label>
+      <label class="field">
+        <span class="field-label">模型</span>
+        <select id="model"></select>
+      </label>
     </div>
-    <article>
-      <label>叠加透明度<input id="opacity" type="range" min="0" max="100" value="45"></label>
-      <p id="mock" hidden>开发 Mock · 模拟输出</p>
-      <h2>分割指标</h2>
-      <p id="metrics-empty" class="subtle">上传真实标注后计算。</p>
-      <dl id="metrics" hidden></dl>
-      <div class="buttons" id="exports" hidden>
-        <a id="download-mask" download="mask.png">掩膜 PNG</a>
-        <a id="download-json" download="result.json">结果 JSON</a>
-        <a id="download-csv" download="result.csv">结果 CSV</a>
+
+    <div class="divider"></div>
+
+    <div id="sample-loader" class="group" hidden>
+      <div class="group-title">
+        <span>本地测试集</span>
+        <span id="sample-total" style="font-family:var(--mono);font-weight:400;"></span>
+      </div>
+      <div class="sample-row">
+        <select id="sample-select" aria-label="冻结测试集样例"></select>
+        <button id="sample-load-btn" class="btn" type="button">载入</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-title"><span>图像文件</span></div>
+      <div class="field">
+        <span class="field-label">原图</span>
+        <label class="file-row">
+          <span class="file-name" id="image-name">选择 PNG / JPG / TIF…</span>
+          <span class="file-action">浏览</span>
+          <input id="image-file" type="file" accept=".png,.jpg,.jpeg,.tif,.tiff">
+        </label>
+      </div>
+      <div class="field">
+        <span class="field-label">真实标注 GT（可选）</span>
+        <label class="file-row">
+          <span class="file-name" id="gt-name">选择二值标注文件…</span>
+          <span class="file-action">浏览</span>
+          <input id="gt-file" type="file" accept=".png,.tif,.tiff">
+        </label>
+      </div>
+    </div>
+
+    <section id="box-controls" class="prompt-box" hidden>
+      <div class="group-title">
+        <span>MedSAM 提示框</span>
+        <output id="box-count" style="font-family:var(--mono);color:var(--ink);">0 个框</output>
+      </div>
+      <button id="auto-prompt-btn" class="btn btn-sm" type="button" style="width:100%;">生成自动提示框</button>
+      <input id="box-input" type="text" inputmode="text" placeholder="坐标 x0,y0,x1,y1 或原图拖框">
+      <div class="btn-row">
+        <button id="add" class="btn btn-sm" type="button" style="flex:1;">添加</button>
+        <button id="undo-box" class="btn btn-sm" type="button">撤销</button>
+        <button id="clear" class="btn btn-sm" type="button">清空</button>
+      </div>
+      <div id="box-chips" class="box-chips"></div>
+    </section>
+
+    <div class="group">
+      <button id="run" class="btn-primary" type="button" disabled>开始分割</button>
+      <div id="status" class="status-line" role="status" aria-live="polite">选择任务与原图即可开始。</div>
+    </div>
+  </aside>
+
+  <main class="stage" aria-label="影像分析区">
+    <div class="stage-toolbar">
+      <div class="toolbar-group">
+        <div class="segmented" role="group" aria-label="视图布局">
+          <button id="layout-grid" class="active" type="button">三联视图</button>
+          <button id="layout-split" type="button">卷帘对比</button>
+        </div>
+        <div class="segmented" role="group" aria-label="叠加模式">
+          <button data-overlay="fill" class="active" type="button">掩膜填充</button>
+          <button data-overlay="contour" type="button">轮廓线</button>
+          <button data-overlay="error" type="button">TP/FP/FN</button>
+        </div>
+      </div>
+
+      <div class="toolbar-group">
+        <div class="swatch-row" aria-label="掩膜颜色">
+          <button class="swatch active" data-color="37,99,235" style="background:#2563eb;" title="临床蓝" type="button"></button>
+          <button class="swatch" data-color="16,185,129" style="background:#10b981;" title="翠绿" type="button"></button>
+          <button class="swatch" data-color="225,29,72" style="background:#e11d48;" title="警示红" type="button"></button>
+        </div>
+        <label class="slider-wrap">
+          <span>透明度</span>
+          <input id="opacity" type="range" min="0" max="100" value="45">
+          <span id="opacity-val" style="font-family:var(--mono);width:32px;">45%</span>
+        </label>
+        <span id="coord-hud" class="coord-hud">--, --</span>
+      </div>
+    </div>
+
+    <!-- Grid Views -->
+    <div id="grid-views" class="views">
+      <figure class="figure-plate">
+        <figcaption class="figure-head">
+          <span>原图与提示框</span>
+          <span id="source-dim" class="figure-meta">SOURCE</span>
+        </figcaption>
+        <div class="viewport">
+          <div id="source-empty" class="empty-state">尚未载入图像</div>
+          <canvas id="source" hidden aria-label="原图和提示框"></canvas>
+        </div>
+      </figure>
+
+      <figure class="figure-plate">
+        <figcaption class="figure-head">
+          <span>预测掩膜</span>
+          <span class="figure-meta">MASK</span>
+        </figcaption>
+        <div class="viewport">
+          <div id="mask-empty" class="empty-state">等待推理</div>
+          <canvas id="mask" hidden aria-label="二值掩膜"></canvas>
+        </div>
+      </figure>
+
+      <figure class="figure-plate">
+        <figcaption class="figure-head">
+          <span>叠加视图</span>
+          <span id="overlay-tag" class="figure-meta">OVERLAY</span>
+        </figcaption>
+        <div class="viewport">
+          <div id="overlay-empty" class="empty-state">等待推理</div>
+          <canvas id="overlay" hidden aria-label="图像与掩膜叠加"></canvas>
+        </div>
+      </figure>
+    </div>
+
+    <!-- Split Curtain View -->
+    <div id="split-view" class="split-plate" hidden>
+      <div class="figure-head">
+        <span>卷帘对比（左右拖动中间滑杆）</span>
+        <span class="legend" id="error-legend" hidden>
+          <span><i class="legend-dot" style="background:#10b981;"></i>TP 正确</span>
+          <span><i class="legend-dot" style="background:#e11d48;"></i>FP 误检</span>
+          <span><i class="legend-dot" style="background:#2563eb;"></i>FN 漏检</span>
+        </span>
+      </div>
+      <div class="split-stage" id="split-stage">
+        <div id="split-empty" class="empty-state">请先运行一次分割后再使用卷帘对比</div>
+        <div id="split-wrap" class="split-wrap" hidden>
+          <canvas id="split-base"></canvas>
+          <div id="split-top" class="split-top" style="clip-path:inset(0 50% 0 0);">
+            <canvas id="split-after"></canvas>
+          </div>
+          <span class="split-tag left">分割叠加</span>
+          <span class="split-tag right">原图</span>
+          <div id="split-handle" class="split-handle" style="left:50%;">
+            <div class="split-knob">↔</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metrics & Export -->
+    <article class="inspector">
+      <div class="inspector-head">
+        <div class="inspector-title">
+          <span>评价指标与导出</span>
+          <span id="mock" class="mock-pill" hidden>开发 Mock · 模拟输出</span>
+        </div>
+        <div id="run-badges" class="run-meta"></div>
+      </div>
+
+      <div class="inspector-body">
+        <p id="metrics-empty" class="metrics-empty">上传真实标注后自动计算 Dice / IoU / Precision / Recall / HD95。</p>
+        <dl id="metrics" class="metrics-strip" hidden></dl>
+
+        <div id="exports" class="exports-bar" hidden>
+          <div class="legend" id="grid-error-legend" hidden>
+            <span><i class="legend-dot" style="background:#10b981;"></i>TP 正确</span>
+            <span><i class="legend-dot" style="background:#e11d48;"></i>FP 误检</span>
+            <span><i class="legend-dot" style="background:#2563eb;"></i>FN 漏检</span>
+          </div>
+          <div class="btn-row">
+            <a id="download-mask" class="btn btn-sm" download="mask.png">掩膜 PNG</a>
+            <a id="download-overlay" class="btn btn-sm" download="overlay.png">叠加 PNG</a>
+            <a id="download-json" class="btn btn-sm" download="result.json">结果 JSON</a>
+            <a id="download-csv" class="btn btn-sm" download="result.csv">结果 CSV</a>
+          </div>
+        </div>
       </div>
     </article>
-  </section>
-</main>
+  </main>
+</section>
+
+<!-- TAB 2: MULTI-MODEL COMPARE -->
+<section id="panel-compare" class="page-container" hidden>
+  <div class="page-head">
+    <div>
+      <h2>多模型同图对比</h2>
+      <p>基于「单图分析」当前载入的原图与可选 GT，依次运行当前任务所有可用模型并排对比。</p>
+    </div>
+    <button id="run-compare" class="btn-primary" style="width:auto;padding:0 16px;" type="button">运行全部可用模型</button>
+  </div>
+  <div id="compare-grid" class="compare-grid">
+    <div style="grid-column:1/-1;padding:42px;text-align:center;color:var(--ink-3);border:1px solid var(--border);border-radius:var(--radius);">
+      先在「单图分析」载入一张图像，再点击右上角「运行全部可用模型」。
+    </div>
+  </div>
+</section>
+
+<!-- TAB 3: BENCHMARK OVERVIEW -->
+<section id="panel-benchmark" class="page-container" hidden>
+  <div class="page-head">
+    <div>
+      <h2>15 组基准实验总览</h2>
+      <p>直接读取仓库 <code>results/benchmark_summary.csv</code>，自动同步成员 A / B / C 的合并结果。</p>
+    </div>
+    <div class="toolbar-group">
+      <select id="bench-task" style="width:auto;">
+        <option value="chase_db1">CHASE_DB1</option>
+        <option value="duke_dme">Duke DME</option>
+        <option value="ultrasound">Ultrasound</option>
+      </select>
+      <select id="bench-metric" style="width:auto;">
+        <option value="all_dice">All Dice</option>
+        <option value="gt_positive_dice">GT-Positive Dice</option>
+        <option value="all_recall">All Recall</option>
+        <option value="all_iou">All IoU</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="bench-card">
+    <div class="figure-head">
+      <span id="bench-chart-title">模型对比</span>
+    </div>
+    <div id="bench-bars" class="bar-list"></div>
+  </div>
+
+  <div class="bench-card table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>实验编号</th>
+          <th>成员</th>
+          <th>模型</th>
+          <th>任务</th>
+          <th>状态</th>
+          <th>All Dice</th>
+          <th>GT+ Dice</th>
+          <th>All IoU</th>
+          <th>Recall</th>
+          <th>HD95 (px)</th>
+        </tr>
+      </thead>
+      <tbody id="bench-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<div id="toast-host" class="toast-host" aria-live="polite"></div>
 <script src="/app.js" defer></script>
+</body>
 </html>

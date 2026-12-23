@@ -40,14 +40,20 @@ class MedSAMPredictor:
         self.threshold = threshold
 
     def predict(self, image: np.ndarray, *, prompt: Prompt | None = None) -> np.ndarray:
+        return self.predict_many(image, (prompt,))[0]
+
+    def predict_many(self, image: np.ndarray, prompts: tuple[Prompt | None, ...]) -> tuple[np.ndarray, ...]:
+        """Evaluate prompt alternatives with one image encoding."""
         validate_image(image)
         shape = image.shape[:2]
-        if prompt is None:
-            raise ValueError("MedSAM requires a box prompt")
-        validate_prompt(prompt, shape)
-        mask = np.zeros(shape, dtype=np.uint8)
-        if not prompt.boxes:
-            return mask
+        unique_boxes = {}
+        for prompt in prompts:
+            if prompt is None:
+                raise ValueError("MedSAM requires a box prompt")
+            validate_prompt(prompt, shape)
+            unique_boxes.update(dict.fromkeys(prompt.boxes))
+        if not unique_boxes:
+            return tuple(np.zeros(shape, dtype=np.uint8) for _ in prompts)
 
         import torch
         from skimage.transform import resize
@@ -58,19 +64,27 @@ class MedSAMPredictor:
         low, high = float(resized.min()), float(resized.max())
         normalized = (resized.astype(np.float32) - low) / max(high - low, 1e-8)
         tensor = torch.from_numpy(normalized).permute(2, 0, 1).unsqueeze(0).to(self.device)
-        boxes = torch.as_tensor(scale_boxes(prompt.boxes, shape), device=self.device)
+        boxes = torch.as_tensor(scale_boxes(tuple(unique_boxes), shape), device=self.device)
         with torch.inference_mode():
             embedding = self.model.image_encoder(tensor)
-            for box in boxes:
+            dense_pe = self.model.prompt_encoder.get_dense_pe()
+            for coords, box in zip(unique_boxes, boxes):
                 sparse, dense = self.model.prompt_encoder(points=None, boxes=box.view(1, 1, 4), masks=None)
                 logits, _ = self.model.mask_decoder(
-                    image_embeddings=embedding, image_pe=self.model.prompt_encoder.get_dense_pe(),
+                    image_embeddings=embedding, image_pe=dense_pe,
                     sparse_prompt_embeddings=sparse, dense_prompt_embeddings=dense, multimask_output=False,
                 )
                 probability = interpolate(logits.sigmoid(), size=shape, mode="bilinear", align_corners=False)
-                mask |= (probability[0, 0] > self.threshold).cpu().numpy().astype(np.uint8)
-        validate_mask(mask, shape)
-        return mask
+                unique_boxes[coords] = (probability[0, 0] > self.threshold).cpu().numpy().astype(np.uint8)
+
+        masks = []
+        for prompt in prompts:
+            mask = np.zeros(shape, dtype=np.uint8)
+            for box in prompt.boxes:
+                mask |= unique_boxes[box]
+            validate_mask(mask, shape)
+            masks.append(mask)
+        return tuple(masks)
 
 
 def load_model(*, task_id: str, device: str, checkpoint_path: str | Path | None = None,

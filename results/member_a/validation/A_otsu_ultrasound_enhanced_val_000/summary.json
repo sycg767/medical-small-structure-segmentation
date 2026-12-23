@@ -1,0 +1,94 @@
+{
+  "base_all_patient_macro_dice": 0.03436977927783961,
+  "base_pred_only_negative_images": 492,
+  "base_score": 0.08428721129342044,
+  "candidate_count": 6,
+  "dataset_version": "ultrasound_v1",
+  "model_id": "otsu",
+  "n_images": 837,
+  "n_patients": 7,
+  "run_id": "A_otsu_ultrasound_enhanced_val_000",
+  "selected_all_patient_macro_dice": 0.035078986988702175,
+  "selected_pred_only_negative_images": 492,
+  "selected_score": 0.08638779479336349,
+  "selection_metric": "gt_positive_patient_macro_dice",
+  "spec_version": "1.3",
+  "split": "val",
+  "splits_sha256": "c3c5f051950cb0f7c4460a3497f6314b7c38d1cb158675cefabb78b25da25298",
+  "status": "PASS",
+  "task_id": "ultrasound",
+  "top_candidates": [
+    {
+      "all_patient_macro_dice": 0.035078986988702175,
+      "gt_positive_patient_macro_dice": 0.08638779479336349,
+      "postprocess": {
+        "fov_mask": {
+          "enabled": false,
+          "fill_holes": true,
+          "largest_component": true,
+          "min_intensity": 20
+        },
+        "global_contrast_gate": {
+          "enabled": false,
+          "max_foreground_fraction": 1.0,
+          "min_dynamic_range": 0.0
+        },
+        "min_component_area": 300,
+        "morphology": {
+          "kernel_size": [
+            3,
+            3
+          ],
+          "operation": "open"
+        }
+      },
+      "pred_only_negative_images": 492
+    },
+    {
+      "all_patient_macro_dice": 0.034407141395861846,
+      "gt_positive_patient_macro_dice": 0.08440628395008572,
+      "postprocess": {
+        "fov_mask": {
+          "enabled": false,
+          "fill_holes": true,
+          "largest_component": true,
+          "min_intensity": 20
+        },
+        "global_contrast_gate": {
+          "enabled": false,
+          "max_foreground_fraction": 1.0,
+          "min_dynamic_range": 0.0
+        },
+        "min_component_area": 0,
+        "morphology": {
+          "kernel_size": [
+            3,
+            3
+          ],
+          "operation": "open"
+        }
+      },
+      "pred_only_negative_images": 492
+    },
+    {
+      "all_patient_macro_dice": 0.03436977927783961,
+      "gt_positive_patient_macro_dice": 0.08428721129342044,
+      "postprocess": {
+        "fov_mask": {
+          "enabled": false,
+          "fill_holes": true,
+          "largest_component": true,
+          "min_intensity": 20
+        },
+        "global_contrast_gate": {
+          "enabled": false,
+          "max_foreground_fraction": 1.0,
+          "min_dynamic_range": 0.0
+        },
+        "min_component_area": 0,
+        "morphology": null
+      },
+      "pred_only_negative_images": 492
+    }
+  ]
+}

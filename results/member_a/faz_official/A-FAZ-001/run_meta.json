@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "created_utc": "2026-12-23T15:59:27.739788+00:00",
+  "command": [
+    "python",
+    "tools/run_a_faz_official.py",
+    "--out",
+    "outputs/member_a_faz_official_140_10_50_v1"
+  ],
+  "code_commit_sha": "332692aed415f1fed4ae12a3b66e2708031e7cf5",
+  "working_tree_dirty": true,
+  "source_sha256": {
+    "tools/run_a_faz_official.py": "2d0a018acd62e3b51704433653ca59233c33050e194a3397fd07ed5a0ae25cdc",
+    "models/member_a_faz.py": "d8f6a9deed85680693d6334fe86943f7afb26b40433c05a5549dff6506d721f8",
+    "models/member_a_v3.py": "aad5cfbdbb5e16c9b7820d347b50a13bb22d0d02257d7acef3899cd9087d26f1",
+    "models/traditional.py": "38c636a4575bbcd476408bf2a7b29479e72bf985bbe48ece1469fd0ad28a226e",
+    "shared/metrics.py": "469921c2fdc6bc91e74ccf79458ab31c341e5ee42ce7a405acf71cb9e9cd05a8",
+    "shared/aggregate.py": "80de247cf96d0c2dd9527664302c84e97ffef7671432d0f764b024b4e49d02f7",
+    "shared/contracts.py": "63f83dbe4d7065fc74361bf9a04676d22f75383d1bdc448af39c407d3b3c7b8e",
+    "web/backend/octa500.py": "e4cfd1ffcb6a342d153067ac92ede38b671653b32c6f3ac0048e43543984a281"
+  },
+  "source_archive_sha256": "4216010cb538aecca77c3cfa493b60e075ab9da2f43ab6c37998ff11dcf2c53e",
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.4.6",
+    "scipy": "1.18.0",
+    "pillow": "12.3.0",
+    "opencv": "5.1.0",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "seed": 0,
+  "device": "cpu",
+  "checkpoint_sha256": null,
+  "evaluation_version": "1.3",
+  "prompt_mode": "none",
+  "training": "No learned weights; 140 training cases retained, no fitting required",
+  "selection": "Maximum mean Dice over all 10 official validation cases; first candidate wins ties",
+  "limitations": "Existing A algorithms were previously developed on another split of this dataset; this rerun is not a previously unseen external test.",
+  "experiment_id": "A-FAZ-001",
+  "task_id": "octa500_faz",
+  "model_id": "otsu",
+  "split": "test",
+  "dataset_version": "OCTA-500_3M_FAZ_v1",
+  "splits_sha256": "a777247a0d17379335374ded7034010f8f8eb1ba6a68d93eddc114a98e43dc36",
+  "dataset_files_sha256": "1c3c265af820c021b7e7885cfd27adf55fb67d1d2dda4dd459456bbfae73702d",
+  "config_sha256": "1ed441e9dc05ad7558c140b3bc26c23e134fe6890fe8d9203c236350aa0d23b1",
+  "completed_samples": 50,
+  "expected_samples": 50,
+  "failed_samples": 0,
+  "input_channel": "OCTA(ILM_OPL)",
+  "mean_inference_ms": 0.681964000032167
+}

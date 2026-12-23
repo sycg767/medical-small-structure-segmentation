@@ -1,0 +1,19 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "tools.calibrate_medsam_heat_gate",
+    "experiments/C_medsam_ultrasound_val_learned_prompts_001"
+  ],
+  "status": "VAL_COMPLETE",
+  "split": "val",
+  "task_id": "ultrasound",
+  "completed_samples": 837,
+  "config_sha256": "b7d22fe0e23eca934458ab47fedde3471e186edfd77c0e474f01df87cac66363",
+  "localizer_sha256": "87d41ff5a7a651c3480a2ee792635d80846af07ae514654c62c8dcbfbcbdcfd0",
+  "parent_config_sha256": "d98fc520b87a963f70c1b62eb993333a2e9e997c3c0673bfb41686aa67133d35",
+  "parent_summary_sha256": "2a49c9366dac3c5c7672fe18320503a6163619c6a2e0a434a865be1b914c2ff4",
+  "calibrator_sha256": "b12877060dc8a21b81cf88d76ac9addcfef6451566d5efdf707bea0bcac86b9b",
+  "device": "cpu",
+  "torch_version": "2.10.0+cu126"
+}

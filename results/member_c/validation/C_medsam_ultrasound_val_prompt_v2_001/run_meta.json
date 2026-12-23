@@ -1,0 +1,14 @@
+{
+  "status": "VAL_COMPLETE",
+  "config_sha256": "35589e06ddb2cef49db5fae41b3b27784a9dde9b82143b7b6c123faa4a7d1357",
+  "n_images": 837,
+  "parent_config_sha256": "e0c6104aaa93c0647e1c51afc21857ee2621538146316581e214f9c9fae1d3bc",
+  "training_weights": {
+    "localizer_v2.pth": "ab2019afa1b6ff2baf3ff456da4ae17b8fb9736dbea9191ed7eb5dd742f714fa",
+    "verifier_v2.pth": "c46a062eb35e470a6a63438127d423a32adfb1596af7ae3e6f21af36d7dabb8e"
+  },
+  "new_medsam_predictions": 0,
+  "local_run": "experiments/C_medsam_ultrasound_val_prompt_v2_001/focused_validation",
+  "scope": "full validation",
+  "local_focused_config_sha256": "1691d46660a96340a4e4591a5c08023af2ac1b9de4a0f95208115bb1f84df309"
+}

@@ -1,0 +1,112 @@
+{
+  "spec_version": "1.3",
+  "task_id": "duke_dme",
+  "model_id": "medsam",
+  "preprocess": "RGB uint8; cubic resize with antialiasing to 1024x1024; per-image min-max normalization",
+  "input_size_or_patch": 1024,
+  "threshold": 0.5,
+  "postprocess": "Bilinear resize of probabilities to original HxW; threshold then per-box union",
+  "prompt_strategy": {
+    "task_id": "duke_dme",
+    "protocol": "learned_heatmap_box_presence_v1",
+    "score_threshold": 0.8262327313423157,
+    "padding": 0.04,
+    "max_boxes": 3,
+    "fallback_size": [
+      0.3138020833333333,
+      0.09274193548387097
+    ],
+    "localizer_sha256": "507fdc0dd69a039872472b0089154f4bd5019f5b928e83938c6d7c4473d76f27",
+    "input_shape": [
+      128,
+      192
+    ],
+    "baseline_checkpoint_sha256": "34b34b78c1d18cb8c6bf84cf9c00e135d6d6c965699f3c0e31ef1bc9dcb5be74",
+    "score": "heat_top_1_over_256",
+    "localizer_path": "experiments/C_medsam_duke_dme_val_learned_prompts_001/localizer.pth",
+    "box_device": "cuda:0",
+    "score_device": "cpu",
+    "score_batch_size": 24
+  },
+  "checkpoint_path": "checkpoints/medsam/finetuned/medsam_duke_dme_joint_lora_001.pth",
+  "checkpoint_sha256": "0c4c00c9205bc61fc09e0d9754278fbf4077978b5851f75f9cb6873bef2a0fd8",
+  "dataset_version": "duke_dme_v1",
+  "experiment_id": "C-EXP-013",
+  "source": "local:medsam_joint_lora_duke_dme_001",
+  "splits_sha256": "a1456b78fb51a04a93cde5dbc435b9191c66196ab71e79d11e88017e108359eb",
+  "split": "test",
+  "prompt_mode": "auto",
+  "seed": 42,
+  "code_commit_sha": "332692aed415f1fed4ae12a3b66e2708031e7cf5",
+  "finetune": {
+    "task_id": "duke_dme",
+    "experiment_id": "C-EXP-013",
+    "parent": "C-EXP-010",
+    "parent_config_sha256": "3e1a84d9ce6e6a2d538ad4b02e5b46ecbba4b2af3029a401b2d19a2c12aa7c55",
+    "initial_checkpoint_sha256": "34b34b78c1d18cb8c6bf84cf9c00e135d6d6c965699f3c0e31ef1bc9dcb5be74",
+    "epochs": 12,
+    "validation_interval": 2,
+    "seed": 42,
+    "depth": 2,
+    "rank": 8,
+    "alpha": 16,
+    "lr": 0.0005,
+    "decoder_lr": 7e-05,
+    "weight_decay": 0.01,
+    "batch_size": 1,
+    "gradient_clip": 1.0,
+    "schedule": "5% warmup then cosine to 10%",
+    "threshold": 0.5,
+    "trainable": "ViT-B blocks 10 and 11 (zero-based) Q,V LoRA plus mask decoder",
+    "loss": "0.3 BCE + 0.7 soft Dice on foreground, BCE on negatives, 512px",
+    "augment": "horizontal mirror alternating by epoch on CHASE and Duke, none on ultrasound",
+    "train_val": "torch bicubic 1024, clamp and uint8 truncate, minmax, BF16 AMP, frozen prefix BF16",
+    "selection": "max mean of all and positive patient Dice, ties by positive Dice; trained epochs only",
+    "sha256": {
+      "tools/finetune_medsam_lora.py": "ea967a9418b07334487de7cea62e90dba2244e3ae0ba19492a59962fcd5fe542",
+      "tools/medsam_joint_inputs.py": "7eaccee8de55db0af5b67b893f33d3bdc70a9ed6cd8f3fa1b5ba9c7cd0625641",
+      "models/medsam/lora.py": "cd394b6f84fc5fbfff721d162e5aec73c4d2d0265941506e11841a4a5833f7c5",
+      "tools/finetune_medsam.py": "5698443768b129f30711428127350b4b89b3ddadf1cfd1175c96de5686d2a458",
+      "models/medsam/adapter.py": "96cfb02619ac926f18499e9464419285bcc1fcd96f44bf7c62452aad96769a41",
+      "models/medsam/automatic_prompts.py": "14000a6a3fcefb72b807224120bf161fe6fb90b7d9ffecf98ed55101c96bf822",
+      "models/medsam/learned_prompts.py": "b6eb99df02051edb6c60ebf6c4e7a4af8fd3b0dd6ebe7a5ff31e681c7c4fa4b8",
+      "tools/calibrate_medsam_heat_gate.py": "b12877060dc8a21b81cf88d76ac9addcfef6451566d5efdf707bea0bcac86b9b",
+      "shared/dataset.py": "98a4de6f6ca67016d3f3b153821439df75b3858c72bebc18f6c30cd0147c3abf",
+      "shared/metrics.py": "469921c2fdc6bc91e74ccf79458ab31c341e5ee42ce7a405acf71cb9e9cd05a8",
+      "shared/aggregate.py": "80de247cf96d0c2dd9527664302c84e97ffef7671432d0f764b024b4e49d02f7"
+    },
+    "release_hashes": {
+      "splits.csv": "a1456b78fb51a04a93cde5dbc435b9191c66196ab71e79d11e88017e108359eb",
+      "dataset_files.sha256": "f22d409b699b0f7b951b8359b7e54ba40c822de5d6d90767e1c3e2ffca802c03",
+      "dataset_meta.json": "77023e60df7f33e3ab7c6be6b4c426b0c55f48a890d2dcd6644073f81cc6ac92"
+    },
+    "code_commit_sha": "332692aed415f1fed4ae12a3b66e2708031e7cf5",
+    "torch_version": "2.10.0+cu126",
+    "python_version": "3.12.10",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "packages": {
+      "numpy": "2.4.6",
+      "Pillow": "12.3.0",
+      "segment-anything": "1.0",
+      "scipy": "1.18.0",
+      "scikit-image": "0.26.0"
+    }
+  },
+  "selected": {
+    "epoch": 2,
+    "key": [
+      0.6656269511996944,
+      0.6017664603047443
+    ],
+    "scores": {
+      "all": 0.7294874420946444,
+      "positive": 0.6017664603047443
+    }
+  },
+  "eval_precision": "float32",
+  "eval_sources": {
+    "tools/evaluate_medsam_lora.py": "e1192fa08fc3e8dd9ce8aca79f106d88cd4532cd6a05047cc62f4865fb09cb60",
+    "tools/run_medsam_ultrasound.py": "611013b4b45b54d33a4b343d80965ae374af3722cb7c913d9c1ca3701386af05",
+    "scripts/evaluate.py": "8431a7e9a22c5cfb44bc4e74d5b8c5ce2c33a65158c1ac0eeb2f983d3a6b19e7"
+  }
+}

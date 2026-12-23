@@ -1,0 +1,72 @@
+{
+  "validation": {
+    "split": "val",
+    "location": "consensus_switch",
+    "parent_gate": {
+      "location": "consensus_switch",
+      "score": "reference_plus_heat_0.1",
+      "threshold": 0.8046140395104885,
+      "positive_dice": 0.781303324933059,
+      "complete_misses": 6,
+      "negatives_routed": 288,
+      "high_reference_routed": 147
+    },
+    "high_reference_heat": 0.95,
+    "veto_feature": "mean_consensus",
+    "veto_threshold": 0.9308466911315918,
+    "parent_summary_sha256": "b615633d84243d7a575e09a853aaa7e43be6cef73a651e19ddcbc6c5eb74f41f",
+    "source_sha256": "cc01c935cfdbd560ca5c846b28a46578165ea7d758cc5ba7d89a9383b6e5c97a",
+    "positive_guardrails": {
+      "min_dice": 0.7808081098559786,
+      "max_complete_misses": 7
+    }
+  },
+  "training": {
+    "task_id": "ultrasound",
+    "train_split": "train",
+    "selection_split": "val",
+    "training_samples": 3908,
+    "seed": 42,
+    "dataset_version": "ultrasound_v1",
+    "release_hashes": {
+      "dataset_meta.json": "23bed6ee12f08d42c6f840c00d449c6ffb989e448001679408fd7ca2bea45634",
+      "splits.csv": "c3c5f051950cb0f7c4460a3497f6314b7c38d1cb158675cefabb78b25da25298",
+      "dataset_files.sha256": "c0ffbeebecbc8a765716f03ae9d18625f5120876ad1ffb42680632be2c018a6c"
+    },
+    "device": "cuda:0",
+    "python": "3.12.10",
+    "torch_version": "2.10.0+cu126",
+    "code_commit_sha": "332692aed415f1fed4ae12a3b66e2708031e7cf5",
+    "localizer_epochs": 14,
+    "verifier_epochs": 15,
+    "initial_localizer_sha256": "87d41ff5a7a651c3480a2ee792635d80846af07ae514654c62c8dcbfbcbdcfd0",
+    "fallback_size": [
+      0.14655172413793102,
+      0.2761904761904762
+    ],
+    "source_sha256": {
+      "tools/train_ultrasound_prompt_v2.py": "5c2cda610fd664fc08f22652ade4702014d177d03e76df07fe5cbdab03d87cd7",
+      "models/medsam/ultrasound_prompt_v2.py": "aeef41fa4915d6ec6c385ee2ff25898da05451356b31a1bbbda26abb07beb04a",
+      "models/medsam/learned_prompts.py": "b6eb99df02051edb6c60ebf6c4e7a4af8fd3b0dd6ebe7a5ff31e681c7c4fa4b8",
+      "tools/validate_medsam_learned_prompts.py": "b9cb0dec349ea8852e32a9e5de5b1f2168e0d0523e80af9f0e5e0b01ed76e883"
+    }
+  },
+  "inference": {
+    "split": "val",
+    "base_config_sha256": "37da9f4c276ddd026203fd0bd21302a18fbd1e885d3521b1e91f7ea971eb0827",
+    "weights": {
+      "localizer_v2.pth": "ab2019afa1b6ff2baf3ff456da4ae17b8fb9736dbea9191ed7eb5dd742f714fa",
+      "verifier_v2.pth": "c46a062eb35e470a6a63438127d423a32adfb1596af7ae3e6f21af36d7dabb8e"
+    },
+    "source_sha256": {
+      "tools/validate_ultrasound_prompt_v2.py": "baf6ba99798f7b4c88597a2320ba315081f048c306d97aa10574c27e2a6d8698",
+      "models/medsam/adapter.py": "96cfb02619ac926f18499e9464419285bcc1fcd96f44bf7c62452aad96769a41",
+      "shared/metrics.py": "469921c2fdc6bc91e74ccf79458ab31c341e5ee42ce7a405acf71cb9e9cd05a8",
+      "shared/aggregate.py": "80de247cf96d0c2dd9527664302c84e97ffef7671432d0f764b024b4e49d02f7"
+    },
+    "training_config_sha256": "35672f6a502df89102113b1d6fc881d1bcc267a2dbbdd5fb84b10216c88d8738",
+    "consistency_proposals_sha256": "b9446695856a7bdd48b4e497385cc37b4d5a4e999f11a5c9e7e0bada5081f420",
+    "consistency_screen_sha256": "14679521737240fc1c242eb5031fcf73e6c2ed9e017f907066875da65ec13e6c",
+    "switch_box_iou": 0.8
+  }
+}

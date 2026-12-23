@@ -1,0 +1,154 @@
+{
+  "spec_version": "1.3",
+  "model_id": "medsam",
+  "task_id": "chase_db1",
+  "preprocess": "RGB uint8; cubic resize with antialiasing to 1024x1024; per-image min-max normalization",
+  "input_size_or_patch": 1024,
+  "prompt_strategy": {
+    "region": "retinal_field",
+    "field_min_intensity": 20,
+    "min_dynamic_range": 8,
+    "columns": 2,
+    "rows": 2,
+    "overlap": 0.12,
+    "strategy_id": "retinal_quadrants",
+    "source": "auto",
+    "protocol": "image_only_boxes_v1",
+    "selection_split_sha256": "5661c87da511c07cf0392af0e11d9700ce5d1e024a6c3d67aa5a355de4ef4103",
+    "selection_rule": "max gt_positive patient-macro Dice; ties by all patient-macro Dice",
+    "validation_pilot": "all images of the frozen validation split",
+    "validation_runs": {
+      "retinal_quadrants": {
+        "run_id": "C_medsam_chase_db1_val_retinal_quadrants_001",
+        "n_images": 4,
+        "dice_gt_positive_and_all": [
+          0.14143396302597752,
+          0.14143396302597752
+        ]
+      },
+      "retinal_grid_3x3": {
+        "run_id": "C_medsam_chase_db1_val_retinal_grid_3x3_001",
+        "n_images": 4,
+        "dice_gt_positive_and_all": [
+          0.13641099417193953,
+          0.13641099417193953
+        ]
+      }
+    }
+  },
+  "experiment_id": "C-EXP-015",
+  "source": "local:medsam_joint_lora_002_chase_db1",
+  "dataset_version": "chase_db1_v1",
+  "splits_sha256": "5661c87da511c07cf0392af0e11d9700ce5d1e024a6c3d67aa5a355de4ef4103",
+  "split": "test",
+  "prompt_mode": "auto",
+  "seed": 42,
+  "code_commit_sha": "332692aed415f1fed4ae12a3b66e2708031e7cf5",
+  "checkpoint_path": "checkpoints/medsam/finetuned/medsam_chase_db1_joint_lora_002.pth",
+  "checkpoint_sha256": "06e1d464e51985d5cd9761cd84f7c6f79d923f90869310c552ca86f004f70e61",
+  "threshold": 0.6,
+  "finetune": {
+    "task_id": "chase_db1",
+    "experiment_id": "C-EXP-015",
+    "reference": "C-EXP-012",
+    "init_id": "C-EXP-012",
+    "init_sha256": "c6ca21c067304501d9f0c46b852081f896c49a84fe6bae65ae18789f933a52b5",
+    "init_config_sha256": "79bcd4000d5a5d2eadf21e88f151249322f2f82b71898a59f1615f4be4194e65",
+    "code_commit_sha": "332692aed415f1fed4ae12a3b66e2708031e7cf5",
+    "release_hashes": {
+      "splits.csv": "5661c87da511c07cf0392af0e11d9700ce5d1e024a6c3d67aa5a355de4ef4103",
+      "dataset_files.sha256": "67380bde8c3364ecf9fae89cc192280bc5a05bfe9b180bf6fd037399c45dd85e",
+      "dataset_meta.json": "824441f7629dc98f2217983557c1b34c280ab52c543463c6ddc8f1befc4bc5cd"
+    },
+    "source_sha256": {
+      "tools/finetune_medsam_lora.py": "ea967a9418b07334487de7cea62e90dba2244e3ae0ba19492a59962fcd5fe542",
+      "tools/medsam_joint_inputs.py": "7eaccee8de55db0af5b67b893f33d3bdc70a9ed6cd8f3fa1b5ba9c7cd0625641",
+      "models/medsam/lora.py": "cd394b6f84fc5fbfff721d162e5aec73c4d2d0265941506e11841a4a5833f7c5",
+      "tools/finetune_medsam.py": "5698443768b129f30711428127350b4b89b3ddadf1cfd1175c96de5686d2a458",
+      "models/medsam/adapter.py": "96cfb02619ac926f18499e9464419285bcc1fcd96f44bf7c62452aad96769a41",
+      "models/medsam/automatic_prompts.py": "14000a6a3fcefb72b807224120bf161fe6fb90b7d9ffecf98ed55101c96bf822",
+      "models/medsam/learned_prompts.py": "b6eb99df02051edb6c60ebf6c4e7a4af8fd3b0dd6ebe7a5ff31e681c7c4fa4b8",
+      "tools/calibrate_medsam_heat_gate.py": "b12877060dc8a21b81cf88d76ac9addcfef6451566d5efdf707bea0bcac86b9b",
+      "shared/dataset.py": "98a4de6f6ca67016d3f3b153821439df75b3858c72bebc18f6c30cd0147c3abf",
+      "shared/metrics.py": "469921c2fdc6bc91e74ccf79458ab31c341e5ee42ce7a405acf71cb9e9cd05a8",
+      "shared/aggregate.py": "80de247cf96d0c2dd9527664302c84e97ffef7671432d0f764b024b4e49d02f7",
+      "tools/run_medsam_round2.py": "e546c4e7b638120bfc3f7db62c5817f2eb48ba147d4cdb1091558b5a1c1fa8dd",
+      "models/medsam/multiscale.py": "96ec72645f19a2b217ce5560f975a185ecb6d46298355c9e33b162ca987fc782",
+      "tools/evaluate_medsam_lora.py": "e1192fa08fc3e8dd9ce8aca79f106d88cd4532cd6a05047cc62f4865fb09cb60",
+      "tools/run_medsam_ultrasound.py": "611013b4b45b54d33a4b343d80965ae374af3722cb7c913d9c1ca3701386af05",
+      "scripts/evaluate.py": "8431a7e9a22c5cfb44bc4e74d5b8c5ce2c33a65158c1ac0eeb2f983d3a6b19e7",
+      "scripts/summarize_results.py": "61ac89ced1723e600a839effec383f3c49345c37656253cdf2294d134f1e41d5"
+    },
+    "epochs": 12,
+    "validate_every": 3,
+    "lr": 0.0003,
+    "decoder_lr": 3e-05,
+    "seed": 42,
+    "rank": 8,
+    "alpha": 16,
+    "depth": 2,
+    "trainable": "last two ViT blocks Q,V LoRA + mask decoder",
+    "optimizer": "AdamW, 5% linear warmup and cosine to 10%",
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 1,
+    "preprocessing": "train torch bicubic BF16 AMP, val and test skimage cubic FP32",
+    "augmentation": "flip horizontally on even epochs, also vertically on CHASE epochs 3,4 of every 4",
+    "policy": {
+      "tiles": true,
+      "margin": 0.08,
+      "context": 0.2
+    },
+    "tile_weights": [
+      0.35,
+      0.65,
+      0.9
+    ],
+    "thresholds": [
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7
+    ],
+    "loss": "0.3 BCE + 0.7 overlap on positives; weighted BCE on negatives; 512 squared",
+    "overlap": "soft_dice",
+    "fp_weight": 0.55,
+    "fn_weight": 0.45,
+    "focal_power": 1.3333333333333333,
+    "negative_weight": 1.0,
+    "selection": "0.7 positive Dice + 0.3 all Dice",
+    "tie_break": "positive Dice, threshold nearest 0.5, first candidate",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "torch_version": "2.10.0+cu126",
+    "python_version": "3.12.10",
+    "packages": {
+      "numpy": "2.4.6",
+      "scipy": "1.18.0",
+      "Pillow": "12.3.0",
+      "scikit-image": "0.26.0",
+      "segment-anything": "1.0"
+    }
+  },
+  "selected": {
+    "epoch": 9,
+    "threshold": 0.6,
+    "tile_weight": 0.9,
+    "dice": {
+      "all": 0.7225777901202529,
+      "positive": 0.7225777901202529
+    },
+    "negative_specificity": null,
+    "score": 0.7225777901202528,
+    "negative_fp": 0,
+    "positive_empty": 0
+  },
+  "adapter": "models.medsam.multiscale.load_model",
+  "inference_policy": {
+    "tiles": true,
+    "margin": 0.08,
+    "context": 0.2,
+    "tile_weight": 0.9
+  },
+  "postprocess": "FP32 original-space probability max over boxes, optional feathered crop fusion, threshold"
+}

@@ -1,0 +1,110 @@
+{
+  "all": {
+    "empty_cases": {
+      "both_empty": 0,
+      "both_nonempty": 16,
+      "gt_only": 0,
+      "pred_only": 6
+    },
+    "metrics": {
+      "dice": {
+        "image_macro": 0.018519674020542436,
+        "n_valid_images": 22,
+        "n_valid_patients": 2,
+        "patient_macro": 0.018519674020542436,
+        "valid_image_fraction": 1.0
+      },
+      "hd95": {
+        "image_macro": 421.54739711412583,
+        "n_valid_images": 16,
+        "n_valid_patients": 2,
+        "patient_macro": 429.3372122156477,
+        "valid_image_fraction": 0.7272727272727273
+      },
+      "iou": {
+        "image_macro": 0.009440490131385204,
+        "n_valid_images": 22,
+        "n_valid_patients": 2,
+        "patient_macro": 0.009440490131385204,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "image_macro": 0.009501504748596904,
+        "n_valid_images": 22,
+        "n_valid_patients": 2,
+        "patient_macro": 0.009501504748596904,
+        "valid_image_fraction": 1.0
+      },
+      "recall": {
+        "image_macro": 0.7684941448425043,
+        "n_valid_images": 16,
+        "n_valid_patients": 2,
+        "patient_macro": 0.7720576051384727,
+        "valid_image_fraction": 0.7272727272727273
+      }
+    },
+    "n_complete_misses": 0,
+    "n_gt_positive_images": 16,
+    "n_images": 22,
+    "n_negative_false_positives": 6,
+    "n_patients": 2
+  },
+  "dataset_version": "duke_dme_v1",
+  "gt_positive": {
+    "empty_cases": {
+      "both_empty": 0,
+      "both_nonempty": 16,
+      "gt_only": 0,
+      "pred_only": 0
+    },
+    "metrics": {
+      "dice": {
+        "image_macro": 0.02546455177824585,
+        "n_valid_images": 16,
+        "n_valid_patients": 2,
+        "patient_macro": 0.02411600666482189,
+        "valid_image_fraction": 1.0
+      },
+      "hd95": {
+        "image_macro": 421.54739711412583,
+        "n_valid_images": 16,
+        "n_valid_patients": 2,
+        "patient_macro": 429.3372122156477,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "image_macro": 0.012980673930654654,
+        "n_valid_images": 16,
+        "n_valid_patients": 2,
+        "patient_macro": 0.012284934737179523,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "image_macro": 0.013064569029320744,
+        "n_valid_images": 16,
+        "n_valid_patients": 2,
+        "patient_macro": 0.012360795519731594,
+        "valid_image_fraction": 1.0
+      },
+      "recall": {
+        "image_macro": 0.7684941448425043,
+        "n_valid_images": 16,
+        "n_valid_patients": 2,
+        "patient_macro": 0.7720576051384727,
+        "valid_image_fraction": 1.0
+      }
+    },
+    "n_complete_misses": 0,
+    "n_gt_positive_images": 16,
+    "n_images": 16,
+    "n_negative_false_positives": 0,
+    "n_patients": 2
+  },
+  "hd95_unit": "px",
+  "model_id": "adaptive_threshold",
+  "prompt_mode": "none",
+  "scope": "full split",
+  "split": "test",
+  "splits_sha256": "a1456b78fb51a04a93cde5dbc435b9191c66196ab71e79d11e88017e108359eb",
+  "task_id": "duke_dme"
+}

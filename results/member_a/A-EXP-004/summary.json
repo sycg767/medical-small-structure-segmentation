@@ -1,0 +1,110 @@
+{
+  "all": {
+    "empty_cases": {
+      "both_empty": 0,
+      "both_nonempty": 8,
+      "gt_only": 0,
+      "pred_only": 0
+    },
+    "metrics": {
+      "dice": {
+        "image_macro": 0.15653892818870804,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "patient_macro": 0.15653892818870804,
+        "valid_image_fraction": 1.0
+      },
+      "hd95": {
+        "image_macro": 72.51524208556319,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "patient_macro": 72.51524208556319,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "image_macro": 0.08500869936492081,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "patient_macro": 0.08500869936492081,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "image_macro": 0.08557478169127783,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "patient_macro": 0.08557478169127783,
+        "valid_image_fraction": 1.0
+      },
+      "recall": {
+        "image_macro": 0.9292499121903737,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "patient_macro": 0.9292499121903738,
+        "valid_image_fraction": 1.0
+      }
+    },
+    "n_complete_misses": 0,
+    "n_gt_positive_images": 8,
+    "n_images": 8,
+    "n_negative_false_positives": 0,
+    "n_patients": 4
+  },
+  "dataset_version": "chase_db1_v1",
+  "gt_positive": {
+    "empty_cases": {
+      "both_empty": 0,
+      "both_nonempty": 8,
+      "gt_only": 0,
+      "pred_only": 0
+    },
+    "metrics": {
+      "dice": {
+        "image_macro": 0.15653892818870804,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "patient_macro": 0.15653892818870804,
+        "valid_image_fraction": 1.0
+      },
+      "hd95": {
+        "image_macro": 72.51524208556319,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "patient_macro": 72.51524208556319,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "image_macro": 0.08500869936492081,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "patient_macro": 0.08500869936492081,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "image_macro": 0.08557478169127783,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "patient_macro": 0.08557478169127783,
+        "valid_image_fraction": 1.0
+      },
+      "recall": {
+        "image_macro": 0.9292499121903737,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "patient_macro": 0.9292499121903738,
+        "valid_image_fraction": 1.0
+      }
+    },
+    "n_complete_misses": 0,
+    "n_gt_positive_images": 8,
+    "n_images": 8,
+    "n_negative_false_positives": 0,
+    "n_patients": 4
+  },
+  "hd95_unit": "px",
+  "model_id": "adaptive_threshold",
+  "prompt_mode": "none",
+  "scope": "full split",
+  "split": "test",
+  "splits_sha256": "5661c87da511c07cf0392af0e11d9700ce5d1e024a6c3d67aa5a355de4ef4103",
+  "task_id": "chase_db1"
+}

@@ -1,0 +1,114 @@
+{
+  "hd95_unit": "px",
+  "all": {
+    "n_images": 813,
+    "n_patients": 7,
+    "n_gt_positive_images": 325,
+    "n_complete_misses": 33,
+    "n_negative_false_positives": 221,
+    "empty_cases": {
+      "both_empty": 267,
+      "gt_only": 33,
+      "pred_only": 221,
+      "both_nonempty": 292
+    },
+    "metrics": {
+      "dice": {
+        "patient_macro": 0.5818237381693862,
+        "image_macro": 0.5800594615381092,
+        "n_valid_images": 813,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "patient_macro": 0.5487407238048141,
+        "image_macro": 0.5475849129490202,
+        "n_valid_images": 813,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "patient_macro": 0.4391219176983863,
+        "image_macro": 0.4965128213960311,
+        "n_valid_images": 513,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 0.6309963099630996
+      },
+      "recall": {
+        "patient_macro": 0.5260123604984424,
+        "image_macro": 0.5998803805431283,
+        "n_valid_images": 325,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 0.3997539975399754
+      },
+      "hd95": {
+        "patient_macro": 37.55540390310056,
+        "image_macro": 31.560131513320705,
+        "n_valid_images": 292,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 0.3591635916359164
+      }
+    }
+  },
+  "gt_positive": {
+    "n_images": 325,
+    "n_patients": 7,
+    "n_gt_positive_images": 325,
+    "n_complete_misses": 33,
+    "n_negative_false_positives": 0,
+    "empty_cases": {
+      "both_empty": 0,
+      "gt_only": 33,
+      "pred_only": 0,
+      "both_nonempty": 292
+    },
+    "metrics": {
+      "dice": {
+        "patient_macro": 0.5531845826736654,
+        "image_macro": 0.6295025914784084,
+        "n_valid_images": 325,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "patient_macro": 0.48016585684228164,
+        "image_macro": 0.5482662591617029,
+        "n_valid_images": 325,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "patient_macro": 0.8556385554757325,
+        "image_macro": 0.8722982101923422,
+        "n_valid_images": 292,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 0.8984615384615384
+      },
+      "recall": {
+        "patient_macro": 0.5260123604984424,
+        "image_macro": 0.5998803805431283,
+        "n_valid_images": 325,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      },
+      "hd95": {
+        "patient_macro": 37.55540390310056,
+        "image_macro": 31.560131513320705,
+        "n_valid_images": 292,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 0.8984615384615384
+      }
+    }
+  },
+  "task_id": "ultrasound",
+  "model_id": "medsam",
+  "split": "test",
+  "prompt_mode": "auto",
+  "scope": "full split",
+  "dataset_version": "ultrasound_v1",
+  "splits_sha256": "c3c5f051950cb0f7c4460a3497f6314b7c38d1cb158675cefabb78b25da25298",
+  "baseline_experiment_id": "C-EXP-011",
+  "experiment_id": "C-EXP-014",
+  "status": "PASS",
+  "prompt_strategy_id": "learned_heatmap_box_presence_v1"
+}

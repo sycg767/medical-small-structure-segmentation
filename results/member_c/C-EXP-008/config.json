@@ -1,0 +1,60 @@
+{
+  "spec_version": "1.3",
+  "model_id": "medsam",
+  "task_id": "duke_dme",
+  "checkpoint_path": "checkpoints/medsam/finetuned/medsam_duke_dme_decoder_ft_v1.pth",
+  "checkpoint_sha256": "59bb5ba3e62182b5eee6cb79940043fd5c3c62d766fea55d8f5e34db2615573d",
+  "source": "Local Mask Decoder fine-tuning from MedSAM ViT-B (34b34b78c1d1)",
+  "preprocess": "RGB uint8; cubic resize with antialiasing to 1024x1024; per-image min-max normalization",
+  "input_size_or_patch": 1024,
+  "threshold": 0.5,
+  "postprocess": "Bilinear resize of probabilities to original HxW; threshold then per-box union",
+  "prompt_strategy": {
+    "region": "oct_bright_band",
+    "profile_sigma_fraction": 0.015,
+    "band_half_height": 0.16,
+    "min_dynamic_range": 8,
+    "columns": 2,
+    "rows": 1,
+    "overlap": 0.18,
+    "strategy_id": "oct_bright_band",
+    "source": "auto",
+    "protocol": "image_only_boxes_v1",
+    "selection_split_sha256": "a1456b78fb51a04a93cde5dbc435b9191c66196ab71e79d11e88017e108359eb",
+    "selection_rule": "max gt_positive patient-macro Dice; ties by all patient-macro Dice",
+    "validation_pilot": "all images of the frozen validation split",
+    "validation_runs": {
+      "oct_fixed_band": {
+        "run_id": "C_medsam_duke_dme_val_oct_fixed_band_001",
+        "n_images": 22,
+        "dice_gt_positive_and_all": [
+          0.06576147383504255,
+          0.0554589929769123
+        ]
+      },
+      "oct_bright_band": {
+        "run_id": "C_medsam_duke_dme_val_oct_bright_band_001",
+        "n_images": 22,
+        "dice_gt_positive_and_all": [
+          0.09555709560583212,
+          0.08225451963597326
+        ]
+      }
+    }
+  },
+  "finetune": {
+    "trainable": "mask_decoder",
+    "frozen": [
+      "image_encoder",
+      "prompt_encoder"
+    ],
+    "precision": "bfloat16",
+    "loss": "0.5 * BCEWithLogitsLoss + 0.5 * SoftDiceLoss (union logits at 512x512)",
+    "epochs": 60,
+    "best_epoch": 30,
+    "lr": 0.0003,
+    "seed": 42,
+    "best_val_gt_positive_dice": 0.4996339123057894,
+    "best_val_all_dice": 0.3280901851977812
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "candidate_count": 36,
+  "dataset_version": "duke_dme_v1",
+  "model_id": "adaptive_threshold",
+  "n_images": 22,
+  "n_patients": 2,
+  "run_id": "A_adaptive_threshold_duke_dme_val_000",
+  "selected_image_macro_dice": 0.01929925652843093,
+  "selected_score": 0.019299256528430935,
+  "selection_metric": "patient_macro_dice",
+  "spec_version": "1.3",
+  "split": "val",
+  "splits_sha256": "a1456b78fb51a04a93cde5dbc435b9191c66196ab71e79d11e88017e108359eb",
+  "status": "PASS",
+  "task_id": "duke_dme",
+  "top_candidates": [
+    {
+      "config": {
+        "checkpoint_path": null,
+        "checkpoint_sha256": null,
+        "model_id": "adaptive_threshold",
+        "postprocess": {
+          "min_component_area": 0,
+          "morphology": null
+        },
+        "preprocess": {
+          "channel": "gray",
+          "clahe": {
+            "clip_limit": 2.0,
+            "enabled": false,
+            "tile_grid_size": [
+              8,
+              8
+            ]
+          },
+          "denoise": {
+            "median_kernel": 3
+          },
+          "gaussian_sigma": 0.0,
+          "invert": true
+        },
+        "spec_version": "1.3",
+        "task_id": "duke_dme",
+        "threshold": {
+          "block_size": 61,
+          "c": 1.0,
+          "method": "adaptive_gaussian"
+        }
+      },
+      "image_macro_dice": 0.01929925652843093,
+      "patient_macro_dice": 0.019299256528430935
+    },
+    {
+      "config": {
+        "checkpoint_path": null,
+        "checkpoint_sha256": null,
+        "model_id": "adaptive_threshold",
+        "postprocess": {
+          "min_component_area": 0,
+          "morphology": null
+        },
+        "preprocess": {
+          "channel": "gray",
+          "clahe": {
+            "clip_limit": 2.0,
+            "enabled": false,
+            "tile_grid_size": [
+              8,
+              8
+            ]
+          },
+          "denoise": {
+            "median_kernel": 0
+          },
+          "gaussian_sigma": 0.0,
+          "invert": true
+        },
+        "spec_version": "1.3",
+        "task_id": "duke_dme",
+        "threshold": {
+          "block_size": 61,
+          "c": 1.0,
+          "method": "adaptive_gaussian"
+        }
+      },
+      "image_macro_dice": 0.018945450460563864,
+      "patient_macro_dice": 0.01894545046056386
+    },
+    {
+      "config": {
+        "checkpoint_path": null,
+        "checkpoint_sha256": null,
+        "model_id": "adaptive_threshold",
+        "postprocess": {
+          "min_component_area": 0,
+          "morphology": null
+        },
+        "preprocess": {
+          "channel": "gray",
+          "clahe": {
+            "clip_limit": 2.0,
+            "enabled": false,
+            "tile_grid_size": [
+              8,
+              8
+            ]
+          },
+          "denoise": {
+            "median_kernel": 0
+          },
+          "gaussian_sigma": 0.0,
+          "invert": true
+        },
+        "spec_version": "1.3",
+        "task_id": "duke_dme",
+        "threshold": {
+          "block_size": 61,
+          "c": 3.0,
+          "method": "adaptive_gaussian"
+        }
+      },
+      "image_macro_dice": 0.017821522751618482,
+      "patient_macro_dice": 0.017821522751618486
+    }
+  ]
+}

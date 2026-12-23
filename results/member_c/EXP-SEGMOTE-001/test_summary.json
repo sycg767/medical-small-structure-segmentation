@@ -1,0 +1,946 @@
+{
+  "completed_at_utc": "2026-12-23T06:17:53.471239+00:00",
+  "model": "MedSAM-SegMoTE (MoTE + PPT + Early ViT Fusion + Last-4 LoRA)",
+  "best_epoch": 20,
+  "best_macro_val_dice": 0.588702598592345,
+  "best_ckpt_sha256": "b087dd46f37ea8c3aa4901b67d1fd81c438d418025ac362a13dc211fed0334f8",
+  "parameter_counts": {
+    "trainable_total": 6651076,
+    "frozen_total": 89677132,
+    "segmote_added": 2494432,
+    "total": 96328208
+  },
+  "test_results": {
+    "chase_db1": {
+      "metrics": {
+        "hd95_unit": "px",
+        "all": {
+          "n_images": 8,
+          "n_patients": 4,
+          "n_gt_positive_images": 8,
+          "n_complete_misses": 0,
+          "n_negative_false_positives": 0,
+          "empty_cases": {
+            "both_empty": 0,
+            "gt_only": 0,
+            "pred_only": 0,
+            "both_nonempty": 8
+          },
+          "metrics": {
+            "dice": {
+              "patient_macro": 0.6682305231390656,
+              "image_macro": 0.6682305231390656,
+              "n_valid_images": 8,
+              "n_valid_patients": 4,
+              "valid_image_fraction": 1.0
+            },
+            "iou": {
+              "patient_macro": 0.5025655967411897,
+              "image_macro": 0.5025655967411897,
+              "n_valid_images": 8,
+              "n_valid_patients": 4,
+              "valid_image_fraction": 1.0
+            },
+            "precision": {
+              "patient_macro": 0.676622445528386,
+              "image_macro": 0.6766224455283861,
+              "n_valid_images": 8,
+              "n_valid_patients": 4,
+              "valid_image_fraction": 1.0
+            },
+            "recall": {
+              "patient_macro": 0.6711756195609818,
+              "image_macro": 0.6711756195609818,
+              "n_valid_images": 8,
+              "n_valid_patients": 4,
+              "valid_image_fraction": 1.0
+            },
+            "hd95": {
+              "patient_macro": 36.71035597760555,
+              "image_macro": 36.71035597760555,
+              "n_valid_images": 8,
+              "n_valid_patients": 4,
+              "valid_image_fraction": 1.0
+            }
+          }
+        },
+        "gt_positive": {
+          "n_images": 8,
+          "n_patients": 4,
+          "n_gt_positive_images": 8,
+          "n_complete_misses": 0,
+          "n_negative_false_positives": 0,
+          "empty_cases": {
+            "both_empty": 0,
+            "gt_only": 0,
+            "pred_only": 0,
+            "both_nonempty": 8
+          },
+          "metrics": {
+            "dice": {
+              "patient_macro": 0.6682305231390656,
+              "image_macro": 0.6682305231390656,
+              "n_valid_images": 8,
+              "n_valid_patients": 4,
+              "valid_image_fraction": 1.0
+            },
+            "iou": {
+              "patient_macro": 0.5025655967411897,
+              "image_macro": 0.5025655967411897,
+              "n_valid_images": 8,
+              "n_valid_patients": 4,
+              "valid_image_fraction": 1.0
+            },
+            "precision": {
+              "patient_macro": 0.676622445528386,
+              "image_macro": 0.6766224455283861,
+              "n_valid_images": 8,
+              "n_valid_patients": 4,
+              "valid_image_fraction": 1.0
+            },
+            "recall": {
+              "patient_macro": 0.6711756195609818,
+              "image_macro": 0.6711756195609818,
+              "n_valid_images": 8,
+              "n_valid_patients": 4,
+              "valid_image_fraction": 1.0
+            },
+            "hd95": {
+              "patient_macro": 36.71035597760555,
+              "image_macro": 36.71035597760555,
+              "n_valid_images": 8,
+              "n_valid_patients": 4,
+              "valid_image_fraction": 1.0
+            }
+          }
+        }
+      },
+      "routing": {
+        "mean_router_probs": [
+          0.22739404998719692,
+          0.2435247953981161,
+          0.26074695959687233,
+          0.2683342006057501
+        ],
+        "expert_top1_counts": [
+          0,
+          0,
+          3,
+          5
+        ],
+        "mean_infer_ms": 61.81
+      }
+    },
+    "duke_dme": {
+      "metrics": {
+        "hd95_unit": "px",
+        "all": {
+          "n_images": 22,
+          "n_patients": 2,
+          "n_gt_positive_images": 16,
+          "n_complete_misses": 0,
+          "n_negative_false_positives": 6,
+          "empty_cases": {
+            "both_empty": 0,
+            "gt_only": 0,
+            "pred_only": 6,
+            "both_nonempty": 16
+          },
+          "metrics": {
+            "dice": {
+              "patient_macro": 0.26622261459964447,
+              "image_macro": 0.2662226145996444,
+              "n_valid_images": 22,
+              "n_valid_patients": 2,
+              "valid_image_fraction": 1.0
+            },
+            "iou": {
+              "patient_macro": 0.17918984772647267,
+              "image_macro": 0.17918984772647267,
+              "n_valid_images": 22,
+              "n_valid_patients": 2,
+              "valid_image_fraction": 1.0
+            },
+            "precision": {
+              "patient_macro": 0.37727332582740253,
+              "image_macro": 0.37727332582740253,
+              "n_valid_images": 22,
+              "n_valid_patients": 2,
+              "valid_image_fraction": 1.0
+            },
+            "recall": {
+              "patient_macro": 0.3517693047603301,
+              "image_macro": 0.34427949056136886,
+              "n_valid_images": 16,
+              "n_valid_patients": 2,
+              "valid_image_fraction": 0.7272727272727273
+            },
+            "hd95": {
+              "patient_macro": 100.56772353134454,
+              "image_macro": 97.64948126556288,
+              "n_valid_images": 16,
+              "n_valid_patients": 2,
+              "valid_image_fraction": 0.7272727272727273
+            }
+          }
+        },
+        "gt_positive": {
+          "n_images": 16,
+          "n_patients": 2,
+          "n_gt_positive_images": 16,
+          "n_complete_misses": 0,
+          "n_negative_false_positives": 0,
+          "empty_cases": {
+            "both_empty": 0,
+            "gt_only": 0,
+            "pred_only": 0,
+            "both_nonempty": 16
+          },
+          "metrics": {
+            "dice": {
+              "patient_macro": 0.3627908515598657,
+              "image_macro": 0.3660560950745111,
+              "n_valid_images": 16,
+              "n_valid_patients": 2,
+              "valid_image_fraction": 1.0
+            },
+            "iou": {
+              "patient_macro": 0.24536191451631723,
+              "image_macro": 0.24638604062389993,
+              "n_valid_images": 16,
+              "n_valid_patients": 2,
+              "valid_image_fraction": 1.0
+            },
+            "precision": {
+              "patient_macro": 0.4963294167540067,
+              "image_macro": 0.5187508230126785,
+              "n_valid_images": 16,
+              "n_valid_patients": 2,
+              "valid_image_fraction": 1.0
+            },
+            "recall": {
+              "patient_macro": 0.3517693047603301,
+              "image_macro": 0.34427949056136886,
+              "n_valid_images": 16,
+              "n_valid_patients": 2,
+              "valid_image_fraction": 1.0
+            },
+            "hd95": {
+              "patient_macro": 100.56772353134454,
+              "image_macro": 97.64948126556288,
+              "n_valid_images": 16,
+              "n_valid_patients": 2,
+              "valid_image_fraction": 1.0
+            }
+          }
+        }
+      },
+      "routing": {
+        "mean_router_probs": [
+          0.24200953339988535,
+          0.24724428423426367,
+          0.2420780909332362,
+          0.26866808195005765
+        ],
+        "expert_top1_counts": [
+          3,
+          3,
+          3,
+          13
+        ],
+        "mean_infer_ms": 60.51
+      }
+    },
+    "octa500_faz": {
+      "metrics": {
+        "hd95_unit": "px",
+        "all": {
+          "n_images": 50,
+          "n_patients": 50,
+          "n_gt_positive_images": 50,
+          "n_complete_misses": 0,
+          "n_negative_false_positives": 0,
+          "empty_cases": {
+            "both_empty": 0,
+            "gt_only": 0,
+            "pred_only": 0,
+            "both_nonempty": 50
+          },
+          "metrics": {
+            "dice": {
+              "patient_macro": 0.9482292721978127,
+              "image_macro": 0.9482292721978127,
+              "n_valid_images": 50,
+              "n_valid_patients": 50,
+              "valid_image_fraction": 1.0
+            },
+            "iou": {
+              "patient_macro": 0.9041007990058663,
+              "image_macro": 0.9041007990058663,
+              "n_valid_images": 50,
+              "n_valid_patients": 50,
+              "valid_image_fraction": 1.0
+            },
+            "precision": {
+              "patient_macro": 0.9450510299884576,
+              "image_macro": 0.9450510299884576,
+              "n_valid_images": 50,
+              "n_valid_patients": 50,
+              "valid_image_fraction": 1.0
+            },
+            "recall": {
+              "patient_macro": 0.9537326261801985,
+              "image_macro": 0.9537326261801985,
+              "n_valid_images": 50,
+              "n_valid_patients": 50,
+              "valid_image_fraction": 1.0
+            },
+            "hd95": {
+              "patient_macro": 7.2183365249503195,
+              "image_macro": 7.2183365249503195,
+              "n_valid_images": 50,
+              "n_valid_patients": 50,
+              "valid_image_fraction": 1.0
+            }
+          }
+        },
+        "gt_positive": {
+          "n_images": 50,
+          "n_patients": 50,
+          "n_gt_positive_images": 50,
+          "n_complete_misses": 0,
+          "n_negative_false_positives": 0,
+          "empty_cases": {
+            "both_empty": 0,
+            "gt_only": 0,
+            "pred_only": 0,
+            "both_nonempty": 50
+          },
+          "metrics": {
+            "dice": {
+              "patient_macro": 0.9482292721978127,
+              "image_macro": 0.9482292721978127,
+              "n_valid_images": 50,
+              "n_valid_patients": 50,
+              "valid_image_fraction": 1.0
+            },
+            "iou": {
+              "patient_macro": 0.9041007990058663,
+              "image_macro": 0.9041007990058663,
+              "n_valid_images": 50,
+              "n_valid_patients": 50,
+              "valid_image_fraction": 1.0
+            },
+            "precision": {
+              "patient_macro": 0.9450510299884576,
+              "image_macro": 0.9450510299884576,
+              "n_valid_images": 50,
+              "n_valid_patients": 50,
+              "valid_image_fraction": 1.0
+            },
+            "recall": {
+              "patient_macro": 0.9537326261801985,
+              "image_macro": 0.9537326261801985,
+              "n_valid_images": 50,
+              "n_valid_patients": 50,
+              "valid_image_fraction": 1.0
+            },
+            "hd95": {
+              "patient_macro": 7.2183365249503195,
+              "image_macro": 7.2183365249503195,
+              "n_valid_images": 50,
+              "n_valid_patients": 50,
+              "valid_image_fraction": 1.0
+            }
+          }
+        }
+      },
+      "routing": {
+        "mean_router_probs": [
+          0.2636657723784447,
+          0.2730239391326904,
+          0.23395548552274703,
+          0.22935480177402495
+        ],
+        "expert_top1_counts": [
+          14,
+          36,
+          0,
+          0
+        ],
+        "mean_infer_ms": 60.88
+      }
+    },
+    "ultrasound": {
+      "metrics": {
+        "hd95_unit": "px",
+        "all": {
+          "n_images": 813,
+          "n_patients": 7,
+          "n_gt_positive_images": 325,
+          "n_complete_misses": 0,
+          "n_negative_false_positives": 488,
+          "empty_cases": {
+            "both_empty": 0,
+            "gt_only": 0,
+            "pred_only": 488,
+            "both_nonempty": 325
+          },
+          "metrics": {
+            "dice": {
+              "patient_macro": 0.31731690846006544,
+              "image_macro": 0.31208498779312455,
+              "n_valid_images": 813,
+              "n_valid_patients": 7,
+              "valid_image_fraction": 1.0
+            },
+            "iou": {
+              "patient_macro": 0.27060637461079684,
+              "image_macro": 0.26590750188545753,
+              "n_valid_images": 813,
+              "n_valid_patients": 7,
+              "valid_image_fraction": 1.0
+            },
+            "precision": {
+              "patient_macro": 0.3435771200617116,
+              "image_macro": 0.33808602663690235,
+              "n_valid_images": 813,
+              "n_valid_patients": 7,
+              "valid_image_fraction": 1.0
+            },
+            "recall": {
+              "patient_macro": 0.7096470034459268,
+              "image_macro": 0.7473777146419743,
+              "n_valid_images": 325,
+              "n_valid_patients": 7,
+              "valid_image_fraction": 0.3997539975399754
+            },
+            "hd95": {
+              "patient_macro": 36.53560550001712,
+              "image_macro": 31.883916690216058,
+              "n_valid_images": 325,
+              "n_valid_patients": 7,
+              "valid_image_fraction": 0.3997539975399754
+            }
+          }
+        },
+        "gt_positive": {
+          "n_images": 325,
+          "n_patients": 7,
+          "n_gt_positive_images": 325,
+          "n_complete_misses": 0,
+          "n_negative_false_positives": 0,
+          "empty_cases": {
+            "both_empty": 0,
+            "gt_only": 0,
+            "pred_only": 0,
+            "both_nonempty": 325
+          },
+          "metrics": {
+            "dice": {
+              "patient_macro": 0.7451789577773006,
+              "image_macro": 0.7806926002332624,
+              "n_valid_images": 325,
+              "n_valid_patients": 7,
+              "valid_image_fraction": 1.0
+            },
+            "iou": {
+              "patient_macro": 0.6285076258539394,
+              "image_macro": 0.6651778431780829,
+              "n_valid_images": 325,
+              "n_valid_patients": 7,
+              "valid_image_fraction": 1.0
+            },
+            "precision": {
+              "patient_macro": 0.819541092995927,
+              "image_macro": 0.8457351989409281,
+              "n_valid_images": 325,
+              "n_valid_patients": 7,
+              "valid_image_fraction": 1.0
+            },
+            "recall": {
+              "patient_macro": 0.7096470034459268,
+              "image_macro": 0.7473777146419743,
+              "n_valid_images": 325,
+              "n_valid_patients": 7,
+              "valid_image_fraction": 1.0
+            },
+            "hd95": {
+              "patient_macro": 36.53560550001712,
+              "image_macro": 31.883916690216058,
+              "n_valid_images": 325,
+              "n_valid_patients": 7,
+              "valid_image_fraction": 1.0
+            }
+          }
+        }
+      },
+      "routing": {
+        "mean_router_probs": [
+          0.28301395166110876,
+          0.223704127606284,
+          0.24564526969656295,
+          0.2476366497163843
+        ],
+        "expert_top1_counts": [
+          706,
+          0,
+          56,
+          51
+        ],
+        "mean_infer_ms": 60.8
+      }
+    }
+  },
+  "drive_zero_shot": {
+    "n_cases": 20,
+    "dice": {
+      "mean": 0.5439033960144973,
+      "std": 0.06844385473792723
+    },
+    "iou": {
+      "mean": 0.376618895709075,
+      "std": 0.06570836019219052
+    },
+    "precision": {
+      "mean": 0.8136253598425158,
+      "std": 0.05016702472363921
+    },
+    "recall": {
+      "mean": 0.4147617800668737,
+      "std": 0.08086370575877798
+    },
+    "hd95": {
+      "mean": 25.36353797980788,
+      "std": 3.937111775246854
+    },
+    "mean_router_probs": [
+      0.24389323443174363,
+      0.23535429909825326,
+      0.2597868524491787,
+      0.26096561551094055
+    ]
+  },
+  "history": [
+    {
+      "epoch": 4,
+      "macro_val_dice": 0.5360756364797368,
+      "tasks": {
+        "chase_db1": {
+          "all_dice": 0.5306,
+          "routing": [
+            0,
+            0,
+            2,
+            2
+          ]
+        },
+        "duke_dme": {
+          "all_dice": 0.3146,
+          "routing": [
+            7,
+            10,
+            3,
+            2
+          ]
+        },
+        "octa500_faz": {
+          "all_dice": 0.9138,
+          "routing": [
+            3,
+            6,
+            0,
+            1
+          ]
+        },
+        "ultrasound": {
+          "all_dice": 0.3853,
+          "routing": [
+            118,
+            0,
+            2,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "epoch": 8,
+      "macro_val_dice": 0.5659552693051801,
+      "tasks": {
+        "chase_db1": {
+          "all_dice": 0.5949,
+          "routing": [
+            0,
+            0,
+            0,
+            4
+          ]
+        },
+        "duke_dme": {
+          "all_dice": 0.332,
+          "routing": [
+            2,
+            2,
+            12,
+            6
+          ]
+        },
+        "octa500_faz": {
+          "all_dice": 0.9346,
+          "routing": [
+            2,
+            5,
+            3,
+            0
+          ]
+        },
+        "ultrasound": {
+          "all_dice": 0.4023,
+          "routing": [
+            85,
+            0,
+            28,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "epoch": 12,
+      "macro_val_dice": 0.577549537767151,
+      "tasks": {
+        "chase_db1": {
+          "all_dice": 0.6013,
+          "routing": [
+            0,
+            1,
+            0,
+            3
+          ]
+        },
+        "duke_dme": {
+          "all_dice": 0.3567,
+          "routing": [
+            1,
+            0,
+            17,
+            4
+          ]
+        },
+        "octa500_faz": {
+          "all_dice": 0.9446,
+          "routing": [
+            3,
+            2,
+            3,
+            2
+          ]
+        },
+        "ultrasound": {
+          "all_dice": 0.4076,
+          "routing": [
+            94,
+            0,
+            13,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "epoch": 16,
+      "macro_val_dice": 0.5769593619278657,
+      "tasks": {
+        "chase_db1": {
+          "all_dice": 0.5841,
+          "routing": [
+            0,
+            0,
+            0,
+            4
+          ]
+        },
+        "duke_dme": {
+          "all_dice": 0.367,
+          "routing": [
+            1,
+            13,
+            0,
+            8
+          ]
+        },
+        "octa500_faz": {
+          "all_dice": 0.9446,
+          "routing": [
+            2,
+            7,
+            1,
+            0
+          ]
+        },
+        "ultrasound": {
+          "all_dice": 0.4122,
+          "routing": [
+            65,
+            0,
+            13,
+            42
+          ]
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "macro_val_dice": 0.588702598592345,
+      "tasks": {
+        "chase_db1": {
+          "all_dice": 0.6403,
+          "routing": [
+            0,
+            0,
+            0,
+            4
+          ]
+        },
+        "duke_dme": {
+          "all_dice": 0.3563,
+          "routing": [
+            1,
+            6,
+            0,
+            15
+          ]
+        },
+        "octa500_faz": {
+          "all_dice": 0.953,
+          "routing": [
+            2,
+            8,
+            0,
+            0
+          ]
+        },
+        "ultrasound": {
+          "all_dice": 0.4052,
+          "routing": [
+            105,
+            1,
+            5,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "epoch": 24,
+      "macro_val_dice": 0.5811147942246544,
+      "tasks": {
+        "chase_db1": {
+          "all_dice": 0.6301,
+          "routing": [
+            0,
+            4,
+            0,
+            0
+          ]
+        },
+        "duke_dme": {
+          "all_dice": 0.3569,
+          "routing": [
+            0,
+            5,
+            2,
+            15
+          ]
+        },
+        "octa500_faz": {
+          "all_dice": 0.9518,
+          "routing": [
+            4,
+            2,
+            4,
+            0
+          ]
+        },
+        "ultrasound": {
+          "all_dice": 0.3856,
+          "routing": [
+            93,
+            0,
+            22,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "epoch": 28,
+      "macro_val_dice": 0.5827105220313182,
+      "tasks": {
+        "chase_db1": {
+          "all_dice": 0.6252,
+          "routing": [
+            0,
+            1,
+            2,
+            1
+          ]
+        },
+        "duke_dme": {
+          "all_dice": 0.3463,
+          "routing": [
+            0,
+            3,
+            0,
+            19
+          ]
+        },
+        "octa500_faz": {
+          "all_dice": 0.9508,
+          "routing": [
+            6,
+            2,
+            2,
+            0
+          ]
+        },
+        "ultrasound": {
+          "all_dice": 0.4086,
+          "routing": [
+            96,
+            0,
+            24,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "epoch": 32,
+      "macro_val_dice": 0.5879553803058097,
+      "tasks": {
+        "chase_db1": {
+          "all_dice": 0.6356,
+          "routing": [
+            0,
+            2,
+            2,
+            0
+          ]
+        },
+        "duke_dme": {
+          "all_dice": 0.3461,
+          "routing": [
+            0,
+            2,
+            0,
+            20
+          ]
+        },
+        "octa500_faz": {
+          "all_dice": 0.9532,
+          "routing": [
+            4,
+            5,
+            1,
+            0
+          ]
+        },
+        "ultrasound": {
+          "all_dice": 0.4169,
+          "routing": [
+            69,
+            0,
+            51,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "epoch": 36,
+      "macro_val_dice": 0.5846331809435825,
+      "tasks": {
+        "chase_db1": {
+          "all_dice": 0.6391,
+          "routing": [
+            0,
+            2,
+            2,
+            0
+          ]
+        },
+        "duke_dme": {
+          "all_dice": 0.3347,
+          "routing": [
+            0,
+            1,
+            0,
+            21
+          ]
+        },
+        "octa500_faz": {
+          "all_dice": 0.952,
+          "routing": [
+            4,
+            4,
+            2,
+            0
+          ]
+        },
+        "ultrasound": {
+          "all_dice": 0.4127,
+          "routing": [
+            97,
+            0,
+            22,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "epoch": 40,
+      "macro_val_dice": 0.5798714277870813,
+      "tasks": {
+        "chase_db1": {
+          "all_dice": 0.6307,
+          "routing": [
+            0,
+            2,
+            2,
+            0
+          ]
+        },
+        "duke_dme": {
+          "all_dice": 0.3238,
+          "routing": [
+            0,
+            1,
+            0,
+            21
+          ]
+        },
+        "octa500_faz": {
+          "all_dice": 0.953,
+          "routing": [
+            5,
+            5,
+            0,
+            0
+          ]
+        },
+        "ultrasound": {
+          "all_dice": 0.412,
+          "routing": [
+            109,
+            0,
+            10,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

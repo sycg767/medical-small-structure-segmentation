@@ -1,0 +1,5426 @@
+{
+  "schema_version": "sam_octa_3m_mapping_v1",
+  "generated_utc": "2026-12-17T09:04:37Z",
+  "source_parquet": {
+    "repo": "MaybeRichard/zju-eye-pretrain",
+    "file": "data/public_new/public_octa500_octa_enface-00000-of-00001.parquet",
+    "cohort_filter": "public_octa500_octa_enface (304x304 3M subset only)",
+    "size_bytes": 198248714,
+    "sha256": "71fbe2d5cad507e4f747c5e16615c10710cc3c7fc18b96f16ee3848423b2b3f0"
+  },
+  "verification_references": {
+    "named_3m_reference": "https://github.com/parth-magdum/OCTA_500 (MIT License; OCTA-FRNet archive)",
+    "official_5case_and_textlabels": "https://github.com/ShellRedia/SAM-OCTA-extend"
+  },
+  "canonical_orientation_transform": "np.rot90(parquet_array, -1)  # 90 deg clockwise to match official OCTA-500 BMPs",
+  "splits": {
+    "train": {
+      "range": "10301-10440",
+      "count": 140
+    },
+    "val": {
+      "range": "10441-10450",
+      "count": 10
+    },
+    "test": {
+      "range": "10451-10500",
+      "count": 50
+    }
+  },
+  "summary_checks": {
+    "total_cases": 200,
+    "unique_parquet_304_rows_used": 600,
+    "ilm_opl_exact_md5_matches": 192,
+    "textlabels_eye_exact_matches": 200,
+    "physiological_faz_darkness_ilm_lt_opl_count": 200,
+    "known_upstream_duplicate_pair": [
+      "10333",
+      "10388"
+    ],
+    "cross_split_duplicates": 0,
+    "official_10301_10305_check": {
+      "10301": {
+        "OCTA(FULL)": {
+          "exact_equal": true,
+          "mae": 0.0,
+          "corr": 1.0
+        },
+        "OCTA(ILM_OPL)": {
+          "exact_equal": true,
+          "mae": 0.0,
+          "corr": 1.0
+        },
+        "OCTA(OPL_BM)": {
+          "exact_equal": true,
+          "mae": 0.0,
+          "corr": 1.0
+        },
+        "GT_FAZ": {
+          "exact_equal": true
+        }
+      },
+      "10302": {
+        "OCTA(FULL)": {
+          "exact_equal": true,
+          "mae": 0.0,
+          "corr": 1.0
+        },
+        "OCTA(ILM_OPL)": {
+          "exact_equal": false,
+          "mae": 1.796,
+          "corr": 0.991731
+        },
+        "OCTA(OPL_BM)": {
+          "exact_equal": false,
+          "mae": 5.9535,
+          "corr": 0.969902
+        },
+        "GT_FAZ": {
+          "exact_equal": true
+        }
+      },
+      "10303": {
+        "OCTA(FULL)": {
+          "exact_equal": true,
+          "mae": 0.0,
+          "corr": 1.0
+        },
+        "OCTA(ILM_OPL)": {
+          "exact_equal": true,
+          "mae": 0.0,
+          "corr": 1.0
+        },
+        "OCTA(OPL_BM)": {
+          "exact_equal": true,
+          "mae": 0.0,
+          "corr": 1.0
+        },
+        "GT_FAZ": {
+          "exact_equal": true
+        }
+      },
+      "10304": {
+        "OCTA(FULL)": {
+          "exact_equal": true,
+          "mae": 0.0,
+          "corr": 1.0
+        },
+        "OCTA(ILM_OPL)": {
+          "exact_equal": true,
+          "mae": 0.0,
+          "corr": 1.0
+        },
+        "OCTA(OPL_BM)": {
+          "exact_equal": true,
+          "mae": 0.0,
+          "corr": 1.0
+        },
+        "GT_FAZ": {
+          "exact_equal": true
+        }
+      },
+      "10305": {
+        "OCTA(FULL)": {
+          "exact_equal": true,
+          "mae": 0.0,
+          "corr": 1.0
+        },
+        "OCTA(ILM_OPL)": {
+          "exact_equal": true,
+          "mae": 0.0,
+          "corr": 1.0
+        },
+        "OCTA(OPL_BM)": {
+          "exact_equal": true,
+          "mae": 0.0,
+          "corr": 1.0
+        },
+        "GT_FAZ": {
+          "exact_equal": true
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "10301",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 0,
+        "ILM_OPL": 1,
+        "OPL_BM": 2
+      },
+      "parquet_row_idx": {
+        "FULL": 900,
+        "ILM_OPL": 901,
+        "OPL_BM": 902
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2799,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "7c157dba1f323ef614d611bf97e30d1786e579168701818842ceee0c4d6ceb35",
+        "OCTA(ILM_OPL)": "6c14cdf563a9faa13ebb00a528c68470a3fa86d73531ec0e6b135970dab6d391",
+        "OCTA(OPL_BM)": "15ffd12037ed53ec6def4579db3ca2b09f58a87d99e101de0f936c9938702e32",
+        "GT_FAZ": "c4b67484bf36d92f5851134901439e70e257956bc66767ff1e263a0ab7c929da"
+      }
+    },
+    {
+      "case_id": "10302",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "CNV",
+      "parquet_diagnosis_group": [
+        "nAMD"
+      ],
+      "row_idx_304": {
+        "FULL": 3,
+        "ILM_OPL": 4,
+        "OPL_BM": 5
+      },
+      "parquet_row_idx": {
+        "FULL": 903,
+        "ILM_OPL": 904,
+        "OPL_BM": 905
+      },
+      "ilm_opl_ref_ncc": 0.991732,
+      "ilm_opl_ref_exact_md5": false,
+      "faz_fg_pixels": 667,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "0109a671c8740ebabd3acf1b3eb61aee5c5bd99adbda1079e80fb51bf0dffea5",
+        "OCTA(ILM_OPL)": "feb2caddb925288c41274f15cbb374fea00d58da6dd80d234d3ae1e9dfd0d721",
+        "OCTA(OPL_BM)": "725a5541404ac3544799d942e8e97258a2bb62a66e924c7e9768a241821b771f",
+        "GT_FAZ": "4cbc58ee116771679411363817f880bb8341d5c955be8898a3d2254bd8334673"
+      }
+    },
+    {
+      "case_id": "10303",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 6,
+        "ILM_OPL": 7,
+        "OPL_BM": 8
+      },
+      "parquet_row_idx": {
+        "FULL": 906,
+        "ILM_OPL": 907,
+        "OPL_BM": 908
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 5545,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "5f74e8233ed2e8d816eebd8bcc3681ebf0d245f3b9a5f2c1f904a4d49576e2d7",
+        "OCTA(ILM_OPL)": "4d883ff2543ebeef84e64cfb8a3d84fc3d30a6f81a608d8beb4c822e792ed781",
+        "OCTA(OPL_BM)": "8d4a206a2822cc36f36a8d0f3372421e2b6278114d4daa865416abadb2288d5a",
+        "GT_FAZ": "6e75328df84f9e35cc4a2cfadd909a7792f0f31d3358ec89b4faed7cf49bcf27"
+      }
+    },
+    {
+      "case_id": "10304",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 9,
+        "ILM_OPL": 10,
+        "OPL_BM": 11
+      },
+      "parquet_row_idx": {
+        "FULL": 909,
+        "ILM_OPL": 910,
+        "OPL_BM": 911
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2915,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "5268aa693a4beccab40a5a116036150ffbb23dc67bfd62dfab9bfab782df138c",
+        "OCTA(ILM_OPL)": "5571099f792035f804d34eaf667d222260151078c2a0d58af368d571e44969c0",
+        "OCTA(OPL_BM)": "409bdf38e7d30ea4fc64def95bccf300c4ace705aeb08f43ad3343f9d7ad7a92",
+        "GT_FAZ": "59b6398f1b774bbfe6b9bbd18d5e9ca199bb198eef53c394e7ba79df74f3998c"
+      }
+    },
+    {
+      "case_id": "10305",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 12,
+        "ILM_OPL": 13,
+        "OPL_BM": 14
+      },
+      "parquet_row_idx": {
+        "FULL": 912,
+        "ILM_OPL": 913,
+        "OPL_BM": 914
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2998,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "a789b82be04393df6fc9be2457e9e2c05201f4aecc6c8ca4005bdc64e24c64c8",
+        "OCTA(ILM_OPL)": "137152804d6f0e4d2cc1835bb3175bad2ba8ef7a5ec8071443051e092cc4f9d4",
+        "OCTA(OPL_BM)": "30504e7b38e025085ded633688a1d49249b484ae38bf110306aaf5e19167b56f",
+        "GT_FAZ": "948f1b21a308753eb44509df0a6338a875fdabac5eccab023641694e68f03de0"
+      }
+    },
+    {
+      "case_id": "10306",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 15,
+        "ILM_OPL": 16,
+        "OPL_BM": 17
+      },
+      "parquet_row_idx": {
+        "FULL": 915,
+        "ILM_OPL": 916,
+        "OPL_BM": 917
+      },
+      "ilm_opl_ref_ncc": 0.971472,
+      "ilm_opl_ref_exact_md5": false,
+      "faz_fg_pixels": 3835,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "17eab21c8f99410ce61aa656b639ae31a8c88dfa2ae1077c92d545961e07bdd0",
+        "OCTA(ILM_OPL)": "64446d95a1a9dd74e87290d7986ef054b8fb04b5306f25c9c5c632426e15b5c3",
+        "OCTA(OPL_BM)": "5e1373fd02782573afa8867028d56722d8cfd9e0d1ac48916cfd007ff0335d35",
+        "GT_FAZ": "9a471960db75088687e8b29a7582780451ee4804da3633b1e213b44ac2100fda"
+      }
+    },
+    {
+      "case_id": "10307",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 18,
+        "ILM_OPL": 19,
+        "OPL_BM": 20
+      },
+      "parquet_row_idx": {
+        "FULL": 918,
+        "ILM_OPL": 919,
+        "OPL_BM": 920
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3263,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "7d38db241378d18ab197d6e6042dc836529493d501cfe05c2d687bf5b9a22232",
+        "OCTA(ILM_OPL)": "7249f778f69c3c348824982b35d7b465b2f0d28d1ab15d8468388079060f8967",
+        "OCTA(OPL_BM)": "37e01317cd253692f2fc4d44b2e34282ad3f719fc2793c97cb9036a31367e1ce",
+        "GT_FAZ": "0aa0df0af54c9e669431f18d84275784389152ce7ed9d68322c585eaf00056f1"
+      }
+    },
+    {
+      "case_id": "10308",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 21,
+        "ILM_OPL": 22,
+        "OPL_BM": 23
+      },
+      "parquet_row_idx": {
+        "FULL": 921,
+        "ILM_OPL": 922,
+        "OPL_BM": 923
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2813,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "c7814dafec6b5308635a10a49f683f1d981560ffeca1fd606b85ef633bc490f1",
+        "OCTA(ILM_OPL)": "658b245ece55bb137c0b62801905ffdf0957c3f395f78c312682856405482606",
+        "OCTA(OPL_BM)": "707ca728721412c7e6c5d23cdbc33c1bfb176acbb74ed2dd0cbf7e8ba934b540",
+        "GT_FAZ": "ab40e54df59093e6e802bcaa27a55d96259bbdaf9ce5758c48ae99a1c03c44ab"
+      }
+    },
+    {
+      "case_id": "10309",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 24,
+        "ILM_OPL": 25,
+        "OPL_BM": 26
+      },
+      "parquet_row_idx": {
+        "FULL": 924,
+        "ILM_OPL": 925,
+        "OPL_BM": 926
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3447,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "36ce2eb99473a5c1b77ee51031a6c54201bd6c2747453c251488e32f50b3509f",
+        "OCTA(ILM_OPL)": "0d8809b0e334d6da0efd4ef4aaefd61148d6a96ebaaa666dfabfff5742741076",
+        "OCTA(OPL_BM)": "ad6f112bf00132126880148148aff9ec811bf38e0ef51ef27ed02991c297a524",
+        "GT_FAZ": "2c14dbf6c9d162bb7ae22180adc53a8f1be80fe71a5caad87a426cbaba5084c5"
+      }
+    },
+    {
+      "case_id": "10310",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "AMD",
+      "parquet_diagnosis_group": [
+        "AMD"
+      ],
+      "row_idx_304": {
+        "FULL": 27,
+        "ILM_OPL": 44,
+        "OPL_BM": 45
+      },
+      "parquet_row_idx": {
+        "FULL": 927,
+        "ILM_OPL": 944,
+        "OPL_BM": 945
+      },
+      "ilm_opl_ref_ncc": 0.992827,
+      "ilm_opl_ref_exact_md5": false,
+      "faz_fg_pixels": 2471,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "659efc330702018c48b334b66745db6e09881d048b1e1ac575d7332a0dc945b4",
+        "OCTA(ILM_OPL)": "793215c78b5901da74abebf2848c3340a25899109323c5f3c1fbe8e430dceb5c",
+        "OCTA(OPL_BM)": "6cac43745dc02146bed48a9aada6e673aab5594eb0c79789d0293033e34d40b7",
+        "GT_FAZ": "eb7e24d1422bf2c3ebfd4c5fc83421acbded7775d47c052cffada23c866ec3cd"
+      }
+    },
+    {
+      "case_id": "10311",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 46,
+        "ILM_OPL": 47,
+        "OPL_BM": 48
+      },
+      "parquet_row_idx": {
+        "FULL": 946,
+        "ILM_OPL": 947,
+        "OPL_BM": 948
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3917,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "22ebdf32a2332a30ffdd89fec129247d03d563a0548d397cb8d3c616035eedb5",
+        "OCTA(ILM_OPL)": "c3fe4dfaee749eea12f738a27f2345f95570c5a4cc7e0d3fc937b4d485a7ec91",
+        "OCTA(OPL_BM)": "dfe4a1d70c636885e3090da82d2bff97d4fc7c804af7762f426fdbc5ae59514f",
+        "GT_FAZ": "cbeea204c7d291e13030947c773ed7a50a9263d1a7655f73266c545fae955925"
+      }
+    },
+    {
+      "case_id": "10312",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 49,
+        "ILM_OPL": 50,
+        "OPL_BM": 51
+      },
+      "parquet_row_idx": {
+        "FULL": 949,
+        "ILM_OPL": 950,
+        "OPL_BM": 951
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3210,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "0a1cade7b71b0b39c7265ef3ed5096aeb4ab023e574f02950ef2fccedcf9d947",
+        "OCTA(ILM_OPL)": "d8fd5c93e65ef11eeaf5f53fae2676928436c0997fb37e2dcb9336af57c5c9cf",
+        "OCTA(OPL_BM)": "7f0f63f4ea377ce4bedb29a96c18f45aa69caceada454207b834413077eac103",
+        "GT_FAZ": "07532a127eeb925d7746cb9730f5ffcf5fd325cafc48c4f2b7223a3084cd16bc"
+      }
+    },
+    {
+      "case_id": "10313",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 52,
+        "ILM_OPL": 53,
+        "OPL_BM": 54
+      },
+      "parquet_row_idx": {
+        "FULL": 952,
+        "ILM_OPL": 953,
+        "OPL_BM": 954
+      },
+      "ilm_opl_ref_ncc": 1.000002,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3082,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "9483fd714a45ed60c6d107a840a0e8f3d132ffea2b77d74b0775ad9e4f678ad2",
+        "OCTA(ILM_OPL)": "27d5176a1126a55dc769715450cba4f7cf072166cc95e5aca0c8cf1a7c7f7b93",
+        "OCTA(OPL_BM)": "da015ab32b0793e3767c93fef501ae2ea2cda139f7f516f0a0c2f664cd1cf18d",
+        "GT_FAZ": "55566395fc27b8163edd575f0105d88942f6ed5d0c916137b3de3e529a887121"
+      }
+    },
+    {
+      "case_id": "10314",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 55,
+        "ILM_OPL": 56,
+        "OPL_BM": 57
+      },
+      "parquet_row_idx": {
+        "FULL": 955,
+        "ILM_OPL": 956,
+        "OPL_BM": 957
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 5095,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "9c79af315267c045e15baed227b3e99e392b8377c74d1f7f8c7f97cdf348363f",
+        "OCTA(ILM_OPL)": "19cb51fc10917873619ea9ef346252499049f1a151f1d223056a6dd1f80ff447",
+        "OCTA(OPL_BM)": "1310d1ab119cc6cbe03381bf761a9def9d3f0e5313c0ca00be6a05d799789647",
+        "GT_FAZ": "f1a628358fbeb7ecea65b3394e5afd3be1d3ef6da1d63a06846fb7475a8091d3"
+      }
+    },
+    {
+      "case_id": "10315",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 58,
+        "ILM_OPL": 59,
+        "OPL_BM": 28
+      },
+      "parquet_row_idx": {
+        "FULL": 958,
+        "ILM_OPL": 959,
+        "OPL_BM": 928
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3926,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "efed0f4bb968be424b7687d4d201a21a57c850c1c70b11e7e8be5f8ed31f11b1",
+        "OCTA(ILM_OPL)": "9e0377b0edcf18fd1c742476b8edcaaab1b23508f715d3989384ca1a76895dbe",
+        "OCTA(OPL_BM)": "3030110d11b4fcad2cd3932e02a028f7b81809f11aa16c1a1baad67a08021c4f",
+        "GT_FAZ": "e4ba1139d1cd52758c77d2848098ffdb0d13b23d69bed3936d9b9431be24c21b"
+      }
+    },
+    {
+      "case_id": "10316",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 29,
+        "ILM_OPL": 30,
+        "OPL_BM": 31
+      },
+      "parquet_row_idx": {
+        "FULL": 929,
+        "ILM_OPL": 930,
+        "OPL_BM": 931
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4465,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "184484535ffd0d23284a948b5973a7b9cd47882d747c65ec91ceed1ac7af9539",
+        "OCTA(ILM_OPL)": "aaa28aa443ff8697cbbe590184b8d928237d7966b7e2b4be81aa99b8315463b4",
+        "OCTA(OPL_BM)": "e14e02df2d649eba8ea7c7d643c9ae7c308db6bd7a4e8f20a6316b8dee0196a9",
+        "GT_FAZ": "2519dc8bc2735eea7baf96ab99fdff8b44fd32f70399da2bac7021c1a2114b37"
+      }
+    },
+    {
+      "case_id": "10317",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 32,
+        "ILM_OPL": 33,
+        "OPL_BM": 34
+      },
+      "parquet_row_idx": {
+        "FULL": 932,
+        "ILM_OPL": 933,
+        "OPL_BM": 934
+      },
+      "ilm_opl_ref_ncc": 1.000004,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 14703,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "e94436445cfd5988f1a23026cbeed139c3f62a399978df46e4ddf8faa476df2b",
+        "OCTA(ILM_OPL)": "774c04cbc6d8e1b394db44c0303b78b9f6676ba81ac95c1680f711a6d2850bd4",
+        "OCTA(OPL_BM)": "eefb88fcfcce6e93eb39c3658d88705edd5b726a4c0da24be1178293ce9ae6ac",
+        "GT_FAZ": "eeb8b8a7de6f1762cff7111235a0b32496db5366b2b73a4e3434ac1ebe72fc2f"
+      }
+    },
+    {
+      "case_id": "10318",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 35,
+        "ILM_OPL": 36,
+        "OPL_BM": 37
+      },
+      "parquet_row_idx": {
+        "FULL": 935,
+        "ILM_OPL": 936,
+        "OPL_BM": 937
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4289,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "fa7c221be50f0f6455fc2345d048bd969d5dc50a626cf54487573ed0fac5a466",
+        "OCTA(ILM_OPL)": "e4583e07045f0f6d02bd62e9b24c14c3d9768163f7e3582f776df38c8bee3179",
+        "OCTA(OPL_BM)": "e28a2cce3acf9aa603d5e0cc6793e0db8f475834b8227b213b323718434a71e3",
+        "GT_FAZ": "eec886bf914674446e5c56a265eb28239af5df4dbb3a41b3f81c3b8e11cc06c8"
+      }
+    },
+    {
+      "case_id": "10319",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 38,
+        "ILM_OPL": 39,
+        "OPL_BM": 40
+      },
+      "parquet_row_idx": {
+        "FULL": 938,
+        "ILM_OPL": 939,
+        "OPL_BM": 940
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 1953,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "8fc3a12915e4f27ce63d7ab285013aa75ad2542178cac042021c8eca6b6a9343",
+        "OCTA(ILM_OPL)": "7870966912b3f8faa32217c0a10d44c7663e3c51f02fc25232c4d9485c5341b2",
+        "OCTA(OPL_BM)": "6e7234cfee2f11c47e438af8ea3d18f2c913fd0b5b0f244b74303a7090410cff",
+        "GT_FAZ": "89579ed8e2cf6bdb3775dc12660afd87bd9b09a702d9a11e03a9cdf6c96197fd"
+      }
+    },
+    {
+      "case_id": "10320",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 41,
+        "ILM_OPL": 42,
+        "OPL_BM": 43
+      },
+      "parquet_row_idx": {
+        "FULL": 941,
+        "ILM_OPL": 942,
+        "OPL_BM": 943
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3132,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "7274ef1b134a6df1ba5d870edc0d4a8123e27fb1aa6ffe417f0880d98d89c856",
+        "OCTA(ILM_OPL)": "85170f95cbdfba0440d1158de80305606b1d6f86ae28473811bf3d541b472acc",
+        "OCTA(OPL_BM)": "8bed5cc3fb6d3bcb06c8437284d7e86b6ab4378e642902e9a40afd2121408a00",
+        "GT_FAZ": "3a0a0696763dde97995ea60a78947551f6b733074710808d3582da068b5e8921"
+      }
+    },
+    {
+      "case_id": "10321",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 76,
+        "ILM_OPL": 77,
+        "OPL_BM": 78
+      },
+      "parquet_row_idx": {
+        "FULL": 976,
+        "ILM_OPL": 977,
+        "OPL_BM": 978
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 6428,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "b61978b25f7b3207ee52ae27959d87bb1e6cd1220fa9c8987776f7e986286f32",
+        "OCTA(ILM_OPL)": "56133d4fc862a764e1f7dae60163ed1a8fdaa723aa2852342a62a7e2077f66c0",
+        "OCTA(OPL_BM)": "7d123215c228e73d3fbd4d6b4889224a101011b098d293b935856dfb0d60f4ee",
+        "GT_FAZ": "2de8526c8f97d2af3b8a51e8c2f4aed1461dc8ba16f5cc0a8b5f71b16926aece"
+      }
+    },
+    {
+      "case_id": "10322",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 79,
+        "ILM_OPL": 80,
+        "OPL_BM": 81
+      },
+      "parquet_row_idx": {
+        "FULL": 979,
+        "ILM_OPL": 980,
+        "OPL_BM": 981
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3791,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "609e68cd5aa9660662e6858e8be84cc95396c14cedbdec42a25a60f7a5107ff7",
+        "OCTA(ILM_OPL)": "4f30167f48bdc57e4bbe87b32898dfa3eb4f2c457c596c16014fb22bad76ee26",
+        "OCTA(OPL_BM)": "8f98f66f5a319e65ef54699b39fe7db12dee0072c9dcf39c3abf415e7e6b5c75",
+        "GT_FAZ": "b9e8271124613f8e789524e0211eb56458d28445a95cabc83e06931e32b9b9ea"
+      }
+    },
+    {
+      "case_id": "10323",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 82,
+        "ILM_OPL": 83,
+        "OPL_BM": 84
+      },
+      "parquet_row_idx": {
+        "FULL": 982,
+        "ILM_OPL": 983,
+        "OPL_BM": 984
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3523,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "4f0b43dca129ece235ac603dc139d2b980f54efd355154fb1894a414d108193b",
+        "OCTA(ILM_OPL)": "1bf5f02d9b7e5f54b4e1852a1db97a701a3fcf39beb6db9eef8c495c9422b5fb",
+        "OCTA(OPL_BM)": "378146c90093cdd5bc51c54d4e71cf55595e123972499705149d392b2dbbbc50",
+        "GT_FAZ": "276a5a636148645d14f50a86096dbb9ec53b6a690cc7eb18b9c7a411dda030d6"
+      }
+    },
+    {
+      "case_id": "10324",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 85,
+        "ILM_OPL": 86,
+        "OPL_BM": 87
+      },
+      "parquet_row_idx": {
+        "FULL": 985,
+        "ILM_OPL": 986,
+        "OPL_BM": 987
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 5533,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "d88e8f45b7671f43f5fd025220ec5ff6ceb4bdf194a4749ca52568dd41751b76",
+        "OCTA(ILM_OPL)": "473d47a6ca45bf6986da85ad0d04e8a47f71abc585c2bef93916e795be683ddd",
+        "OCTA(OPL_BM)": "6b5ad33c2cc2d1c8624db0d45b49af20bc69a3a9449ea4272026e82750b3736d",
+        "GT_FAZ": "b9359f72775023d1f2aee888541be89822841467c53e58255c0221470b15394a"
+      }
+    },
+    {
+      "case_id": "10325",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "AMD",
+      "parquet_diagnosis_group": [
+        "AMD"
+      ],
+      "row_idx_304": {
+        "FULL": 88,
+        "ILM_OPL": 89,
+        "OPL_BM": 90
+      },
+      "parquet_row_idx": {
+        "FULL": 988,
+        "ILM_OPL": 989,
+        "OPL_BM": 990
+      },
+      "ilm_opl_ref_ncc": 0.988688,
+      "ilm_opl_ref_exact_md5": false,
+      "faz_fg_pixels": 2480,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "0466bf59a02fcd98836a1c777f469667e5d8be25eca58ef53ffd6dbcccc7a912",
+        "OCTA(ILM_OPL)": "b51582ba0f34ee166a54a9851d861611fea624f1fb69d71f9d4d8f876699eb2a",
+        "OCTA(OPL_BM)": "bf95b378e4febbe6027c9d6ad065fe1a6ec06903ee27d54f50717ea54452facb",
+        "GT_FAZ": "4668728ee27d5ffc02ee11be9328c0999dcfe5940e9e3fc25720664b1ac919df"
+      }
+    },
+    {
+      "case_id": "10326",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 91,
+        "ILM_OPL": 60,
+        "OPL_BM": 61
+      },
+      "parquet_row_idx": {
+        "FULL": 991,
+        "ILM_OPL": 960,
+        "OPL_BM": 961
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 7300,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "315d1ca066fea5b12787a8ba257a12b7741307caa4d09ad39cb271b458bcd530",
+        "OCTA(ILM_OPL)": "262574feba6e3f79dbf566d24bf388bfb05241f52457d62766e2d0b0cd857d8d",
+        "OCTA(OPL_BM)": "ac69651a6668c5b4a03b7576ecd3272d5d0053a60959e639a5aab697a835fce7",
+        "GT_FAZ": "b74b03e93de708fb3b344a352afd91910402fbe90ebd87e2bb42e11b4fcdeef9"
+      }
+    },
+    {
+      "case_id": "10327",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 62,
+        "ILM_OPL": 63,
+        "OPL_BM": 64
+      },
+      "parquet_row_idx": {
+        "FULL": 962,
+        "ILM_OPL": 963,
+        "OPL_BM": 964
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3942,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "ac40281ae5ed4d4f260b4a9b6c505d412d66a2061198acaa68741b6dece831f6",
+        "OCTA(ILM_OPL)": "ef24eae787fd5b032f76c8d0cb87c2bc2c095b3807752afb0898ee061e5e9339",
+        "OCTA(OPL_BM)": "09bb345741b58d251774364a1545b8f234b246f3bf4a33354414f4e96dd9a0c3",
+        "GT_FAZ": "a33040ff00a18b870ef9d32119f6a9cd0566b09922519a1d2781f8c620056957"
+      }
+    },
+    {
+      "case_id": "10328",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 65,
+        "ILM_OPL": 66,
+        "OPL_BM": 67
+      },
+      "parquet_row_idx": {
+        "FULL": 965,
+        "ILM_OPL": 966,
+        "OPL_BM": 967
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4036,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "c514517363234570362c73ea6a95fdc7b32e003108efb353d24bee2e32e58293",
+        "OCTA(ILM_OPL)": "7fa79fb5a07735a4ecb2efedbe27ecf1f8015ab609eddd1137cecdbf8df2a852",
+        "OCTA(OPL_BM)": "f26a49c49f5fe11cd35787493ac6f074075f0f4fe46a87b9f666e87ec8aa073a",
+        "GT_FAZ": "a3d075f95f833942b2d50e5fbf7322a06a4e670e7917a8a2f4a87ad5ee94965a"
+      }
+    },
+    {
+      "case_id": "10329",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 68,
+        "ILM_OPL": 69,
+        "OPL_BM": 70
+      },
+      "parquet_row_idx": {
+        "FULL": 968,
+        "ILM_OPL": 969,
+        "OPL_BM": 970
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4556,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "2d7fd7570ba37f41c63955eb922a69ca277c6fdb4b545fa29455e67c9c5a6f8d",
+        "OCTA(ILM_OPL)": "792cff179c020665b327381cf6154b1789a2daacfb10fa91d3a73a1f82c12732",
+        "OCTA(OPL_BM)": "e7bdca179c72484a3334d4650c7f080c879f209f2ebc589516a0760f996069cf",
+        "GT_FAZ": "f43ba1537654ec5e6cca3f2fe519d7b476bae79bc43f6e70690ce383788b60a4"
+      }
+    },
+    {
+      "case_id": "10330",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 71,
+        "ILM_OPL": 72,
+        "OPL_BM": 73
+      },
+      "parquet_row_idx": {
+        "FULL": 971,
+        "ILM_OPL": 972,
+        "OPL_BM": 973
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3611,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "f6299942c0420bbe77eed9a6866d57e8d8c6e7b9841ed2345f683f4286593c76",
+        "OCTA(ILM_OPL)": "f309686af6476e357d2b85ba73bdec6357f2b063777df3a79e14a5fd43002a12",
+        "OCTA(OPL_BM)": "0e14d7a00451a8b3f6cc185b4cb897e238cde42455f88a3b0748aad55e960c42",
+        "GT_FAZ": "87cf951d5a46a67f325c8caa6c7086dfa5e706b8e2e7f8b16745e88748d7dc08"
+      }
+    },
+    {
+      "case_id": "10331",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 74,
+        "ILM_OPL": 75,
+        "OPL_BM": 92
+      },
+      "parquet_row_idx": {
+        "FULL": 974,
+        "ILM_OPL": 975,
+        "OPL_BM": 992
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2381,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "4207db3903997237728070b0e4ea1dbf6dd460e159a0b35def24a35fbe33ac83",
+        "OCTA(ILM_OPL)": "6d1c44b9cf132bd29b41eb80ce485879bdb56d1a229abcd460ed408504117383",
+        "OCTA(OPL_BM)": "f3e25869bf5212390c18fc08f8becf0d90f9272530e745c2b787756f0b02d468",
+        "GT_FAZ": "d677d2454be13efbfd59453eff90313fb20e06a89bbaa412283378b169d9f48b"
+      }
+    },
+    {
+      "case_id": "10332",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 93,
+        "ILM_OPL": 94,
+        "OPL_BM": 95
+      },
+      "parquet_row_idx": {
+        "FULL": 993,
+        "ILM_OPL": 994,
+        "OPL_BM": 995
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3794,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "e52011fa94889477b43241c04e777b8f47b2c399132f0706f92e7914c7657f83",
+        "OCTA(ILM_OPL)": "8398fbe86b1c7744dd59edb9fe29be591b02f5420f7c27b3018b3003b08d8dc3",
+        "OCTA(OPL_BM)": "1f49518cd61f666eca65448fb9e88cf5972cb0a11049519dcac7dbac8cabb3b9",
+        "GT_FAZ": "08334ce09c332df6447cdabac3eea900919da3d957f5aa582b139b5d59cb8949"
+      }
+    },
+    {
+      "case_id": "10333",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 96,
+        "ILM_OPL": 97,
+        "OPL_BM": 98
+      },
+      "parquet_row_idx": {
+        "FULL": 996,
+        "ILM_OPL": 997,
+        "OPL_BM": 998
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 1715,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "c4e7d8a31d82335363c9082a9026704618bf480e6cf2dcdeda158629a4f99c7e",
+        "OCTA(ILM_OPL)": "20dc829535f778531a82ddcca405d3db1204804d7b3a88decbd5f8de43a41bce",
+        "OCTA(OPL_BM)": "ed8a3e1ff65e006fcc9dedcfc422112677e9ea5ff89bf52a8af65c63ec6d15e2",
+        "GT_FAZ": "bda607f238654e78eacdb779c27f698069d3c0b7f1ea4874af15fe096df67114"
+      }
+    },
+    {
+      "case_id": "10334",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 99,
+        "ILM_OPL": 100,
+        "OPL_BM": 101
+      },
+      "parquet_row_idx": {
+        "FULL": 999,
+        "ILM_OPL": 1000,
+        "OPL_BM": 1001
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 1408,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "beb30a5db06fd822fbd2779abc2344c05326f2a0805257712a703f514a43c305",
+        "OCTA(ILM_OPL)": "526764dd05f2565e8e6d95e38ecc006e4a347b627a7931bb95c0beade1caec0b",
+        "OCTA(OPL_BM)": "56408fd43243d7cd6141245ba4b648d3247e07d1e1bcc8b68ba71949678af562",
+        "GT_FAZ": "d066e9785e7693beaf332f34ecf90bc1712a820ea50e9be7dc73ac9ea8b52a0a"
+      }
+    },
+    {
+      "case_id": "10335",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 102,
+        "ILM_OPL": 103,
+        "OPL_BM": 104
+      },
+      "parquet_row_idx": {
+        "FULL": 1002,
+        "ILM_OPL": 1003,
+        "OPL_BM": 1004
+      },
+      "ilm_opl_ref_ncc": 0.999998,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 5904,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "34926816eef53d12d146b52365eb0a2edc6d95f0ee75dcc53a4e64aa5deb14d6",
+        "OCTA(ILM_OPL)": "990a0dce3ee137f117734fbcbbdc75261c2357ea881b699e85e7aebd3de79f09",
+        "OCTA(OPL_BM)": "6a9ffb673261ec32750301d3bb26173849b411fba61173d06b25d5574c4db4d8",
+        "GT_FAZ": "482970fb17cefef4e7c2da815cd344d5de54892067c0c1d5e0f38948eb4a8715"
+      }
+    },
+    {
+      "case_id": "10336",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 105,
+        "ILM_OPL": 106,
+        "OPL_BM": 107
+      },
+      "parquet_row_idx": {
+        "FULL": 1005,
+        "ILM_OPL": 1006,
+        "OPL_BM": 1007
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3261,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "3cd18878e2076d9587804ef878317f8e9976d4e857279a5576c102b91a0cd510",
+        "OCTA(ILM_OPL)": "198a42dff43c35077a9a4be2c870f913f5d7f8971dfb849b57f5b6fea233f79c",
+        "OCTA(OPL_BM)": "df4ad1cbe7ad4321979e31129c9923040bdf9ab500e0bae34e786d9fd165ea61",
+        "GT_FAZ": "eb6369f394479b94ffe71b34cc51c833295f54aaa4c9ac028813f9589ba37e6a"
+      }
+    },
+    {
+      "case_id": "10337",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 108,
+        "ILM_OPL": 109,
+        "OPL_BM": 110
+      },
+      "parquet_row_idx": {
+        "FULL": 1008,
+        "ILM_OPL": 1009,
+        "OPL_BM": 1010
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2753,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "02f5a35970eefb9180ab2087d4e7f2967fa3a420a8539456d92d4f3257b4c017",
+        "OCTA(ILM_OPL)": "aad73afa9de17052ac5a603a98194ce14c30bd66e30abdfd9ba4989b3a8f11a0",
+        "OCTA(OPL_BM)": "03b678a2dd91c0d627eb3d923273b6932725bd879fcf383408a2d6d3fff10272",
+        "GT_FAZ": "3784d37ac7b29a1f61882fb0d67d5ea5690f5e9ca0cb2f6595fdcc7c73aba699"
+      }
+    },
+    {
+      "case_id": "10338",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 111,
+        "ILM_OPL": 112,
+        "OPL_BM": 113
+      },
+      "parquet_row_idx": {
+        "FULL": 1011,
+        "ILM_OPL": 1012,
+        "OPL_BM": 1013
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3068,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "ba4825033b68ff05477a103574f5877b2af7490bd32ca224282463d126095757",
+        "OCTA(ILM_OPL)": "b92d6f2f480add2a1655c687af2d4d3d26b0cc8bf01b1a5564ead836381c274c",
+        "OCTA(OPL_BM)": "c8a132caee6f0015d782b31c490a98fa5dc938de156fe18b28af536f33312430",
+        "GT_FAZ": "ceeb7fdf1047bf94d1cadbfda019833d4fe1aa0dc511ad7cef25e8b374d72616"
+      }
+    },
+    {
+      "case_id": "10339",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 114,
+        "ILM_OPL": 115,
+        "OPL_BM": 116
+      },
+      "parquet_row_idx": {
+        "FULL": 1014,
+        "ILM_OPL": 1015,
+        "OPL_BM": 1016
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3500,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "c7465e38ead7f43fe71ab265e7cee7201d2fc293f21530f8e88099a7ec09aa02",
+        "OCTA(ILM_OPL)": "5bb085c1767f02acf5cc05ea91456a16a71f338d348974c19fb84d10f2251951",
+        "OCTA(OPL_BM)": "dc8d13140e1b196c0d8985f8d0bd381a5815cfcd75af9da70773888365a6f47a",
+        "GT_FAZ": "438bcad38fb6b94d56669a1d7c741a040b91bd12ae4df8b5caf269d4efbe7e31"
+      }
+    },
+    {
+      "case_id": "10340",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 117,
+        "ILM_OPL": 118,
+        "OPL_BM": 119
+      },
+      "parquet_row_idx": {
+        "FULL": 1017,
+        "ILM_OPL": 1018,
+        "OPL_BM": 1019
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 5748,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "269916769ffb6fd9062d79e0d1472396ddc1579f6e536337bef9a8a30008d8cb",
+        "OCTA(ILM_OPL)": "fc88c199d38d77614fed7d6a01818cec2a135fc3530789960cd6b19a4f2b2777",
+        "OCTA(OPL_BM)": "87b06e2bf9da24734487873ff0acb0642eb899db0647a6e6e3ce961750f545e1",
+        "GT_FAZ": "bbbb2de20934c5ddcf550e0bfeb6673e5967406f7d6831f2e67109c2580d22be"
+      }
+    },
+    {
+      "case_id": "10341",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 120,
+        "ILM_OPL": 121,
+        "OPL_BM": 122
+      },
+      "parquet_row_idx": {
+        "FULL": 1020,
+        "ILM_OPL": 1021,
+        "OPL_BM": 1022
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3319,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "6802a9ba439de96129da3f70e421410d8396a62f4eae7cfe5d7764481411ec08",
+        "OCTA(ILM_OPL)": "fd8af7011a8d877c094a71e472f08dee08389588aa9934d8c298c0292e4b88a4",
+        "OCTA(OPL_BM)": "d9ea3bee2f71f70da20853bb21b126a6d7a6d1e39d1014801228e4333f58d89b",
+        "GT_FAZ": "ee648c850fb1ba3b041896c6d8d854ab5da49186a688b6f2e99273581c8b4328"
+      }
+    },
+    {
+      "case_id": "10342",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 123,
+        "ILM_OPL": 124,
+        "OPL_BM": 125
+      },
+      "parquet_row_idx": {
+        "FULL": 1023,
+        "ILM_OPL": 1024,
+        "OPL_BM": 1025
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 5520,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "71ed32afca06b66c19a3b43c45912b3f42f838da0d00fb8ec2349e00d03fc8b7",
+        "OCTA(ILM_OPL)": "ab95a4505fadfa38ebc16287f2d7c76541260f8d3d3ccc15822c306b7176acb1",
+        "OCTA(OPL_BM)": "8923d49c705798d1c9326f5a3dd66eaa21b66a578cd6b633be74233182341fad",
+        "GT_FAZ": "fa3ef9b5df2c8814f5f735506b0a6a077b2f872d8b71ee49ae32ab2708359bc7"
+      }
+    },
+    {
+      "case_id": "10343",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 126,
+        "ILM_OPL": 127,
+        "OPL_BM": 128
+      },
+      "parquet_row_idx": {
+        "FULL": 1026,
+        "ILM_OPL": 1027,
+        "OPL_BM": 1028
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 1870,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "6bc5a9b4c5296e6ed413d6299a45291db95abdb212a534f98304cb1fcb2f27d0",
+        "OCTA(ILM_OPL)": "2f460aad1107e906c458e473ff590275ca8cf16bc025ec6a931388a8cc91583d",
+        "OCTA(OPL_BM)": "492407a38399be8804f0fac1fd8e9d36f02075f2e3e676949a94f610d6434105",
+        "GT_FAZ": "60c71aa2c0786040b1c448280fae17e14a37ba6b28fc3fd2a2d318cf98f74035"
+      }
+    },
+    {
+      "case_id": "10344",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 129,
+        "ILM_OPL": 130,
+        "OPL_BM": 131
+      },
+      "parquet_row_idx": {
+        "FULL": 1029,
+        "ILM_OPL": 1030,
+        "OPL_BM": 1031
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2736,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "adeb4e8773bfd2bf994fa31165df3f4d9497cc459757559b7ce5599f1a40169c",
+        "OCTA(ILM_OPL)": "59c54aa9ca92bc3663ff30f2083c5877888afecd3b0bdac8bad339c0a62effae",
+        "OCTA(OPL_BM)": "93af6207c1a7c8a008fd8219fb79777db240251eb8a27e2e5d5edd3de3a3dd3a",
+        "GT_FAZ": "2aa1054a29d981698a440de1ea95c735bf641f563857a920ddeb87b1b47f4261"
+      }
+    },
+    {
+      "case_id": "10345",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 132,
+        "ILM_OPL": 133,
+        "OPL_BM": 134
+      },
+      "parquet_row_idx": {
+        "FULL": 1032,
+        "ILM_OPL": 1033,
+        "OPL_BM": 1034
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 7093,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "6aef5054c43cf6e96d1741ec47186b09420195943917e62e858377da32cd601a",
+        "OCTA(ILM_OPL)": "9cfd2c6c3099abba400cce7cac21d033526bcbcb23f157b737e113d3527a9227",
+        "OCTA(OPL_BM)": "fae265ad1642a08479fe07aa614d3420b743f10b8d9a51458427b232e68d7ca4",
+        "GT_FAZ": "6d1d02c7ae7e47fd8ed297787c3957042b3360fc5830adc48672c70b4dda7b48"
+      }
+    },
+    {
+      "case_id": "10346",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 135,
+        "ILM_OPL": 136,
+        "OPL_BM": 137
+      },
+      "parquet_row_idx": {
+        "FULL": 1035,
+        "ILM_OPL": 1036,
+        "OPL_BM": 1037
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4519,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "df6bbb57b4c1749a3c43096fa4cf9cdec79ec07c803df345c46cd48e959be03a",
+        "OCTA(ILM_OPL)": "ce03c2bc9d3e45972dfd4c4c8ba97304af92f7374ddb73e78bbc5b85b1db7ad0",
+        "OCTA(OPL_BM)": "eed9a5b3e22896a8d5125f5a987feb4199f4af264fd441ef498c12115cdff126",
+        "GT_FAZ": "c151fc257799d8d9c0687a9f5b3ed3f90846574ca51f4457317bf87bf118235a"
+      }
+    },
+    {
+      "case_id": "10347",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 138,
+        "ILM_OPL": 139,
+        "OPL_BM": 140
+      },
+      "parquet_row_idx": {
+        "FULL": 1038,
+        "ILM_OPL": 1039,
+        "OPL_BM": 1040
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4436,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "98d3e747efcdf8d00c23417bfa673ef08cf9964b84c4e6ea723999416ebdea3d",
+        "OCTA(ILM_OPL)": "c07a0162fdca83adee62965a5baafd4ac64b60c45a1aeeef9b58273e7aa85b84",
+        "OCTA(OPL_BM)": "9a605b3115f1e6ef1663f9a63c11dcb3619937df2b692fca3e347e50dcd86a8e",
+        "GT_FAZ": "384f9849a18b1984dd1a151ad0a59df492100092fd62e3a998ee968ab4dd8287"
+      }
+    },
+    {
+      "case_id": "10348",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 141,
+        "ILM_OPL": 142,
+        "OPL_BM": 143
+      },
+      "parquet_row_idx": {
+        "FULL": 1041,
+        "ILM_OPL": 1042,
+        "OPL_BM": 1043
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3134,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "2e210b51500cf847b95705c2f56853353c337fb208f9d3bf171b44fc0d32f326",
+        "OCTA(ILM_OPL)": "02a34d95c4cc3c148b8ce1637bd76f7a88678009e1498b3cf4b6b5abc89101cd",
+        "OCTA(OPL_BM)": "06f67df1366ac0e28ab65c1a2e21a2ad62927e4649770aaeb9ea08ea7e398269",
+        "GT_FAZ": "508e89a22a331ca13f2716e175c184635ed16a43f18e090850cc818924674317"
+      }
+    },
+    {
+      "case_id": "10349",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 144,
+        "ILM_OPL": 145,
+        "OPL_BM": 146
+      },
+      "parquet_row_idx": {
+        "FULL": 1044,
+        "ILM_OPL": 1045,
+        "OPL_BM": 1046
+      },
+      "ilm_opl_ref_ncc": 1.000006,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 5556,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "9612c49cae0a7d06063a5245eddd115a91eb61c360046a9c7a7c4fab3854e97b",
+        "OCTA(ILM_OPL)": "9a448a898dd0b1060537c5cdb09e4ae3e73b0f0cc14afe79e989215a6eee3017",
+        "OCTA(OPL_BM)": "26d518f4284719f4f5cfe6e4b5888b9ea488e9a997afe6e6d50f5327a87e30f0",
+        "GT_FAZ": "98f64de9a9bd95b2ec656b4ba037347892af66f410e88b97b4345a46c0118719"
+      }
+    },
+    {
+      "case_id": "10350",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 147,
+        "ILM_OPL": 148,
+        "OPL_BM": 149
+      },
+      "parquet_row_idx": {
+        "FULL": 1047,
+        "ILM_OPL": 1048,
+        "OPL_BM": 1049
+      },
+      "ilm_opl_ref_ncc": 0.999998,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2966,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "00afcb435ce0508cd49bfc3c51e439f7e87a6c65ef3180e7436b7d83fd2460c1",
+        "OCTA(ILM_OPL)": "45abc57cf4b596b6b1fd1f647371c0ccf0bce1c47e457b484b3724ae8454badf",
+        "OCTA(OPL_BM)": "4077cf4419c001ffe488a9051f94630fa66b741cd0a1ed1879ff27f38ea04ca7",
+        "GT_FAZ": "56676c8a9fc5f68f34ab1b5f5c7ce197ed0251b58a014a3e007493921390c2a8"
+      }
+    },
+    {
+      "case_id": "10351",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 150,
+        "ILM_OPL": 151,
+        "OPL_BM": 152
+      },
+      "parquet_row_idx": {
+        "FULL": 1050,
+        "ILM_OPL": 1051,
+        "OPL_BM": 1052
+      },
+      "ilm_opl_ref_ncc": 1.000002,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3422,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "1ce02d4c824cb8411c3dd2222bd3c077def8dddd72527508c41e3291a81db015",
+        "OCTA(ILM_OPL)": "1dd78b20c5bb0a3eb749d9aee179b781f066996066dd55791711b0468ed9e72b",
+        "OCTA(OPL_BM)": "af0b59d33a047385541462af7857aef5de58ce1f55aba525434aea2dc07318a2",
+        "GT_FAZ": "1a8147c673eac09b7cac52ea2519f73c4ffd74ceeb30550f902c62c3e166ad0e"
+      }
+    },
+    {
+      "case_id": "10352",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 153,
+        "ILM_OPL": 154,
+        "OPL_BM": 155
+      },
+      "parquet_row_idx": {
+        "FULL": 1053,
+        "ILM_OPL": 1054,
+        "OPL_BM": 1055
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2940,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "ea08a0fa210daaee9675e67933d22062c93e1522e50ac2b9bd3054eec987bc6d",
+        "OCTA(ILM_OPL)": "7e51d1e6d638bf63ea01c6668154d3f13b120f96f106ca98663cd30a332dfeda",
+        "OCTA(OPL_BM)": "e73580cc7a05c745bdedd02b1c5e20428194607c6a0c04ee6721282213cb7da2",
+        "GT_FAZ": "dc2c2a0b4739f1d23ab37426c998a4006da645dda5f78df34606cde49cb2d1fe"
+      }
+    },
+    {
+      "case_id": "10353",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 172,
+        "ILM_OPL": 173,
+        "OPL_BM": 174
+      },
+      "parquet_row_idx": {
+        "FULL": 1072,
+        "ILM_OPL": 1073,
+        "OPL_BM": 1074
+      },
+      "ilm_opl_ref_ncc": 1.000002,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 5323,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "404dfa7ee9224a52cbb5a37945e249a3856672f31939e78f94cd04343ca6d637",
+        "OCTA(ILM_OPL)": "d7ae59917c472092b8802db6792e3fd5f5ca66c98b3f8e85dfc70df161e19dee",
+        "OCTA(OPL_BM)": "a0f88a3c571a2f9d689649e312e4d0ca7a5be87dd43c3c03f47613d9c85d1a63",
+        "GT_FAZ": "93de71914efb8e51bb00b3747251f0ab0da4fe1c730295f95d553b102a5d247d"
+      }
+    },
+    {
+      "case_id": "10354",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 175,
+        "ILM_OPL": 176,
+        "OPL_BM": 177
+      },
+      "parquet_row_idx": {
+        "FULL": 1075,
+        "ILM_OPL": 1076,
+        "OPL_BM": 1077
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 941,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "a944f5fb06c907c5d12365218fdfb3132f5ace834fa964d97f12cb7ea49eac17",
+        "OCTA(ILM_OPL)": "abf517c65a7d925c0d7fc9937a88eb3184cfd8ba8d01026b9b9c692cc1064c52",
+        "OCTA(OPL_BM)": "6fe673ba5caec69a3e6c6c41a22903de02a29c31313b8f5a5b0eab0ca8bf7dc7",
+        "GT_FAZ": "7fd855291300f672911a16eb190f552995d27e517a09feb3a4e2eea56517996a"
+      }
+    },
+    {
+      "case_id": "10355",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 178,
+        "ILM_OPL": 179,
+        "OPL_BM": 180
+      },
+      "parquet_row_idx": {
+        "FULL": 1078,
+        "ILM_OPL": 1079,
+        "OPL_BM": 1080
+      },
+      "ilm_opl_ref_ncc": 0.999998,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4098,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "aef99e926c605bbbeee21f79b307110f4e392817018c469ca6692f3a2418c645",
+        "OCTA(ILM_OPL)": "6bb6c95b5697073c51bd4e0eb50229208d5a9e570c32940577a1a5d6937611be",
+        "OCTA(OPL_BM)": "9b2b551076bcea63a16235b23815fea3fb231f5073e4ad8ac299246540c87035",
+        "GT_FAZ": "ccd1c8c89a0ebbf0784180af9662cd6b1970df146f61e94bb743bd8913ad42c9"
+      }
+    },
+    {
+      "case_id": "10356",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 181,
+        "ILM_OPL": 182,
+        "OPL_BM": 183
+      },
+      "parquet_row_idx": {
+        "FULL": 1081,
+        "ILM_OPL": 1082,
+        "OPL_BM": 1083
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 1773,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "413653434b08ce0af865dcef612efb4bb96411f5a215430993725bcab33e394a",
+        "OCTA(ILM_OPL)": "bf85e2f3a7357402e5ec3656850de6b34259778792a24a8737ed0740b40d68e6",
+        "OCTA(OPL_BM)": "493e6de118b0c78f5c9356598a74f17d6b470f1a84e6f2a4c833feeb7d32c8e0",
+        "GT_FAZ": "6228e8581ce048929f83905f0657ca27cada7e53b09ce1535fd99b44fab21797"
+      }
+    },
+    {
+      "case_id": "10357",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 184,
+        "ILM_OPL": 185,
+        "OPL_BM": 186
+      },
+      "parquet_row_idx": {
+        "FULL": 1084,
+        "ILM_OPL": 1085,
+        "OPL_BM": 1086
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3347,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "3e64e044262c722919d30bdf2977a67a1ae0bf69b3ced7ba4ee2208314671280",
+        "OCTA(ILM_OPL)": "c3099c488e36f61070fc787a2a1be28cff5893d22be489745f2bab1dfde3b5b2",
+        "OCTA(OPL_BM)": "a1a9851ef4703cd436669a1a65bae5f65188561dd3905e3f4bf5e09b34244620",
+        "GT_FAZ": "4b85ab4a0641f51e72c7e69511de6df9999ae0f4b7810d449d01b2b06321f566"
+      }
+    },
+    {
+      "case_id": "10358",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 187,
+        "ILM_OPL": 156,
+        "OPL_BM": 157
+      },
+      "parquet_row_idx": {
+        "FULL": 1087,
+        "ILM_OPL": 1056,
+        "OPL_BM": 1057
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3339,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "128ba61aa7081d8a8e15cc89a15cb65fd8dbc67a00df429e72588521d2026a67",
+        "OCTA(ILM_OPL)": "0938bf71e9af448850f0a4a61f3de47ee5f0ce420f1fefc1546fa939859155e1",
+        "OCTA(OPL_BM)": "8e319186fc5293bad0eec64b2e04a41e54ec69a83b9b14bcdecb0fc7f695a863",
+        "GT_FAZ": "f5d9721445f21a4e632c327921a8331a3a8565115d683f5439f5d40a3fa45935"
+      }
+    },
+    {
+      "case_id": "10359",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 158,
+        "ILM_OPL": 159,
+        "OPL_BM": 160
+      },
+      "parquet_row_idx": {
+        "FULL": 1058,
+        "ILM_OPL": 1059,
+        "OPL_BM": 1060
+      },
+      "ilm_opl_ref_ncc": 0.999998,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 1064,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "e3783005eb481705de6765c809fb096dcf64d2fc871165781815ad16ad0cc830",
+        "OCTA(ILM_OPL)": "78ac930629f9844de2d02b7f9bef7f816b0ccc1f2460381c7d10ed5cd22e9808",
+        "OCTA(OPL_BM)": "734329008cd0c0c84071fd2a6bf802f6aa940d9bcf688bfc65cdd33229ad9ca7",
+        "GT_FAZ": "154e252c01bd03a54f2b38e28c4d59f11a04368da2d332788670acc5ce66832b"
+      }
+    },
+    {
+      "case_id": "10360",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 161,
+        "ILM_OPL": 162,
+        "OPL_BM": 163
+      },
+      "parquet_row_idx": {
+        "FULL": 1061,
+        "ILM_OPL": 1062,
+        "OPL_BM": 1063
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4431,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "c3f20a4dc3052ea30ea53cebcd9bc499ce591953fea4744d3ab3cc425013156a",
+        "OCTA(ILM_OPL)": "a749925daa8711ce3471acc44716e3b8752f4314de68d3144e73a0d89e8d24c7",
+        "OCTA(OPL_BM)": "ead878e0517142ca0258fde6411ef08e1064692a40191bf7084312839a005150",
+        "GT_FAZ": "86ea6c72718ba4c1b421bbc13afaab5f5a162826e1f7a8b77aec5ff3eefeff52"
+      }
+    },
+    {
+      "case_id": "10361",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 164,
+        "ILM_OPL": 165,
+        "OPL_BM": 166
+      },
+      "parquet_row_idx": {
+        "FULL": 1064,
+        "ILM_OPL": 1065,
+        "OPL_BM": 1066
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4625,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "06a06e3e3eccfffba0eac27f9116dd10bc912758b3ec80e191260b2e30963c56",
+        "OCTA(ILM_OPL)": "174a85df9bd23937898b3a66a4e85dfc4883c8f4a9920d58e86e2c3242107ea8",
+        "OCTA(OPL_BM)": "e14ed213bdcb50bc4e27fef24b1062a4a16e161f66b9fd1bcf7378400f23b5bd",
+        "GT_FAZ": "1015f5b03679ff1aac0281fa982d708b928f176be26115f0dd9a0d92cd25d8e9"
+      }
+    },
+    {
+      "case_id": "10362",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 167,
+        "ILM_OPL": 168,
+        "OPL_BM": 169
+      },
+      "parquet_row_idx": {
+        "FULL": 1067,
+        "ILM_OPL": 1068,
+        "OPL_BM": 1069
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 5025,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "33e0ddeff4ef5ae6fecf5931bca50196dd3dc9042cfcd483205f649fa0b65c13",
+        "OCTA(ILM_OPL)": "e9a271f9549f87cd653d0557c5299a56c54895fe7be1b92719b5fe879f94e9ff",
+        "OCTA(OPL_BM)": "b23183134c841e088ebeb0c666170e312b041999beece94827065f0ddd3dd04b",
+        "GT_FAZ": "689698fed896e65f182714919f135286aee2839a177aaf8462ff451ba08baffc"
+      }
+    },
+    {
+      "case_id": "10363",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 170,
+        "ILM_OPL": 171,
+        "OPL_BM": 188
+      },
+      "parquet_row_idx": {
+        "FULL": 1070,
+        "ILM_OPL": 1071,
+        "OPL_BM": 1088
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3439,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "c9bd3b992ea8b434029ebde1ad193643990a4acb70ddef1888c32a71d45e66a5",
+        "OCTA(ILM_OPL)": "405ffd0bf2b2ed62e277d71f738e9b17e560f1d9e544baa5182cccc0ab1e57a6",
+        "OCTA(OPL_BM)": "33552b5181a0c2d118c7d2fd46259e604db8e463e3464ed9f723f50ee87a0760",
+        "GT_FAZ": "4651de36698cd13ff6d28d473450ed98ece79fba13b51a30fd805c56cf43888a"
+      }
+    },
+    {
+      "case_id": "10364",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 189,
+        "ILM_OPL": 190,
+        "OPL_BM": 191
+      },
+      "parquet_row_idx": {
+        "FULL": 1089,
+        "ILM_OPL": 1090,
+        "OPL_BM": 1091
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4994,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "4717c75d40b42a2379d51d209107f2904435093500bcd276fc04d241a79ad7aa",
+        "OCTA(ILM_OPL)": "02943cd258e3ac75bf080c7801d7c96dd5c9c5e59986326cd4df822b079d75e0",
+        "OCTA(OPL_BM)": "2f77799c44a535700ac67388abd1a1087a8c0cde81670840797f3f2f23f3c80e",
+        "GT_FAZ": "5bea9f95858cc4ba7a81063de3e6f1f8b14a9e09daf6d170fb35701229b7dceb"
+      }
+    },
+    {
+      "case_id": "10365",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 192,
+        "ILM_OPL": 193,
+        "OPL_BM": 194
+      },
+      "parquet_row_idx": {
+        "FULL": 1092,
+        "ILM_OPL": 1093,
+        "OPL_BM": 1094
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 5244,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "74a46d5894c4ec005360a77dd4538d6a90b8bad1f58b3e006e341bab427645fb",
+        "OCTA(ILM_OPL)": "52f7bb3b90da6dfa2d25988e5c23dae99f57f2b500c395e744adb5c94e26a2e6",
+        "OCTA(OPL_BM)": "76584c54534a3ce478829e4e14a84130b16aeca26864ca993166ab78396fc68e",
+        "GT_FAZ": "29a4230d5dbe46d435874502130b593ca453bb20f2d246d9358d53527a89f9a1"
+      }
+    },
+    {
+      "case_id": "10366",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 195,
+        "ILM_OPL": 196,
+        "OPL_BM": 197
+      },
+      "parquet_row_idx": {
+        "FULL": 1095,
+        "ILM_OPL": 1096,
+        "OPL_BM": 1097
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2729,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "5091c1c4d391a82b016cd0ed9069226501855d1111ae8984008e9b03adb3eb02",
+        "OCTA(ILM_OPL)": "47a859422002753d7a615710c06fef3ab758adea09818843c6f4218b9f93dfa5",
+        "OCTA(OPL_BM)": "0effe07cebe67128b29c460401fed73ccbc8473c7683f1b24aa7fd864c720d5c",
+        "GT_FAZ": "6e5711e6759e622aae95a6ca985558133ee668aa3e41a5c367532eac4768052b"
+      }
+    },
+    {
+      "case_id": "10367",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "CNV",
+      "parquet_diagnosis_group": [
+        "nAMD"
+      ],
+      "row_idx_304": {
+        "FULL": 198,
+        "ILM_OPL": 199,
+        "OPL_BM": 200
+      },
+      "parquet_row_idx": {
+        "FULL": 1098,
+        "ILM_OPL": 1099,
+        "OPL_BM": 1100
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2904,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "71e8ab713a0302cca6f8c518825041cedc36f34d4fe50bd4aed78347212a3830",
+        "OCTA(ILM_OPL)": "0f94baf0fa30558e768d24a1dde25801f33dbf468414912cb3bcde6dab35a07d",
+        "OCTA(OPL_BM)": "be1be24fe5b0d4afe2ca2c07d16241715da5620600b075a8d89ae6d3916ee737",
+        "GT_FAZ": "5b7e76ac770ffc67a0f1a52d16bd679f976f9eb92a4886796fe4b9e3e9890a9e"
+      }
+    },
+    {
+      "case_id": "10368",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 201,
+        "ILM_OPL": 202,
+        "OPL_BM": 203
+      },
+      "parquet_row_idx": {
+        "FULL": 1101,
+        "ILM_OPL": 1102,
+        "OPL_BM": 1103
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 1928,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "c93b58409c7640040784fba7b1433a87564bacde6cb6fb0af3ac77df3454c23d",
+        "OCTA(ILM_OPL)": "36e68edc6da8ee8dc3480d407940e741babc5118ee4b676cf7a8d3b629789976",
+        "OCTA(OPL_BM)": "b71e3c97290d7e87fcb843fe0701219bd7cb23e438a9ce8fbce730ee703e2d05",
+        "GT_FAZ": "41a165e599f8f8866ee04f35835be3c856a706babcef60b8b4a647a3952fe76c"
+      }
+    },
+    {
+      "case_id": "10369",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 220,
+        "ILM_OPL": 221,
+        "OPL_BM": 222
+      },
+      "parquet_row_idx": {
+        "FULL": 1120,
+        "ILM_OPL": 1121,
+        "OPL_BM": 1122
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2820,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "c66473eea239cb20a3b816a9a3fcc384643f554a3928df395699bb85a009aca0",
+        "OCTA(ILM_OPL)": "a9cd7da4f2fc97c63b49ecf0cdad2999c037e2c8fede18097900be55c08e03d1",
+        "OCTA(OPL_BM)": "6a459c2059df6289894026094fb2984e206e2efeb6843548ce9716807af0e8dd",
+        "GT_FAZ": "04c17f8de8cc59ea01adf6c8834570a0f4387169108a3564307fb7c20347d039"
+      }
+    },
+    {
+      "case_id": "10370",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 223,
+        "ILM_OPL": 224,
+        "OPL_BM": 225
+      },
+      "parquet_row_idx": {
+        "FULL": 1123,
+        "ILM_OPL": 1124,
+        "OPL_BM": 1125
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 5693,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "47eb00b33fc730b4bb38fd094ba86eaca53906d26351b306644b3f388d33571f",
+        "OCTA(ILM_OPL)": "ab39190fe2b353d3fccde1c04bcd288b9696cce19cadb723d8361c6b7a647a24",
+        "OCTA(OPL_BM)": "44b99cff6908fc36c80605382e1c1c385c2fb4bc50cc0eb0ea5c7153dff0b06b",
+        "GT_FAZ": "300cefc67e5ff98bf5cd530a066caae138ddd814d0c54d9cd0557cb724edc367"
+      }
+    },
+    {
+      "case_id": "10371",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 226,
+        "ILM_OPL": 227,
+        "OPL_BM": 228
+      },
+      "parquet_row_idx": {
+        "FULL": 1126,
+        "ILM_OPL": 1127,
+        "OPL_BM": 1128
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4827,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "b42df8f428de66aee70ead0fb5b1c6b6ebe1c48071d278b92800d1b64e43ffab",
+        "OCTA(ILM_OPL)": "d5d0ebff45eed0c119c4213654352aebe165cfa180da0316b2eb05b83547013a",
+        "OCTA(OPL_BM)": "4077a500e4da66a22e32cac2a731c114563bb49df951246bff902043160baddd",
+        "GT_FAZ": "d00c288a812de5693ef52f77e9d4b9132b415918ddaf309363db8063a324f6c8"
+      }
+    },
+    {
+      "case_id": "10372",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 229,
+        "ILM_OPL": 230,
+        "OPL_BM": 231
+      },
+      "parquet_row_idx": {
+        "FULL": 1129,
+        "ILM_OPL": 1130,
+        "OPL_BM": 1131
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4823,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "08425b2493b5b4416f081c6616eaf413bb961dd8ab29698061539198d6c8dabb",
+        "OCTA(ILM_OPL)": "949b2c11a552301d8e4c934fdaf3f0371710016429c363e8cc2707ed6a3901f1",
+        "OCTA(OPL_BM)": "30c50c27257cdbea7ca215e4d4e738ecce7960ed033d96e21575113f0efd2ae0",
+        "GT_FAZ": "6194de8d4b0e076f03bc7b50d88aac081befc2d66e0f42388e0fb6d5a00ac1a6"
+      }
+    },
+    {
+      "case_id": "10373",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 232,
+        "ILM_OPL": 233,
+        "OPL_BM": 234
+      },
+      "parquet_row_idx": {
+        "FULL": 1132,
+        "ILM_OPL": 1133,
+        "OPL_BM": 1134
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3708,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "34f25ad6ab91b6a8faa0ea55f81561633ae15eaffb570ee684de63ba451da296",
+        "OCTA(ILM_OPL)": "4c17f2246d09029e994372762fcd751b166358ceec316ee513975680cffe3950",
+        "OCTA(OPL_BM)": "f99a8aa0870b07a6866cab2e599d49db9945f101492fd1daaf94c0decc3c5e1d",
+        "GT_FAZ": "dfb691883c1fa8a75abcc408143836c2308026ebae61c81914779effc2dca5af"
+      }
+    },
+    {
+      "case_id": "10374",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 235,
+        "ILM_OPL": 204,
+        "OPL_BM": 205
+      },
+      "parquet_row_idx": {
+        "FULL": 1135,
+        "ILM_OPL": 1104,
+        "OPL_BM": 1105
+      },
+      "ilm_opl_ref_ncc": 0.999998,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3301,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "c9b9f37d1ca61d58c23fcb3aeaae1a3657adef5b3fa9ade4e1f113cd014c85ec",
+        "OCTA(ILM_OPL)": "3cc5b61f742c0d8b3f6620f7acc364853f2ae040b46ef83cab09b992ec07c52c",
+        "OCTA(OPL_BM)": "f5945bfbb97acd37d16c3a7ac07e7fd9199c989539b8c3e9aa5988bf4389540c",
+        "GT_FAZ": "fd5d565e58caec6cffa459ddeb36860d215359757141a6da349678f403a47457"
+      }
+    },
+    {
+      "case_id": "10375",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 206,
+        "ILM_OPL": 207,
+        "OPL_BM": 208
+      },
+      "parquet_row_idx": {
+        "FULL": 1106,
+        "ILM_OPL": 1107,
+        "OPL_BM": 1108
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3300,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "cff478e8e2b1b2e9728511ea2e604620090b5914e480cd29847cc42718687c36",
+        "OCTA(ILM_OPL)": "dc1fb38732edde9e40336897c040379620a2ef70b4f7fe21434efe71d83ad8b1",
+        "OCTA(OPL_BM)": "b84f14992de6677670dca144d435fcfa7cfc7ea1eb3e3e57948637f2a3c9758a",
+        "GT_FAZ": "a5755ba09b268db929cbe8fc4ae258c8b0a1f4d9e47c40e7483699a49f5eee11"
+      }
+    },
+    {
+      "case_id": "10376",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 209,
+        "ILM_OPL": 210,
+        "OPL_BM": 211
+      },
+      "parquet_row_idx": {
+        "FULL": 1109,
+        "ILM_OPL": 1110,
+        "OPL_BM": 1111
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2928,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "fb139cb24b995168c4206de919a1fd41dd363c2f6c020098f8b883959cebd873",
+        "OCTA(ILM_OPL)": "f15d964f4a8aaa02454e4c5034913ef5f3ce2465d162ad3b898b5f6e4ef4541e",
+        "OCTA(OPL_BM)": "56885ef627123530c7a96a1c05fe5c95e1daa3f25bf0379c1ee0b782b060ea9d",
+        "GT_FAZ": "2dc1e0f421c3457415881bafb7140d718c9aa7776d936b09d9c3bce44dc58a9f"
+      }
+    },
+    {
+      "case_id": "10377",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 212,
+        "ILM_OPL": 213,
+        "OPL_BM": 214
+      },
+      "parquet_row_idx": {
+        "FULL": 1112,
+        "ILM_OPL": 1113,
+        "OPL_BM": 1114
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2416,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "f27034a5d2d9a2ace7641aa5c48c773d38fa34c0e9ddd47e7d00cafb5ead05af",
+        "OCTA(ILM_OPL)": "9ce6743948190e9ce038c68d0ce12e39837bc424c6cc05a636bfa20d8279fc7d",
+        "OCTA(OPL_BM)": "0655a10f0928f3d67f20b74ecb1141a854a4887954a695727eddeb2e0adfb6c9",
+        "GT_FAZ": "ad5aca2a9bef142905d380ad9d2902936f9be33eac376f5290a75ef1a21fb69b"
+      }
+    },
+    {
+      "case_id": "10378",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 215,
+        "ILM_OPL": 216,
+        "OPL_BM": 217
+      },
+      "parquet_row_idx": {
+        "FULL": 1115,
+        "ILM_OPL": 1116,
+        "OPL_BM": 1117
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 1695,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "2172fd47cd973410666eefb62debdcf85e8c7eb6d2729aafbecd6090408ee1f2",
+        "OCTA(ILM_OPL)": "256faaa4e291653a5f594ca6485596c75acab33bf5af558e45c805627dd96458",
+        "OCTA(OPL_BM)": "940aa317e0240037a6736941cb1a9b1b16f4241deecfa1ff279ebe1696c40875",
+        "GT_FAZ": "ae4c7f66e4011bf1feded4b364c9a669c1c8fd8f122870bd0cfc181f5e42863b"
+      }
+    },
+    {
+      "case_id": "10379",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 218,
+        "ILM_OPL": 219,
+        "OPL_BM": 236
+      },
+      "parquet_row_idx": {
+        "FULL": 1118,
+        "ILM_OPL": 1119,
+        "OPL_BM": 1136
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 8128,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "d437cb5e969e438797cbd2785b2bfd4caa45c9441ded6a0ad163e2b1ed5a58d1",
+        "OCTA(ILM_OPL)": "dc6bb25576ffea0790b3a51690ba9e667cc187e82d30749d02a3888e2297d32d",
+        "OCTA(OPL_BM)": "6a9da2b29e830186868d97c228719dddc782302cc02294e01c0d72a1810350d1",
+        "GT_FAZ": "5bcfbbead72c03705b833f1e36ad5292077e5800b3ff49e4930db6b44cfca626"
+      }
+    },
+    {
+      "case_id": "10380",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 237,
+        "ILM_OPL": 238,
+        "OPL_BM": 239
+      },
+      "parquet_row_idx": {
+        "FULL": 1137,
+        "ILM_OPL": 1138,
+        "OPL_BM": 1139
+      },
+      "ilm_opl_ref_ncc": 0.999611,
+      "ilm_opl_ref_exact_md5": false,
+      "faz_fg_pixels": 5330,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "0efbe2814c6accbbdf1a085857172e216051b835de7ff5b0552c5576ed6d39aa",
+        "OCTA(ILM_OPL)": "d1e9f47370be180c5ec9bad62190c8504225ee5b421b6756abe3992731e3a5f0",
+        "OCTA(OPL_BM)": "da74990abe46359f01258d8844d6753b64dffbb85c6d74652045db6889851002",
+        "GT_FAZ": "4d3e6de6dd6df82e1041d8de8b5b6c1929807f06ced3e9c7b52a531bf55f2166"
+      }
+    },
+    {
+      "case_id": "10381",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 240,
+        "ILM_OPL": 241,
+        "OPL_BM": 242
+      },
+      "parquet_row_idx": {
+        "FULL": 1140,
+        "ILM_OPL": 1141,
+        "OPL_BM": 1142
+      },
+      "ilm_opl_ref_ncc": 1.000002,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3650,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "fb8e7afb00d4c7ee963987c82a5ddb1c338951c56025cd2226ffc5642eead760",
+        "OCTA(ILM_OPL)": "bbb571aee8ce6e1526d08b692f14b9659ff2da9a7bbea9381db0d0011c1cfcaf",
+        "OCTA(OPL_BM)": "9d9629abcd822dfdcb47ae2b1de3e925ed8e6476707c986265ce1e638c0a3004",
+        "GT_FAZ": "f3cd0942af15674c1be7e9b3141cfac01004f4fd95c82cc6f062ca81efa8faae"
+      }
+    },
+    {
+      "case_id": "10382",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 243,
+        "ILM_OPL": 244,
+        "OPL_BM": 245
+      },
+      "parquet_row_idx": {
+        "FULL": 1143,
+        "ILM_OPL": 1144,
+        "OPL_BM": 1145
+      },
+      "ilm_opl_ref_ncc": 1.000002,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 1765,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "cb49d7cec228762b3f026024856ed315996282f5c208f897c0b69d7d6ef3345b",
+        "OCTA(ILM_OPL)": "edbd489b5b1c7b0360921541531b76f7e5218968814fba46ccc5d3ab24c110f5",
+        "OCTA(OPL_BM)": "5ab54a5c3113076d3ba1461e841f7704f102d6dff233df0adda78f3b1560e0e1",
+        "GT_FAZ": "2ed5d9fce3a5a216fc708725ae80416dca5e9ccc983d5cc79c63129d5dde9dc0"
+      }
+    },
+    {
+      "case_id": "10383",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 246,
+        "ILM_OPL": 247,
+        "OPL_BM": 248
+      },
+      "parquet_row_idx": {
+        "FULL": 1146,
+        "ILM_OPL": 1147,
+        "OPL_BM": 1148
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 6093,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "d62ba7d19fdbb6f83667a7e8929eeccd8696302aa699fe36bbe3c8cb5d54edf5",
+        "OCTA(ILM_OPL)": "46ad2a3060de9a60b376829daae2ed87f34ba0213897076885228247234280c6",
+        "OCTA(OPL_BM)": "9da2ff0ef860a0cac8725edbde7393a57ee91ca47e7b6174f0125e36a4dd4187",
+        "GT_FAZ": "d6ce815ee3e79f5c78baf8b099bc9b30ce674a1dae8c2aa53f8bc95a462b6e6a"
+      }
+    },
+    {
+      "case_id": "10384",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 249,
+        "ILM_OPL": 250,
+        "OPL_BM": 251
+      },
+      "parquet_row_idx": {
+        "FULL": 1149,
+        "ILM_OPL": 1150,
+        "OPL_BM": 1151
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 6537,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "3b9eecda4d6721edb15b66add4be8d04c0eb44ab1553393a36ba1c5c5254cd70",
+        "OCTA(ILM_OPL)": "93ec87589cc9a2a934710bf5371d88d99eaf7c4a94ea1a7692e879058dac81cc",
+        "OCTA(OPL_BM)": "0cfb4c4ac2bc9429e9264079dbee3c7fe1b5a87a1919f1c18dd0ac5ce58ccb2a",
+        "GT_FAZ": "483e892504b96ba56f2d9f70ea4d66b47150a979beaf2a64a9a55878d279cbea"
+      }
+    },
+    {
+      "case_id": "10385",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 252,
+        "ILM_OPL": 253,
+        "OPL_BM": 254
+      },
+      "parquet_row_idx": {
+        "FULL": 1152,
+        "ILM_OPL": 1153,
+        "OPL_BM": 1154
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2363,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "589d7afee15d9ae7b13cbab06ad1afe647562d63981df844a3cfde3e51f28e8c",
+        "OCTA(ILM_OPL)": "f4b99442a71b4e8ef63e341576f1773a176d09c59484c37b39065daae73b4908",
+        "OCTA(OPL_BM)": "4191f462c9882835bac2e9e188e4730461bba5f8eb9fdf8a93af536d02b20e5a",
+        "GT_FAZ": "7169dee0c9cca961ef3f3cc8061157f14b872d2363391202fcfb30535e6b76d9"
+      }
+    },
+    {
+      "case_id": "10386",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 255,
+        "ILM_OPL": 256,
+        "OPL_BM": 257
+      },
+      "parquet_row_idx": {
+        "FULL": 1155,
+        "ILM_OPL": 1156,
+        "OPL_BM": 1157
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 5579,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "fc3cd73f134f9d46a68a7ba86a95d762ac72a2c0f2935d4140e45bd8a84b65f8",
+        "OCTA(ILM_OPL)": "628fd3f0dcd90eba6be2025274098c0f5588c75f7f914ed4c116459d99fd598b",
+        "OCTA(OPL_BM)": "000ad13ea78040dd46c2d91cf9c7caf63f9e10794c9c7b756143f6655138a6e1",
+        "GT_FAZ": "7a3d1ed094bb24c14ba27899b974441fa37f12867cdf8733829cf1028770a45f"
+      }
+    },
+    {
+      "case_id": "10387",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 258,
+        "ILM_OPL": 259,
+        "OPL_BM": 260
+      },
+      "parquet_row_idx": {
+        "FULL": 1158,
+        "ILM_OPL": 1159,
+        "OPL_BM": 1160
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 1979,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "906eef3ae0455217654e8b3bb98a25ea94415681b0c9f111e632fd70100768be",
+        "OCTA(ILM_OPL)": "54d82245f576368a7d51f13f3b3a72f9c793048846c9c8fce20707b40acce311",
+        "OCTA(OPL_BM)": "227535c077459047c7e5b2bf189cd423553d4deb7e4ede27fd31eede7b0aff0d",
+        "GT_FAZ": "16ee97c9565344c053072b137d21971ce255bbfdfddd6c7214db1e8c0acf06b0"
+      }
+    },
+    {
+      "case_id": "10388",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 261,
+        "ILM_OPL": 262,
+        "OPL_BM": 263
+      },
+      "parquet_row_idx": {
+        "FULL": 1161,
+        "ILM_OPL": 1162,
+        "OPL_BM": 1163
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 1720,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "c4e7d8a31d82335363c9082a9026704618bf480e6cf2dcdeda158629a4f99c7e",
+        "OCTA(ILM_OPL)": "20dc829535f778531a82ddcca405d3db1204804d7b3a88decbd5f8de43a41bce",
+        "OCTA(OPL_BM)": "ed8a3e1ff65e006fcc9dedcfc422112677e9ea5ff89bf52a8af65c63ec6d15e2",
+        "GT_FAZ": "7aaf2058b49c1347c4285220b9fb4e72e5d8297f702df29a119b18b83aff666a"
+      }
+    },
+    {
+      "case_id": "10389",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 264,
+        "ILM_OPL": 265,
+        "OPL_BM": 266
+      },
+      "parquet_row_idx": {
+        "FULL": 1164,
+        "ILM_OPL": 1165,
+        "OPL_BM": 1166
+      },
+      "ilm_opl_ref_ncc": 1.000004,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3275,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "029e950b28901241ae2f24696ba85b56331c1f183a5f550cd0ecccc43b94dcbd",
+        "OCTA(ILM_OPL)": "567c2be94ce227455fa4f2158905333a6145f87522ccf8003d502994a33d0284",
+        "OCTA(OPL_BM)": "21b04b23124035399929f05d5ae36b07a6bf4c7bfa7f097a694461eb3c139228",
+        "GT_FAZ": "a32a54617e3562550869728c3879263b1ef6ade50058d8d6ab6cbd241046f92f"
+      }
+    },
+    {
+      "case_id": "10390",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 267,
+        "ILM_OPL": 268,
+        "OPL_BM": 269
+      },
+      "parquet_row_idx": {
+        "FULL": 1167,
+        "ILM_OPL": 1168,
+        "OPL_BM": 1169
+      },
+      "ilm_opl_ref_ncc": 1.000007,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3205,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "f4e8345a6d740f8e6402944e459bc12572cf8a63a684fd6bbac1d6726605b038",
+        "OCTA(ILM_OPL)": "db193f2b746d2058989fe5d0c2eedc66fa22d28f789072b043334f8eaa360efb",
+        "OCTA(OPL_BM)": "b6735818c92be2e13fc00d82908a978d501d81c066c6c5f9e8c2743fc2e70107",
+        "GT_FAZ": "8a0340694ca992887ec7fc23282e9b03c4ab1eee11637c5d0c9fb9e0340a25cc"
+      }
+    },
+    {
+      "case_id": "10391",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 270,
+        "ILM_OPL": 271,
+        "OPL_BM": 272
+      },
+      "parquet_row_idx": {
+        "FULL": 1170,
+        "ILM_OPL": 1171,
+        "OPL_BM": 1172
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4323,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "ba41278ad97a162daec7124a3bf0b3983a4367f5a033b9b649290a848319e486",
+        "OCTA(ILM_OPL)": "6b1059f3a68209cf4175dc64ef46a8e0fb15e5cdfb1d0dd610bf0812c9fecd1a",
+        "OCTA(OPL_BM)": "40fa0f1f0992b80b9dd0ea1fd6c83c5a388dc6faa8d7d48064de2204d1d54f5a",
+        "GT_FAZ": "6fbbc09683e25b9e0a5c7dee3e8ccbfafd82d33647697835621874e93e967cc3"
+      }
+    },
+    {
+      "case_id": "10392",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 273,
+        "ILM_OPL": 274,
+        "OPL_BM": 275
+      },
+      "parquet_row_idx": {
+        "FULL": 1173,
+        "ILM_OPL": 1174,
+        "OPL_BM": 1175
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2541,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "b7cb1d19145ad0d75b7ce08029af3fdc5db825fb5cbeeda0363bb6a53fb88139",
+        "OCTA(ILM_OPL)": "67cce650f304309f191286ad8291a91d5cdf04610dcc83d2fe8f0abab50306a4",
+        "OCTA(OPL_BM)": "c78bd0d6b0ab2f33ca8a1305b740a3444df55b9682253ed2c4beeaa92007818f",
+        "GT_FAZ": "1309b801bc8c0d3ac411a732f06312e687c672e107e941ac6e86427ea6cdc069"
+      }
+    },
+    {
+      "case_id": "10393",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 276,
+        "ILM_OPL": 277,
+        "OPL_BM": 278
+      },
+      "parquet_row_idx": {
+        "FULL": 1176,
+        "ILM_OPL": 1177,
+        "OPL_BM": 1178
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2707,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "1622043fe243c37f4f92abcc302af22eddb2f10ad232e099b485486927851884",
+        "OCTA(ILM_OPL)": "3d2be6e97e8e9bb5303f709b2a1758f37f678816f44d280fd2c89f820c98e0d5",
+        "OCTA(OPL_BM)": "747af6aa978d7835585420f0e9839ab8e7866e809808f349801b6954fee20f39",
+        "GT_FAZ": "95997cdb61b6eddd8809e973a1c862c4eab110ff9432c4b86d3d81d83277db67"
+      }
+    },
+    {
+      "case_id": "10394",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 279,
+        "ILM_OPL": 280,
+        "OPL_BM": 281
+      },
+      "parquet_row_idx": {
+        "FULL": 1179,
+        "ILM_OPL": 1180,
+        "OPL_BM": 1181
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2705,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "f56e49bbc817583487a20f694e50d322c141d9de20f3e9de74d9b7f6151fc1b5",
+        "OCTA(ILM_OPL)": "48331a4a4e913b0a952bb9aecbf2a38d8fc3c3f693c1aebe1b119d34d94eaca4",
+        "OCTA(OPL_BM)": "8db249cd64bc56545128a109ad5d09da7fcddf8baadea63ca5c3b0f00dd57b79",
+        "GT_FAZ": "647e7f8bc7f14ba2e33c2cb6434f11c08237e5038f811c1cb64cf64fd6f5109f"
+      }
+    },
+    {
+      "case_id": "10395",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 282,
+        "ILM_OPL": 283,
+        "OPL_BM": 284
+      },
+      "parquet_row_idx": {
+        "FULL": 1182,
+        "ILM_OPL": 1183,
+        "OPL_BM": 1184
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2922,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "23ed2e7855a2510f41b9e1a9355763738d4cc957e907855e764016934a30f49b",
+        "OCTA(ILM_OPL)": "6eb0cfa411bc4879d4860fab9bba67a078815f80c08d0b979534e914875eaf6a",
+        "OCTA(OPL_BM)": "0b03b50e43363a571eb57ff7f964d3b43fc2108aa6285b45ee65d3fae90f16cc",
+        "GT_FAZ": "9895478c9e90f489943fff144a9d938908ae5c55ddba9e2ad4e78760c8416f74"
+      }
+    },
+    {
+      "case_id": "10396",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 285,
+        "ILM_OPL": 286,
+        "OPL_BM": 287
+      },
+      "parquet_row_idx": {
+        "FULL": 1185,
+        "ILM_OPL": 1186,
+        "OPL_BM": 1187
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3504,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "d7392c52c43f18dbdfe7b3b32d6baeaa15d52ad02c403d219143058576f53396",
+        "OCTA(ILM_OPL)": "eb0f7aea34c322a9b24cc08df683b90d2f9bade15d2c5d15ecc1154860242342",
+        "OCTA(OPL_BM)": "bacd27bd75800b1f235f20c04a4e4f2853544dd0fcf98f48f610fc9be5fa35c1",
+        "GT_FAZ": "c7adaff06b8382043150b9247399230e48d629f6e23e8e0e6eeb1820f0e2d9a1"
+      }
+    },
+    {
+      "case_id": "10397",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 288,
+        "ILM_OPL": 289,
+        "OPL_BM": 290
+      },
+      "parquet_row_idx": {
+        "FULL": 1188,
+        "ILM_OPL": 1189,
+        "OPL_BM": 1190
+      },
+      "ilm_opl_ref_ncc": 1.000002,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3477,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "43f4e90894e0a8f5a1c933614269d074d2505748baef3ef415190aede305d03c",
+        "OCTA(ILM_OPL)": "b903d7d0d8cd37bfe0371e74b8e34b548889bb2e51bd3620c1cdb0df171baafa",
+        "OCTA(OPL_BM)": "8ab3419860e9405274c6c065eae2dd007740d7b04cab319fef35453dc886e5d4",
+        "GT_FAZ": "ecfeff66e3a5243b8dcfbf47ddc6b24996480d74984a19260fbe0c5340a9a228"
+      }
+    },
+    {
+      "case_id": "10398",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 291,
+        "ILM_OPL": 292,
+        "OPL_BM": 293
+      },
+      "parquet_row_idx": {
+        "FULL": 1191,
+        "ILM_OPL": 1192,
+        "OPL_BM": 1193
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3040,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "eb600b7ae063217ea49e9b81e6aac9f1bd161531d7d327bef27d0c1ad9086da4",
+        "OCTA(ILM_OPL)": "9e75b3a77498a3a783155b1c30b201b32a7eb15a1d8306f14e6cc15725a4ef37",
+        "OCTA(OPL_BM)": "26acd5a5df853829d77976e4fcc684b91eb95c98d83846c268a4bced9d2b44bb",
+        "GT_FAZ": "02af17fdb1eb1649f793bc6037687e933463806b6edd64a3c4ecea4469385996"
+      }
+    },
+    {
+      "case_id": "10399",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 294,
+        "ILM_OPL": 295,
+        "OPL_BM": 296
+      },
+      "parquet_row_idx": {
+        "FULL": 1194,
+        "ILM_OPL": 1195,
+        "OPL_BM": 1196
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4007,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "06f53560da5744ef830ea28bed074cec1e8bc353a32bd8add132544d90410114",
+        "OCTA(ILM_OPL)": "cdca462db8efb24dccca0a31713ebb5d05e825b5da0cbd055edcf308b748970e",
+        "OCTA(OPL_BM)": "c8c6d8368add244afd8cd3fda3f1d223f39e167dcd0778013e922e0f0145abdd",
+        "GT_FAZ": "db5b8dd24140a917fad305ed8e01df8c32201a59e476a719497a9fd103c565da"
+      }
+    },
+    {
+      "case_id": "10400",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 297,
+        "ILM_OPL": 298,
+        "OPL_BM": 299
+      },
+      "parquet_row_idx": {
+        "FULL": 1197,
+        "ILM_OPL": 1198,
+        "OPL_BM": 1199
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3205,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "21bff87e6627ee3f4ebfd57879641bad2fe3fb2d161254b7e3bf8c980ea31829",
+        "OCTA(ILM_OPL)": "172da83fc950f5e5e85a85e2412f18ef55e01b9b44f0b1dea47a4cd450f138fa",
+        "OCTA(OPL_BM)": "16197ed6cfbed10dce706e0d648203a0d383cea512fd7a284ea7176d6f56ffb6",
+        "GT_FAZ": "4783a7ebcee21da5df55464485b4e8ddad5215552ac0556b5457cef71b670468"
+      }
+    },
+    {
+      "case_id": "10401",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "AMD",
+      "parquet_diagnosis_group": [
+        "AMD"
+      ],
+      "row_idx_304": {
+        "FULL": 316,
+        "ILM_OPL": 317,
+        "OPL_BM": 318
+      },
+      "parquet_row_idx": {
+        "FULL": 1216,
+        "ILM_OPL": 1217,
+        "OPL_BM": 1218
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": false,
+      "faz_fg_pixels": 4506,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "e1c94be6f7a5f0facabfdecf1146aa5aa08bad5ed8be4995b7d8276270b808c8",
+        "OCTA(ILM_OPL)": "bedb36b531724a157ae669b66a5ecd7b881fa3d48fd613700b6bcb83d0ab62dc",
+        "OCTA(OPL_BM)": "7ceba46d7d51240dc5208bf4782713566f27e69119f8ceba453f47724e1fe8f9",
+        "GT_FAZ": "ab64fed738d75db050d530d50dd329f9eab05d558a5eaef23290eebb6f752e18"
+      }
+    },
+    {
+      "case_id": "10402",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 319,
+        "ILM_OPL": 320,
+        "OPL_BM": 321
+      },
+      "parquet_row_idx": {
+        "FULL": 1219,
+        "ILM_OPL": 1220,
+        "OPL_BM": 1221
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3042,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "338d2871e5fedc907130beafc81181df8dcf45e44d72d80550c2c71d47c39179",
+        "OCTA(ILM_OPL)": "c3ad5b68ed5464842587e0f48919085edf318ce528326d2ffec48a1f04fa6229",
+        "OCTA(OPL_BM)": "e3623e9eb9c11543a7e060ebe0c61d9b1c53f29768c66fb4b8b07177b23ba523",
+        "GT_FAZ": "bb5f19b014fbb14528640a219952d26451abaee503032fb11476aff7e9db8ee0"
+      }
+    },
+    {
+      "case_id": "10403",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 322,
+        "ILM_OPL": 323,
+        "OPL_BM": 324
+      },
+      "parquet_row_idx": {
+        "FULL": 1222,
+        "ILM_OPL": 1223,
+        "OPL_BM": 1224
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3411,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "79e8e1d09c8b8ed1899c39decf5764d73bb2383ea97a461d59596babae6e3780",
+        "OCTA(ILM_OPL)": "37aa669e3135860988670dc0b02ce22bee128d54acd068f0f6822808c3b9e101",
+        "OCTA(OPL_BM)": "744a52393484293abf734486829b5eabf1846e3060df714a68f0edfee4d2a1c8",
+        "GT_FAZ": "b33ce7991d55fa02f7779cee89c897818c2d4865a5cec0a3e9ff41f3a9d4a7b1"
+      }
+    },
+    {
+      "case_id": "10404",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 325,
+        "ILM_OPL": 326,
+        "OPL_BM": 327
+      },
+      "parquet_row_idx": {
+        "FULL": 1225,
+        "ILM_OPL": 1226,
+        "OPL_BM": 1227
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4158,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "e1be042b20bd5d70512ebc7c6d240ce103940d13b9d82ad49c0cdbfd16c9e8b6",
+        "OCTA(ILM_OPL)": "e282c31568aa56e35bd7ae7ed0745d5e97167ba0b87141ba5e2aa0e7849b9cc8",
+        "OCTA(OPL_BM)": "c327d0929e466fd1e60e58012da29361a82b7d81308619b4ff85c2605c5eecaa",
+        "GT_FAZ": "7d2d0978b26a60e6b70969486524069492015ee6998c89b472d1a52244d547b0"
+      }
+    },
+    {
+      "case_id": "10405",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 328,
+        "ILM_OPL": 329,
+        "OPL_BM": 330
+      },
+      "parquet_row_idx": {
+        "FULL": 1228,
+        "ILM_OPL": 1229,
+        "OPL_BM": 1230
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 5355,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "7ec5351b322e6a045bb819babd314d608fef07a4d3d465b6dd008f7063ca7180",
+        "OCTA(ILM_OPL)": "eb3b1f913f4839f50faabd86d0e19ad645b90879c6ddc2cb1242e1ce85307de3",
+        "OCTA(OPL_BM)": "7623b950834ac93d94a31ee776a6830efe3537e9a99028318fedce17172f3c03",
+        "GT_FAZ": "ea650a02aca158912bbad9a68244b6188f45768d625823cd562af4bcefe9ac4f"
+      }
+    },
+    {
+      "case_id": "10406",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 331,
+        "ILM_OPL": 300,
+        "OPL_BM": 301
+      },
+      "parquet_row_idx": {
+        "FULL": 1231,
+        "ILM_OPL": 1200,
+        "OPL_BM": 1201
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 5451,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "b53bfe069b429637ba9f69ff6cfc42e354ac938c0497f31b27234788138ebe9b",
+        "OCTA(ILM_OPL)": "908edcb3bece7a69333a93907cbc415f048d4725e4c39bc033e2b65cb28f6edc",
+        "OCTA(OPL_BM)": "41abb049d964827d471750744826c0ed16d8e343ad3be3dd48ea40f4e8ea5eb9",
+        "GT_FAZ": "bdcf9beda82a5167c8a2d4e4c4ce5f53366826069e5a85fc5ed0e57e05dcf129"
+      }
+    },
+    {
+      "case_id": "10407",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 302,
+        "ILM_OPL": 303,
+        "OPL_BM": 304
+      },
+      "parquet_row_idx": {
+        "FULL": 1202,
+        "ILM_OPL": 1203,
+        "OPL_BM": 1204
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3804,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "18f042dbd1cb881ff84671f5b3b91b7fbee61094087367b2ac339fd41d2a937a",
+        "OCTA(ILM_OPL)": "6f4a1055493cc25ab4a6268f9235899b52e51a9e96f752dd16b2ea06c0f61a59",
+        "OCTA(OPL_BM)": "c5c53d31465d13efff32998d3099e4140d5e46f48d18939ea1f0890527796564",
+        "GT_FAZ": "4bedca93087ceff17ccb50a86f6b5dcb3ce89352390fd67c6ef342e9c81eefbb"
+      }
+    },
+    {
+      "case_id": "10408",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 305,
+        "ILM_OPL": 306,
+        "OPL_BM": 307
+      },
+      "parquet_row_idx": {
+        "FULL": 1205,
+        "ILM_OPL": 1206,
+        "OPL_BM": 1207
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3611,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "55d2ff316fb528d43ebe9b1f40ddc5bc8abc6aa7235deee9ca76d377962a7ce6",
+        "OCTA(ILM_OPL)": "3e2fbf6446c2e6272f7e395b3f70c507f9e2f396784a1e9b5391df10d26bfd2e",
+        "OCTA(OPL_BM)": "e2c520d30f0e4db0a32a12280976da89cd103f3fcd85ce24bdb37c22940c120b",
+        "GT_FAZ": "debfe55b74b9d04fd69fe0bb916cd39366c353d0ac13ed5f934be1043e2a01e6"
+      }
+    },
+    {
+      "case_id": "10409",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 308,
+        "ILM_OPL": 309,
+        "OPL_BM": 310
+      },
+      "parquet_row_idx": {
+        "FULL": 1208,
+        "ILM_OPL": 1209,
+        "OPL_BM": 1210
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3029,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "f6fbccf6dd6bc01cb9cfd2f6efa1e269b71c9dada18528f4b56746001f4e5977",
+        "OCTA(ILM_OPL)": "25f01da16cd58566585a737e81d1fdb2cfdbb5775475fce5a477fb1b6d4e0e94",
+        "OCTA(OPL_BM)": "24039919dd0b2a6048bab6f516883d97edd5519a18af8ef7b43ba5233fe18d8c",
+        "GT_FAZ": "b47224a8e3b76a37d89366c5b01a618bb2086549a30239ec7eb2a8c3b2184a98"
+      }
+    },
+    {
+      "case_id": "10410",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 311,
+        "ILM_OPL": 312,
+        "OPL_BM": 313
+      },
+      "parquet_row_idx": {
+        "FULL": 1211,
+        "ILM_OPL": 1212,
+        "OPL_BM": 1213
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2586,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "88b18e59cad6e509d75453b54d14b91770bc8ce429a4d027c56f986e75903dc9",
+        "OCTA(ILM_OPL)": "7ec84a1eb6cd3d5dec7068571935e2e0f685861e40d5180124f11e895a685c8c",
+        "OCTA(OPL_BM)": "75aeb789bfeff37b0621e127d278b872ee26096e86b65e98f102e596aaab7c14",
+        "GT_FAZ": "1ac96355cd575b9214d6b137fd44a801b94b2bf9d09ec0f1b235855ce60079c4"
+      }
+    },
+    {
+      "case_id": "10411",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "AMD",
+      "parquet_diagnosis_group": [
+        "AMD"
+      ],
+      "row_idx_304": {
+        "FULL": 314,
+        "ILM_OPL": 315,
+        "OPL_BM": 332
+      },
+      "parquet_row_idx": {
+        "FULL": 1214,
+        "ILM_OPL": 1215,
+        "OPL_BM": 1232
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3799,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "f6861dde84b4fd2ddc5b0aebf5bec658bd7399a1e52115907e91755f818e1e3f",
+        "OCTA(ILM_OPL)": "256bbbafa9eba8e8a407c7a4a2eb7cc85642dcdf5ead007e7427eb9ee09b9c44",
+        "OCTA(OPL_BM)": "22959507ab88fe121e8053d97e68edf7c0d5d41db27b88c483fbfeae62394d5f",
+        "GT_FAZ": "50b0c524a7d8690e144bd8ec4416d14d4809213975fef0ab85875f8e4bdfdec3"
+      }
+    },
+    {
+      "case_id": "10412",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 333,
+        "ILM_OPL": 334,
+        "OPL_BM": 335
+      },
+      "parquet_row_idx": {
+        "FULL": 1233,
+        "ILM_OPL": 1234,
+        "OPL_BM": 1235
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 5118,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "b243cecf7ffd9072e50a3477804a98e9fae0892fe9eecd987604e5e42a3f364e",
+        "OCTA(ILM_OPL)": "4576b155d73904f0b9daf3481f48219fc1ca06bafb6a7a18f7e4fdf17e36d586",
+        "OCTA(OPL_BM)": "6d7199428131c52d3a2c52dd5fa76f536a2020f97934a1c22a2e670a9f22c6a5",
+        "GT_FAZ": "8c541f904cc0b0e622b8821e8302e3ee23276721311521a79b2b4e3493cedbcb"
+      }
+    },
+    {
+      "case_id": "10413",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 336,
+        "ILM_OPL": 337,
+        "OPL_BM": 338
+      },
+      "parquet_row_idx": {
+        "FULL": 1236,
+        "ILM_OPL": 1237,
+        "OPL_BM": 1238
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 5788,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "1ca3686ad715777645955d6b47316b01b4304312cb3984eb518202aa1c30fc49",
+        "OCTA(ILM_OPL)": "07061abf97b0690a22f8723435fbe06b7b3fa2c6319932b0b34efcacc5023cd0",
+        "OCTA(OPL_BM)": "2c52ee07ad97f094b19883d60a8b3af325347d9a27f8f4a6bba49c2efd18d83e",
+        "GT_FAZ": "d1ddd6d1c0eee48f51cde785b3e2cccb97cfd5aff97b028f2a450bee1e601862"
+      }
+    },
+    {
+      "case_id": "10414",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 339,
+        "ILM_OPL": 340,
+        "OPL_BM": 341
+      },
+      "parquet_row_idx": {
+        "FULL": 1239,
+        "ILM_OPL": 1240,
+        "OPL_BM": 1241
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 5035,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "d6fbb100add2ad0d18f9d5703446050fa678c12d7ee37a6cabbe1273c85b2841",
+        "OCTA(ILM_OPL)": "86f82a9aae9103559879228790dbed25c00e3fe12d8c8ce30b1df8266b496492",
+        "OCTA(OPL_BM)": "5096ba7780fd26c19beabadc1d4e493cd6c1a453a829dd1041a6feb53c888ef0",
+        "GT_FAZ": "2da4a5cf6ce4f54cdc7ae0c27b816999b833333dffa414abcd7426cf74e7cdcb"
+      }
+    },
+    {
+      "case_id": "10415",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 342,
+        "ILM_OPL": 343,
+        "OPL_BM": 344
+      },
+      "parquet_row_idx": {
+        "FULL": 1242,
+        "ILM_OPL": 1243,
+        "OPL_BM": 1244
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4705,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "d743f5b1fd2ae058f8235704a665026b7d4e5a33835d09be97abda1d2fe3093d",
+        "OCTA(ILM_OPL)": "400f91cb44f6043dbdab2420683ebcf1c579d8a7acd1e323a005221be550b612",
+        "OCTA(OPL_BM)": "cec1e8c7ff9f942c5ee8ba1f61d07d8aa1871ce50ea37bb230e82772281afcf2",
+        "GT_FAZ": "d1a1d57732eda0c34890bc59646dad65b0627210f251028239d0520a01712f30"
+      }
+    },
+    {
+      "case_id": "10416",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 345,
+        "ILM_OPL": 346,
+        "OPL_BM": 347
+      },
+      "parquet_row_idx": {
+        "FULL": 1245,
+        "ILM_OPL": 1246,
+        "OPL_BM": 1247
+      },
+      "ilm_opl_ref_ncc": 0.999998,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 1592,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "65060f5a83dd5d507ea1b3c3b0994d190c4d11c37d14014c20e942b359b3581f",
+        "OCTA(ILM_OPL)": "e71a12d4318596f4dac79d4077cace1f5d3ca5db2fa6a5cf2bfa34c183a8388f",
+        "OCTA(OPL_BM)": "23812e3dc71494008aca04cb82dcd5a9fd92e12bdbe531f0deb6358ad7bca9ea",
+        "GT_FAZ": "d6b5465417a37002494dab3d71b6bc9ea2693d0243c7c1332dbaba201a2baa5d"
+      }
+    },
+    {
+      "case_id": "10417",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 348,
+        "ILM_OPL": 349,
+        "OPL_BM": 350
+      },
+      "parquet_row_idx": {
+        "FULL": 1248,
+        "ILM_OPL": 1249,
+        "OPL_BM": 1250
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4400,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "aaa831162994e4a2b146c9923fcb631d1bc97d63c382b093df75b9ba36af70bf",
+        "OCTA(ILM_OPL)": "a1317ac837cc5d35d12536056d2ee69b49479773f4d8178ea2af012860b2ccbb",
+        "OCTA(OPL_BM)": "2746a76c5a7c2823f88f8262e02d9e24f192aca7495883e5ce3c6badd8efac13",
+        "GT_FAZ": "738d3aa916eedd3d2061215a6a8ab4b41fe3e311b58a576250c6c858457b0cf1"
+      }
+    },
+    {
+      "case_id": "10418",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 351,
+        "ILM_OPL": 352,
+        "OPL_BM": 353
+      },
+      "parquet_row_idx": {
+        "FULL": 1251,
+        "ILM_OPL": 1252,
+        "OPL_BM": 1253
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2641,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "35c9e12c562834cdbe57fca368b9c31daabfe64b7ee3c3196b9a029c5bfe86ac",
+        "OCTA(ILM_OPL)": "e090cc7e072423fb327a028b81d16e3be3e490df1f89e262336ab345d857ce4c",
+        "OCTA(OPL_BM)": "7db2b1e5aba5aacb6058dce577abfc34fa5c8c6ce2b0953e3663d7a7fb61d4c2",
+        "GT_FAZ": "ecc9808c3d589931395a4c8326c6b714f267e1a46116df04f814af28d133bd43"
+      }
+    },
+    {
+      "case_id": "10419",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 354,
+        "ILM_OPL": 355,
+        "OPL_BM": 356
+      },
+      "parquet_row_idx": {
+        "FULL": 1254,
+        "ILM_OPL": 1255,
+        "OPL_BM": 1256
+      },
+      "ilm_opl_ref_ncc": 0.999998,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2202,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "3f8f7b47a0b1f9e3ff74b46207ff20e4e17030e7c02c831135476c812910733e",
+        "OCTA(ILM_OPL)": "95126ff68fd936591177d838850a3e2c69445174fa421b0db0eb8467a917b8e4",
+        "OCTA(OPL_BM)": "1a4ae8497959357bf010e4070af118ee039aee6966c68137f5020a8f62db2c4d",
+        "GT_FAZ": "4d9ff66289191344498a27ceebd8ecac1663855b79b57388394959d4f1035828"
+      }
+    },
+    {
+      "case_id": "10420",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 357,
+        "ILM_OPL": 358,
+        "OPL_BM": 359
+      },
+      "parquet_row_idx": {
+        "FULL": 1257,
+        "ILM_OPL": 1258,
+        "OPL_BM": 1259
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2109,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "21b7b2301ba00a19d1f1333f8ddeb5fc0c14cb281429396a694e500365c4d7f1",
+        "OCTA(ILM_OPL)": "f57fc982db5704355bc1579545a7710f3785682b7c9aff99c42b253ecbfb96e5",
+        "OCTA(OPL_BM)": "275c648e697564df67c08337f240e68e02dfeed4d3dabf22e0f7fcfe611cba4b",
+        "GT_FAZ": "9a5b3e5b80f750b45e19112ac9ae0a0907a9129f209da6b5e4d4b81f51608c95"
+      }
+    },
+    {
+      "case_id": "10421",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 360,
+        "ILM_OPL": 361,
+        "OPL_BM": 362
+      },
+      "parquet_row_idx": {
+        "FULL": 1260,
+        "ILM_OPL": 1261,
+        "OPL_BM": 1262
+      },
+      "ilm_opl_ref_ncc": 1.000002,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4031,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "8d3051798dd6c6730a1d6a27ceb5c25b246fc60f4d4c1c3e0dd123561dc8dbe4",
+        "OCTA(ILM_OPL)": "29a031b85b44ee522bff3ddb8f77f81ba64ac944781c993a84ee1ef41571aead",
+        "OCTA(OPL_BM)": "0b888321012cd8028802805c7b1cba1c955e4eacd9bd18bb556ad6e44e936d0e",
+        "GT_FAZ": "2c425e15fb030e05fc8e022f7b296af09dd176b687a1632081b56ef9056b1079"
+      }
+    },
+    {
+      "case_id": "10422",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 363,
+        "ILM_OPL": 364,
+        "OPL_BM": 365
+      },
+      "parquet_row_idx": {
+        "FULL": 1263,
+        "ILM_OPL": 1264,
+        "OPL_BM": 1265
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2577,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "0a8f89d193b6eb1191dbdb71557f60ff7b479f86690bab6909266c9413819ec8",
+        "OCTA(ILM_OPL)": "482c4c8d13b9175bd4a8f0b6951b26984ee2fa8df6e1daf96cdf720b68811661",
+        "OCTA(OPL_BM)": "de5bbc2c092112e12a987f226489122c88b788d7ae61fd903fbdb89f74c08968",
+        "GT_FAZ": "4a30a0545791a0f4b053d2e4b6f2f108180e02ceecfa278982a688c878f50a2c"
+      }
+    },
+    {
+      "case_id": "10423",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 366,
+        "ILM_OPL": 367,
+        "OPL_BM": 368
+      },
+      "parquet_row_idx": {
+        "FULL": 1266,
+        "ILM_OPL": 1267,
+        "OPL_BM": 1268
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3540,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "bff47d0bf7feccdace9935e367e4348af56f3ddd43fd645284d8edf0d2cbde46",
+        "OCTA(ILM_OPL)": "282512f0f5401d0816c6b21a2ecd7da4a9abc720716e965df60ba97ca2ffad56",
+        "OCTA(OPL_BM)": "29b9bbdcd6821891eaf7c803065a06a0ff81849667b81198ffaeac6a377cb868",
+        "GT_FAZ": "35d39067214f4a1c8519a90aaa9a045869f5dbc339b175c9e19751b2efad8d2f"
+      }
+    },
+    {
+      "case_id": "10424",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 369,
+        "ILM_OPL": 370,
+        "OPL_BM": 371
+      },
+      "parquet_row_idx": {
+        "FULL": 1269,
+        "ILM_OPL": 1270,
+        "OPL_BM": 1271
+      },
+      "ilm_opl_ref_ncc": 1.000002,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 5972,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "9c230cd52492d9d17a5eaaec7673f53e082ec7d4dfa4b6174ee22d5a5ecb3afb",
+        "OCTA(ILM_OPL)": "c2ce1bd79b2c113bbee8fece345d4485cad1caf96c2fd8fcfe4f6bd326d94697",
+        "OCTA(OPL_BM)": "7e0a72c026f7afad007ee0665ac22aff6e98e9d45c7ea7d16b4830c7cc11b3d1",
+        "GT_FAZ": "097facdc403de949efa072def7666b4891aa95a4dc4710318138881b596d7b66"
+      }
+    },
+    {
+      "case_id": "10425",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 372,
+        "ILM_OPL": 373,
+        "OPL_BM": 374
+      },
+      "parquet_row_idx": {
+        "FULL": 1272,
+        "ILM_OPL": 1273,
+        "OPL_BM": 1274
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3117,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "14d7d92cb03159ac58f17d9f57df19da65b8ff732c734e042d8ccaac0c4d81f7",
+        "OCTA(ILM_OPL)": "1e0bdee9d64016127c1bbb9c92636c3146755a9c51b3bf6f5e242d386f4ec626",
+        "OCTA(OPL_BM)": "f184459def49f916d9ccf2b92dcae34c8bce605fd044ddb4d839dfc5bbaf718e",
+        "GT_FAZ": "787dc49123f3edb7e75ed8b01913c38f11bf4afafb150ffd5f2bf3f765753a04"
+      }
+    },
+    {
+      "case_id": "10426",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 375,
+        "ILM_OPL": 376,
+        "OPL_BM": 377
+      },
+      "parquet_row_idx": {
+        "FULL": 1275,
+        "ILM_OPL": 1276,
+        "OPL_BM": 1277
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 1475,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "a8e23d0ebfb0f40ed34e1a3bafd109a6777b778e1dba2a147e26c3213dca23db",
+        "OCTA(ILM_OPL)": "773dfe01a0f77c69dbaab479febbacfda9902668feef0d553e7e3940bff7d428",
+        "OCTA(OPL_BM)": "de7a276bc9c3cc041a4a626cb7c9ce247def4c395207274aff060c111153a960",
+        "GT_FAZ": "f4b43d223fcd81672f36f6cd3cdc94748f55907b6f41f6a344932cb141e1e04d"
+      }
+    },
+    {
+      "case_id": "10427",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 378,
+        "ILM_OPL": 379,
+        "OPL_BM": 380
+      },
+      "parquet_row_idx": {
+        "FULL": 1278,
+        "ILM_OPL": 1279,
+        "OPL_BM": 1280
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4463,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "720b59309c67a579e04831d113b1c335de7c00bba29756f2def9eb1e75fe67da",
+        "OCTA(ILM_OPL)": "e2d10135aa38feb0b8577fa551addc9009c9f86d59d563352ae4c1f849f460b7",
+        "OCTA(OPL_BM)": "1c302f5c37d9c941588649e7cea128603b1200c6a8d1d3e539c583dbe1af474c",
+        "GT_FAZ": "d93eca9e0111ac30484dc8f5a7460b48eebfb452c017296972430cbedc172352"
+      }
+    },
+    {
+      "case_id": "10428",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 381,
+        "ILM_OPL": 382,
+        "OPL_BM": 383
+      },
+      "parquet_row_idx": {
+        "FULL": 1281,
+        "ILM_OPL": 1282,
+        "OPL_BM": 1283
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2440,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "737083b273c382775f5a330a724cd132832c0823175d5f688f1d49779d2642a5",
+        "OCTA(ILM_OPL)": "b781bc228a0d3386867898c4bdb97db092917220685446f853d73b3c34711503",
+        "OCTA(OPL_BM)": "a4b280aa0d71f4ef268b76b92e9419df9ccc38961ca628337e6f42cba6bb1130",
+        "GT_FAZ": "546aa5ee37bab83af46dd10690fbc4013219272cdadbcd9fe41abde219e40328"
+      }
+    },
+    {
+      "case_id": "10429",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 384,
+        "ILM_OPL": 385,
+        "OPL_BM": 386
+      },
+      "parquet_row_idx": {
+        "FULL": 1284,
+        "ILM_OPL": 1285,
+        "OPL_BM": 1286
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2023,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "ff6efba7d716c59f54685dd2f89415f66cdce7378e477639a68c086a88a5a817",
+        "OCTA(ILM_OPL)": "d27579c3a8bb88da33a80a862db95a68b1b28c0c0c4f7bd2a84101d96b536435",
+        "OCTA(OPL_BM)": "6a3e43e73841740edfb9ca98f8be75dff27789d24e644e7b06abf7def50496da",
+        "GT_FAZ": "d36a1ac9f8441e1f60f9f991420585cf8446e39c334e60fda6ccd9b9d529c909"
+      }
+    },
+    {
+      "case_id": "10430",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 387,
+        "ILM_OPL": 388,
+        "OPL_BM": 389
+      },
+      "parquet_row_idx": {
+        "FULL": 1287,
+        "ILM_OPL": 1288,
+        "OPL_BM": 1289
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2757,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "28a3d1736d0a85c458ef67cf37fa14673e11ca59f2f94d68177d594760e33b61",
+        "OCTA(ILM_OPL)": "c84956b311cfe72b8f792a6b8d39a5c0438718dfd831c7aaf28fbd7e4fe7595b",
+        "OCTA(OPL_BM)": "f380b773426b22749d94c564c0a908b76bb3c18ab2882747e7445bb0f321efa0",
+        "GT_FAZ": "58c7965ec007ead06964e98f0dcbc9681e44de122443078fff1c80b5cfeb3f15"
+      }
+    },
+    {
+      "case_id": "10431",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 390,
+        "ILM_OPL": 391,
+        "OPL_BM": 392
+      },
+      "parquet_row_idx": {
+        "FULL": 1290,
+        "ILM_OPL": 1291,
+        "OPL_BM": 1292
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3715,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "6391daf7a17e9b004145caf1708af0bd0623349d390fd5c82be42be3c7a2d944",
+        "OCTA(ILM_OPL)": "1cff9cd2e70aebce7cb8c2147272ba69f8b7522593b0e24dfd9d7796b3047540",
+        "OCTA(OPL_BM)": "5c52301fbc167be5c8f01ec1c23a2b106200c041d1e6cff5b99d6ce2a2bcef36",
+        "GT_FAZ": "fb28639dd6e152181a7d8e836d7a26b76d2dd93be26191c6aa1b7f86035d777c"
+      }
+    },
+    {
+      "case_id": "10432",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 393,
+        "ILM_OPL": 394,
+        "OPL_BM": 395
+      },
+      "parquet_row_idx": {
+        "FULL": 1293,
+        "ILM_OPL": 1294,
+        "OPL_BM": 1295
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3670,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "ef178b18cae44b5bdebb9aa5cc00ac4190d26e811d4bc33163c99eb812a06d30",
+        "OCTA(ILM_OPL)": "c3621c1065dde42dc0c50501797987967bd8c078ff308fd7ce8340651e8791bb",
+        "OCTA(OPL_BM)": "2daaa723a7a93d5927659cd0af9a9c086da23187a93be3ed37e9aa93b753fd3a",
+        "GT_FAZ": "c0cbf7b18a6e5bc452302608d278367ae2820918da15358f9522d7b1ebc32211"
+      }
+    },
+    {
+      "case_id": "10433",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 412,
+        "ILM_OPL": 413,
+        "OPL_BM": 414
+      },
+      "parquet_row_idx": {
+        "FULL": 1312,
+        "ILM_OPL": 1313,
+        "OPL_BM": 1314
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4957,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "e0854a6f36d41c0c5028a0ddc67082319c599c6432a359628f3dd0e46a5e05ad",
+        "OCTA(ILM_OPL)": "c42d8fd94bac6026c9407bbec6776694d3beea0ec4c78a4bd2eaf582a126807b",
+        "OCTA(OPL_BM)": "c155f4b4d4eb025a9cd4344e9a970ab333bc719cbfd9fc57ac9bfa09d4c4b773",
+        "GT_FAZ": "9042d5ffad1099996c72269fe72e60dd87772ad25b4974fd62a8d6381149b481"
+      }
+    },
+    {
+      "case_id": "10434",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 415,
+        "ILM_OPL": 416,
+        "OPL_BM": 417
+      },
+      "parquet_row_idx": {
+        "FULL": 1315,
+        "ILM_OPL": 1316,
+        "OPL_BM": 1317
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 1125,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "102ef3d8898a1d249bbd42bdfd440ebab368e63060dcb3e11d16ac3f1497882e",
+        "OCTA(ILM_OPL)": "3622ad91ff1e7cf56c2ac97f6045137b84a3bbae279a6a2a3facad7dd90d65e4",
+        "OCTA(OPL_BM)": "0c09bf5ab7a0086ebd79a5a6ae02076d77ea031de084ea38e4c8bc579d6eac7d",
+        "GT_FAZ": "2a41baf67a38521a79daf74e53ebba4dbeebd77f0a4719dae7f40d3977b3a2f9"
+      }
+    },
+    {
+      "case_id": "10435",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 418,
+        "ILM_OPL": 419,
+        "OPL_BM": 420
+      },
+      "parquet_row_idx": {
+        "FULL": 1318,
+        "ILM_OPL": 1319,
+        "OPL_BM": 1320
+      },
+      "ilm_opl_ref_ncc": 1.000005,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 1458,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "e9c7061fcd5fa2a8ffea3dc5cbda81282c6d5334df5d638570b57ecb2c77ddfa",
+        "OCTA(ILM_OPL)": "dcbb7dacf2ee1a3c6d4e1fffeea4eb5a758374f0323114ba315aa3a93aa038b9",
+        "OCTA(OPL_BM)": "8b2de5f75c9b5eec8310ced3ef18a8a4e57963a7df2648ec5e199ac4018463c9",
+        "GT_FAZ": "4236445a85b07a291db8cdc2675aa6aebd2b8d5d7c7b9f9b7bec7c357ae64b11"
+      }
+    },
+    {
+      "case_id": "10436",
+      "split": "train",
+      "eye": "OS",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 421,
+        "ILM_OPL": 422,
+        "OPL_BM": 423
+      },
+      "parquet_row_idx": {
+        "FULL": 1321,
+        "ILM_OPL": 1322,
+        "OPL_BM": 1323
+      },
+      "ilm_opl_ref_ncc": 1.000002,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 6772,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "a84aa3442e93f1db9efc39cb2a85cd7413a73f1d730edbd71c48d21b3e085965",
+        "OCTA(ILM_OPL)": "55baa1a48b124d7c76ab6a650d812b585478ac19ae34058a839fcef54d556396",
+        "OCTA(OPL_BM)": "8d2e8e59dbdc8cc11f786bc4f3ce90ea2e4ba139b69c3039e49ffd9a4309a4bc",
+        "GT_FAZ": "f6fa04c9308299906f79deb8db1a4fc4dcaba9e1bb400c84da4cd1448e1fb264"
+      }
+    },
+    {
+      "case_id": "10437",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 424,
+        "ILM_OPL": 425,
+        "OPL_BM": 426
+      },
+      "parquet_row_idx": {
+        "FULL": 1324,
+        "ILM_OPL": 1325,
+        "OPL_BM": 1326
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2414,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "7770f99f02ae1cd06b96b28d4dbeff02eaf9560f1d2afd70bffa482db19886f7",
+        "OCTA(ILM_OPL)": "bb8bb6f89a8b1c27f0fc0747d59384c6202e93ced90ba0468279b71f5f2dfd9a",
+        "OCTA(OPL_BM)": "08d7233159596b0f7b714e4aa95fc3842db6fbfe73a6a042b5d156f64e369609",
+        "GT_FAZ": "9e9bde7ad98ba3c0c5f7622d2c347c8be08abbc512bd26102d60d4939d21c9cb"
+      }
+    },
+    {
+      "case_id": "10438",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 427,
+        "ILM_OPL": 396,
+        "OPL_BM": 397
+      },
+      "parquet_row_idx": {
+        "FULL": 1327,
+        "ILM_OPL": 1296,
+        "OPL_BM": 1297
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2496,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "64fbd00f91a3034c15efbf41e367d5a685f021e17fca66c06547c0c23d348901",
+        "OCTA(ILM_OPL)": "d92feca7f33516663344e5b1a38c8a6688981266a2a2b6a96819e0711edce763",
+        "OCTA(OPL_BM)": "61ac1ef0428d8396f3b743e65326798cb01710cb2365a2a0bc23cb4daad6e158",
+        "GT_FAZ": "67a6e66a0d622a3b81a3bbcec60a1c67089960a9ca24fe4fe14f48a7e0f0922c"
+      }
+    },
+    {
+      "case_id": "10439",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "CNV",
+      "parquet_diagnosis_group": [
+        "nAMD"
+      ],
+      "row_idx_304": {
+        "FULL": 398,
+        "ILM_OPL": 399,
+        "OPL_BM": 400
+      },
+      "parquet_row_idx": {
+        "FULL": 1298,
+        "ILM_OPL": 1299,
+        "OPL_BM": 1300
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2025,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "5497a90c7da546ca7911d2f31b94234f9cb6f90e4113be204bd14c6b62c9edbc",
+        "OCTA(ILM_OPL)": "d351a4859617ebe06cdc19ed112eea121ab6d59f8f8bb2c55edd8954f4236414",
+        "OCTA(OPL_BM)": "65bbad59f52274eea7d17170552141e2d8a8e900a87f2068a0087e37b0a7d7ea",
+        "GT_FAZ": "022b22e44d264f02eb01085eac2d61dd1af91dca7edb367b075fe8c8a3a1502b"
+      }
+    },
+    {
+      "case_id": "10440",
+      "split": "train",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 401,
+        "ILM_OPL": 402,
+        "OPL_BM": 403
+      },
+      "parquet_row_idx": {
+        "FULL": 1301,
+        "ILM_OPL": 1302,
+        "OPL_BM": 1303
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3760,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "a11474067595f78411372cb46f1defd13b57a3502ba153c19a76b4322ff8f1b5",
+        "OCTA(ILM_OPL)": "464b4eea751f776fd6d2bd4d8bae802bb4f177dfb0ed932c8c2a7e3e398a2bc3",
+        "OCTA(OPL_BM)": "67e7281f41f89a8e8899ef49c7bc7c43ad55f8e30646e16406d4567c01d0a939",
+        "GT_FAZ": "a33153dcd826c1441f466d12f958476fde5773cd1cbe8a7970976d847fa7a1ec"
+      }
+    },
+    {
+      "case_id": "10441",
+      "split": "val",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 404,
+        "ILM_OPL": 405,
+        "OPL_BM": 406
+      },
+      "parquet_row_idx": {
+        "FULL": 1304,
+        "ILM_OPL": 1305,
+        "OPL_BM": 1306
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2334,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "814518b5c41dcef6025db493d011876d34e5aecd1460604e2e0749a38a10e1e6",
+        "OCTA(ILM_OPL)": "2ffc9437e864c43c60a038fb270685de3e959ec3ae0079d057a751bb28636262",
+        "OCTA(OPL_BM)": "8c0796f9b1e510a8ce6184112258a8fb701bad84bd9a8b7453e75815bae2ae1e",
+        "GT_FAZ": "5087f3fb80bfeaaa31de45cd10f22965306bdee7727bf89ce5b32e011fbabfed"
+      }
+    },
+    {
+      "case_id": "10442",
+      "split": "val",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 407,
+        "ILM_OPL": 408,
+        "OPL_BM": 409
+      },
+      "parquet_row_idx": {
+        "FULL": 1307,
+        "ILM_OPL": 1308,
+        "OPL_BM": 1309
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 1975,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "bee2c691ca6bbf9781bea726ad1bf46ca75e68f7f5862b96561eb2a5e9482a87",
+        "OCTA(ILM_OPL)": "96e300b665c000a77c39f42ac487c2ac808e6b1f6ab748a7a33da97d02e682a6",
+        "OCTA(OPL_BM)": "64d34422e0f2c5b10213896d053f35d2c1ab75b03a93697379d657277e45c4dc",
+        "GT_FAZ": "d9d73541e0b3435606b18fae49a81b8061e41cbf254482d9da09eb589b88b189"
+      }
+    },
+    {
+      "case_id": "10443",
+      "split": "val",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 410,
+        "ILM_OPL": 411,
+        "OPL_BM": 428
+      },
+      "parquet_row_idx": {
+        "FULL": 1310,
+        "ILM_OPL": 1311,
+        "OPL_BM": 1328
+      },
+      "ilm_opl_ref_ncc": 0.999998,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4494,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "42bcb81b666615d634d25f03dd1115a47616dd0b5de8525a0ce2a39b85332971",
+        "OCTA(ILM_OPL)": "149567769be92d67b4c25aa5e232c110f99fe0422467e83b154690ff3065f843",
+        "OCTA(OPL_BM)": "eda92965f5bb9f6b4b93f3720fe771b47a732a553b141413f79a7e8fb4e94582",
+        "GT_FAZ": "73ab0a74ba633b1dbf8b81bba5cd3f0c7c0798b44ffe461fc884bc08af74cfbd"
+      }
+    },
+    {
+      "case_id": "10444",
+      "split": "val",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 429,
+        "ILM_OPL": 430,
+        "OPL_BM": 431
+      },
+      "parquet_row_idx": {
+        "FULL": 1329,
+        "ILM_OPL": 1330,
+        "OPL_BM": 1331
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 1949,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "113dd00d6973841101c192371c1fac20141d676b427dfec282546eac8b3d9776",
+        "OCTA(ILM_OPL)": "d76aafcfd3dd472503a19c45ba7f5f8eb0a9c17f440a96426d2804e93c64ae7e",
+        "OCTA(OPL_BM)": "5baa1d0964032c4d40a1a7c7bfe7f8dd4dbc3a144caace03f3d017108a162123",
+        "GT_FAZ": "6204e0220f2b7297391f34ba8e970c6ca942d695a80fae41e4e92601fce715fc"
+      }
+    },
+    {
+      "case_id": "10445",
+      "split": "val",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 432,
+        "ILM_OPL": 433,
+        "OPL_BM": 434
+      },
+      "parquet_row_idx": {
+        "FULL": 1332,
+        "ILM_OPL": 1333,
+        "OPL_BM": 1334
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4541,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "9d133d8ed8c563bb661b5ed885a4a388f2c0661f95de103357cb7490f72fbab8",
+        "OCTA(ILM_OPL)": "aa276cdc47b8d5ae45b54bee4339cd0fed479930237eda2fe76f5882e221ea47",
+        "OCTA(OPL_BM)": "97f38b3ec839ccd8493fde73a335d9ac52f13e9d05607cfcb5f6ebdbf8182953",
+        "GT_FAZ": "93a918cf177849a8772773c16600f199666a077f8eb84d4b4b45f5eb51844596"
+      }
+    },
+    {
+      "case_id": "10446",
+      "split": "val",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 435,
+        "ILM_OPL": 436,
+        "OPL_BM": 437
+      },
+      "parquet_row_idx": {
+        "FULL": 1335,
+        "ILM_OPL": 1336,
+        "OPL_BM": 1337
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2748,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "59a5cb11555fe160a2331013fb5a356391dd0d747b9eea3dc9109d70a4c25195",
+        "OCTA(ILM_OPL)": "2e9b9d1c3bae73aa980eb886269a7466d81e6cc7c7ad78412395099ead55b1c0",
+        "OCTA(OPL_BM)": "9866ab1aeb2d225604881e1b33a964ecea2d38f03604a4861a430b48ed5b797b",
+        "GT_FAZ": "996676c9f8903b804e610dab76b8631ed218775f667edc31d345598414d01b20"
+      }
+    },
+    {
+      "case_id": "10447",
+      "split": "val",
+      "eye": "OD",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 438,
+        "ILM_OPL": 439,
+        "OPL_BM": 440
+      },
+      "parquet_row_idx": {
+        "FULL": 1338,
+        "ILM_OPL": 1339,
+        "OPL_BM": 1340
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 6875,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "1a708e13cbb63580bc118b942bc96a4d2eae5bd4958e6ce73c7def7ae82b47cc",
+        "OCTA(ILM_OPL)": "691c18dfe9c38ac9b5a028820bc5ff2cceb51ce665d17ec21309931137fb9c6a",
+        "OCTA(OPL_BM)": "8eaddda71e8beedb2bd439d8542c3fa06bfa4f518f52725763c1c87b4e13675a",
+        "GT_FAZ": "82815308b762e1219dcb1208c18c55bb23868db1746a5492fd27feb9ba2a3c4e"
+      }
+    },
+    {
+      "case_id": "10448",
+      "split": "val",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 441,
+        "ILM_OPL": 442,
+        "OPL_BM": 443
+      },
+      "parquet_row_idx": {
+        "FULL": 1341,
+        "ILM_OPL": 1342,
+        "OPL_BM": 1343
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4737,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "a27f1e55ecac5832c12b7f068afa678bb22b77ff0cc68e20d5120172b3980084",
+        "OCTA(ILM_OPL)": "40c99f2f52e3582dac48e8cf2c7af6e5937fbf4002706c86b1b791c5afd94c02",
+        "OCTA(OPL_BM)": "15420516d917d31a0dffaa2773f190e62a52010d064caa602c025a311ddc0454",
+        "GT_FAZ": "dba98dd040c86bb1d8c88ab68164c7e63abb04306402701e743822b8e973c79b"
+      }
+    },
+    {
+      "case_id": "10449",
+      "split": "val",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 444,
+        "ILM_OPL": 445,
+        "OPL_BM": 446
+      },
+      "parquet_row_idx": {
+        "FULL": 1344,
+        "ILM_OPL": 1345,
+        "OPL_BM": 1346
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 5291,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "069f7308485fb5695559f8497aac08c39b26f4c0b08a92dabb7169c497431235",
+        "OCTA(ILM_OPL)": "9aa8fccda8682b24634e57d7d40bcbd062eb7e60a3a4a352a7dba662e1151358",
+        "OCTA(OPL_BM)": "0eb6549d37ea56788bc8ce09d605c62260a172c3bfefbb47faa318019210f528",
+        "GT_FAZ": "b7fbbce85667e13c99778412e1541a003003b5cbf1c4a3916bd8f73f4e6ccf82"
+      }
+    },
+    {
+      "case_id": "10450",
+      "split": "val",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 447,
+        "ILM_OPL": 448,
+        "OPL_BM": 449
+      },
+      "parquet_row_idx": {
+        "FULL": 1347,
+        "ILM_OPL": 1348,
+        "OPL_BM": 1349
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4982,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "d06368fd9e71449a3ed3aa29f7dea0189c9d487613d6949c10999d71e7ec306f",
+        "OCTA(ILM_OPL)": "d414a210550c2822785ddc7cfca19de11749835705fe24d0cbb3eded176d741f",
+        "OCTA(OPL_BM)": "fc0c47a1d7c6a0cc66e3c8fffa844b5cda601f21e5c56adfb7fb3bfe278651e9",
+        "GT_FAZ": "f79d56692dc71af19f878d1f0eec778ce4b17687ce9e17f78a7cdb5000baa771"
+      }
+    },
+    {
+      "case_id": "10451",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 450,
+        "ILM_OPL": 451,
+        "OPL_BM": 452
+      },
+      "parquet_row_idx": {
+        "FULL": 1350,
+        "ILM_OPL": 1351,
+        "OPL_BM": 1352
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3010,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "d892e9b6f590dd97c6df60b3e5a46c729dabb6a096f84e4827e0f2dd65a00a4a",
+        "OCTA(ILM_OPL)": "e9fe52fe4655e65c30007abc69dcf33f7cdfdae213247a5bfe8057a98ae8bd4a",
+        "OCTA(OPL_BM)": "2dceacb20681c4ff4a739b38398718566dab1346b59fd11b0a058c7ed6cbaf78",
+        "GT_FAZ": "8ccb1a8f1f0356b75f05190592ca67b0cbe61451065a48f9839631e0ef5f53a9"
+      }
+    },
+    {
+      "case_id": "10452",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 453,
+        "ILM_OPL": 454,
+        "OPL_BM": 455
+      },
+      "parquet_row_idx": {
+        "FULL": 1353,
+        "ILM_OPL": 1354,
+        "OPL_BM": 1355
+      },
+      "ilm_opl_ref_ncc": 0.999997,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3963,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "79168305800be6a107ce59395c83c7622fbf4cca6f9f49e26ea04ea7ffe57701",
+        "OCTA(ILM_OPL)": "51d2aa93cc596114c873825ec3726938c530d6c2884ad19afd0a4e0d89437865",
+        "OCTA(OPL_BM)": "fba65004620c27d2dc5403a06b60b6cd3a94344193691f57fb19c9677fda62f1",
+        "GT_FAZ": "e50e56080db3d2fb1953fc88b3f2b7db3ba4cc9327685148639a8fdaa44eba52"
+      }
+    },
+    {
+      "case_id": "10453",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 456,
+        "ILM_OPL": 457,
+        "OPL_BM": 458
+      },
+      "parquet_row_idx": {
+        "FULL": 1356,
+        "ILM_OPL": 1357,
+        "OPL_BM": 1358
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2161,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "96f169d63798e4179a6950d53e7a132d737b7dcd0602a894afb63a027f257b9f",
+        "OCTA(ILM_OPL)": "8c11274716199d290149d0458732b1ed378bab35eb2602f22147107ca46a95c8",
+        "OCTA(OPL_BM)": "765c0dee602b58fbbb9af1e3caafebe7e5eb35aca9ef842469f0c690133c45d1",
+        "GT_FAZ": "b4af97c3fd427b50e75831c2199bdd1d5f85ff28c604083e538d1e986e140f7b"
+      }
+    },
+    {
+      "case_id": "10454",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 459,
+        "ILM_OPL": 460,
+        "OPL_BM": 461
+      },
+      "parquet_row_idx": {
+        "FULL": 1359,
+        "ILM_OPL": 1360,
+        "OPL_BM": 1361
+      },
+      "ilm_opl_ref_ncc": 1.000002,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3915,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "53ff21f90e21edc83eb26bbbcdd8c1423e4c9f9f1f2a54ec2d7798838a4a09e2",
+        "OCTA(ILM_OPL)": "a49f2d1905f16cd2a73a5668ee85306df349d53b50305e8a9b07029f96b9a6e9",
+        "OCTA(OPL_BM)": "a806cb37820fa70e9b2998503bf5c7fd002d46549ec49e9b5e5adac9d2599950",
+        "GT_FAZ": "dfe1800f863342905964e4dd66f854d14a0165939ceaabba1edaf8927e6246aa"
+      }
+    },
+    {
+      "case_id": "10455",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 462,
+        "ILM_OPL": 463,
+        "OPL_BM": 464
+      },
+      "parquet_row_idx": {
+        "FULL": 1362,
+        "ILM_OPL": 1363,
+        "OPL_BM": 1364
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3098,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "44967c1c487d35098063906ecf3d751523660ea4dce1f2b77c180ac51963f6bd",
+        "OCTA(ILM_OPL)": "b4e31ba31e4c28f0e4ac8c88780e35f39945e03008bcd2d5717f0383f9fed97d",
+        "OCTA(OPL_BM)": "db4daefea1834147cb5741044a635c5314d48bc50aa9e7b0a891c9d16ea9864a",
+        "GT_FAZ": "0c0e9f156bd7b518881542ab70143c6fae1396277ab6d4810fbf0e45223ab20f"
+      }
+    },
+    {
+      "case_id": "10456",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "AMD",
+      "parquet_diagnosis_group": [
+        "AMD"
+      ],
+      "row_idx_304": {
+        "FULL": 465,
+        "ILM_OPL": 466,
+        "OPL_BM": 467
+      },
+      "parquet_row_idx": {
+        "FULL": 1365,
+        "ILM_OPL": 1366,
+        "OPL_BM": 1367
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2539,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "55edc9575fa905d717cb5c7de8504d93a6ab9231f81b28fb984b98e417f75674",
+        "OCTA(ILM_OPL)": "aea5681743a0026c78d84cf064cd53b56fc7f8ef6f24d8f2ecb742c65c4bb702",
+        "OCTA(OPL_BM)": "718500c68af8a1b92cff922c922dcf9942eaccb8d573e3a910482549f76e46b1",
+        "GT_FAZ": "f1d837ded9cb2a2eb5666dd9433b08383996d2cec5ade66536c26835df555a09"
+      }
+    },
+    {
+      "case_id": "10457",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 468,
+        "ILM_OPL": 469,
+        "OPL_BM": 470
+      },
+      "parquet_row_idx": {
+        "FULL": 1368,
+        "ILM_OPL": 1369,
+        "OPL_BM": 1370
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 5071,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "0724dc419b9b6d15e0bd6a95c842c4a6e1f1aa1897335406c469f0e06c4242e8",
+        "OCTA(ILM_OPL)": "d57ebda054298dc10a25b27c4fd3b8754f921a2208c4d35b5a33e2584ebe70a5",
+        "OCTA(OPL_BM)": "003f2931f5fe3967ebfc042ec04b47fcc9345254403c818a9591f3eca1e55976",
+        "GT_FAZ": "71925d0ec8ac4bfa92c484e36cfbb6b383d57163f14866998d1985b3418cd4fe"
+      }
+    },
+    {
+      "case_id": "10458",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "AMD",
+      "parquet_diagnosis_group": [
+        "AMD"
+      ],
+      "row_idx_304": {
+        "FULL": 471,
+        "ILM_OPL": 472,
+        "OPL_BM": 473
+      },
+      "parquet_row_idx": {
+        "FULL": 1371,
+        "ILM_OPL": 1372,
+        "OPL_BM": 1373
+      },
+      "ilm_opl_ref_ncc": 0.987711,
+      "ilm_opl_ref_exact_md5": false,
+      "faz_fg_pixels": 3947,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "429d6cbc860365787c998512ef11f7e0053fb2cd42ac9b61adbc931c626de817",
+        "OCTA(ILM_OPL)": "36e4fad2cfe97f5247a6c5ceed124118b5dca9663681087d10bc8b665cbb61a2",
+        "OCTA(OPL_BM)": "18de916f3391786424c67358e7a373278cb4dd15c900bd63bc4dc32e0011ca6a",
+        "GT_FAZ": "7dd9f765baa10151d0d9c263eb0e0bb7f6eade69ea10ead4c608079fdc97095d"
+      }
+    },
+    {
+      "case_id": "10459",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 474,
+        "ILM_OPL": 475,
+        "OPL_BM": 476
+      },
+      "parquet_row_idx": {
+        "FULL": 1374,
+        "ILM_OPL": 1375,
+        "OPL_BM": 1376
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3144,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "f372bdb1e117c90e683fb8de06f639d09718a5cd973e9cf30ab63f2ce408e488",
+        "OCTA(ILM_OPL)": "9e155593a3538707a29d482ff2058e613f1f62bdea6d9aee9c557ce5e34b60f4",
+        "OCTA(OPL_BM)": "25e1345241bbafc94970daa8c7848a22c8873c024e5188714e068bfcdfca9e78",
+        "GT_FAZ": "a65ce09b925eb8f44280e795f86a88776d03accb1d32636bdbbf3c7744defaab"
+      }
+    },
+    {
+      "case_id": "10460",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 477,
+        "ILM_OPL": 478,
+        "OPL_BM": 479
+      },
+      "parquet_row_idx": {
+        "FULL": 1377,
+        "ILM_OPL": 1378,
+        "OPL_BM": 1379
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3275,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "65d01c9567f23c608dc200506cecab9dfbc5782b7872c8a3c6fa84685c7d070b",
+        "OCTA(ILM_OPL)": "86e692e3cda83819460429035d8c373d20306b0c0a90e139ffdb570ce9660156",
+        "OCTA(OPL_BM)": "9c0c749bc501e369901f76bf142ab090e9d6e2dd2933e6579f67a4a6be52fc91",
+        "GT_FAZ": "497483181c7d39ad549657a08aea2094c1cc9c7e51c06ab1bfd7e4dab3a1f479"
+      }
+    },
+    {
+      "case_id": "10461",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 480,
+        "ILM_OPL": 481,
+        "OPL_BM": 482
+      },
+      "parquet_row_idx": {
+        "FULL": 1380,
+        "ILM_OPL": 1381,
+        "OPL_BM": 1382
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2856,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "5def9dd1b5ed0628f587c6bdc54f68847fb59e1f5d0c6898250ea7ffd18f2a62",
+        "OCTA(ILM_OPL)": "a13a39cd1ad457ffd858127a82e2fe8f0abd81ea9d650ddc9d0cf23f118b6140",
+        "OCTA(OPL_BM)": "e16a32cc4a99932a95d1bea46aea65736e6dd5e6a49409006b7f95b17ce85264",
+        "GT_FAZ": "c16ff6afa8e7b2b25cd02be84f5cf3fd0ec5285c4352fb067f70849bd402192e"
+      }
+    },
+    {
+      "case_id": "10462",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 483,
+        "ILM_OPL": 484,
+        "OPL_BM": 485
+      },
+      "parquet_row_idx": {
+        "FULL": 1383,
+        "ILM_OPL": 1384,
+        "OPL_BM": 1385
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2823,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "f35cd020648a04a23c371f0e239682ff79dd2cea8bf300e363f584d90894a48c",
+        "OCTA(ILM_OPL)": "fa697e9444a522a8936ca2d32876646b5e88693891cdfe4db5e7f769a3e9e624",
+        "OCTA(OPL_BM)": "35d3ac2985e341496deac159991fff8e3cd68f2aaddae532927f4eba23dbd38e",
+        "GT_FAZ": "8f9fac1467f37cadda9274833722188b35d91e9a8db60ad00c26c6e1f2193135"
+      }
+    },
+    {
+      "case_id": "10463",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 486,
+        "ILM_OPL": 487,
+        "OPL_BM": 488
+      },
+      "parquet_row_idx": {
+        "FULL": 1386,
+        "ILM_OPL": 1387,
+        "OPL_BM": 1388
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 6099,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "766c3f4bfa0f22244a6dd8112af64e877c6492c08bef51c753fd7ca90bc7fd2d",
+        "OCTA(ILM_OPL)": "2493f3b261be9b10e979b0dc1a7b09e2369d96034460cbf806e8049778c9885f",
+        "OCTA(OPL_BM)": "33a8091262a3a13ba876da18e0f8824deeba53ca0bc5ea4876cf64196a81de08",
+        "GT_FAZ": "868dffdd5edb037aae961de54f19a92b8d2051a66cafebbf3f395597c2aca426"
+      }
+    },
+    {
+      "case_id": "10464",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 489,
+        "ILM_OPL": 490,
+        "OPL_BM": 491
+      },
+      "parquet_row_idx": {
+        "FULL": 1389,
+        "ILM_OPL": 1390,
+        "OPL_BM": 1391
+      },
+      "ilm_opl_ref_ncc": 0.999994,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 5702,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "b40098e7b7aa5a26ebdd1fb480272825f36fe9f6bfd48c0b0b07ee4a3a8c5cde",
+        "OCTA(ILM_OPL)": "fedc51b14493d0b8a7f28a26daf4882dfeff3954e8abb0750438b0d092c530ff",
+        "OCTA(OPL_BM)": "8109350f5b506c916afb62efa0af8f4d8911711c3914e564a4fcc65ea271e125",
+        "GT_FAZ": "681ac646137bcf9b730f79e272392200a3b1e9eda2b8df84cc43e436878c1fb5"
+      }
+    },
+    {
+      "case_id": "10465",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 492,
+        "ILM_OPL": 493,
+        "OPL_BM": 494
+      },
+      "parquet_row_idx": {
+        "FULL": 1392,
+        "ILM_OPL": 1393,
+        "OPL_BM": 1394
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3247,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "bfe5ef4e81b9f6ba64ec80e5c9c6dea96fdd1d0f734e52da923b959ba32e1343",
+        "OCTA(ILM_OPL)": "2641e89b12f80eaffcca1c4a9c15f121cc7d2c687ac41c5d04fdf776fafca2a1",
+        "OCTA(OPL_BM)": "cb37c86428ace136a46ad37ab03d98e1f3756b185266c803333e8568ce8c1582",
+        "GT_FAZ": "ab8bac3dd2a01e36499298548d7546d1d3a22ab0fe0e55d1a4267cd3b320f8d7"
+      }
+    },
+    {
+      "case_id": "10466",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 495,
+        "ILM_OPL": 496,
+        "OPL_BM": 497
+      },
+      "parquet_row_idx": {
+        "FULL": 1395,
+        "ILM_OPL": 1396,
+        "OPL_BM": 1397
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 1436,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "caace5c16fd98c69a225aa4b4d508af15ef69372501c2e005779c15d6e054fc3",
+        "OCTA(ILM_OPL)": "1978925fb1e17e7145ba6d49a369348cda610be7f58e099293b4ff12cfaf4f89",
+        "OCTA(OPL_BM)": "9f2d712b29605c3c42c7571c0c464902b6c6699cb3669e52e43e636ac963a44a",
+        "GT_FAZ": "e816117230c9d3e06da06eff7b4950bbaa3ffce7684d987058dc765fc16a835c"
+      }
+    },
+    {
+      "case_id": "10467",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 498,
+        "ILM_OPL": 499,
+        "OPL_BM": 500
+      },
+      "parquet_row_idx": {
+        "FULL": 1398,
+        "ILM_OPL": 1399,
+        "OPL_BM": 1400
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3177,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "9f36d01aab4dd8485a653c7c290d294909b33497ec60b8766b7a3ab9ec554313",
+        "OCTA(ILM_OPL)": "5f4386aedd3afd50fc69261cd3e539d8e8fa3313f5ef9a687d53f6015acfbeb7",
+        "OCTA(OPL_BM)": "16186cd905cd9965ad4d5c4a369800c0fffa69270aecb4b72ea566cc7f8242c0",
+        "GT_FAZ": "04eb87def6e1f5862fea56989a9d086a40f7a4599b75439971d944999eaaa541"
+      }
+    },
+    {
+      "case_id": "10468",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 501,
+        "ILM_OPL": 502,
+        "OPL_BM": 503
+      },
+      "parquet_row_idx": {
+        "FULL": 1401,
+        "ILM_OPL": 1402,
+        "OPL_BM": 1403
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2257,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "ac8df7a4ffe8ea7ce9d3aa583c13308e65a96d096a686e83a11f0ccdb653ca5a",
+        "OCTA(ILM_OPL)": "4422eb880bb4ff6d71d4043d4cde0be0c26f05c4f4ffaff314b1d22bf1339fe9",
+        "OCTA(OPL_BM)": "3bce5127f85faf0d1f4a570d167e6790053191f3051ca7fe23f21d7b3fe81b14",
+        "GT_FAZ": "aeec96b7834c9aa8582d155b2ec175dac47175cb40a478e404973ff779b43f6e"
+      }
+    },
+    {
+      "case_id": "10469",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 504,
+        "ILM_OPL": 505,
+        "OPL_BM": 506
+      },
+      "parquet_row_idx": {
+        "FULL": 1404,
+        "ILM_OPL": 1405,
+        "OPL_BM": 1406
+      },
+      "ilm_opl_ref_ncc": 1.000002,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3232,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "547f717b673ed9a0bcda35aaf61577b307461e130afd640e9276104a6dea37c5",
+        "OCTA(ILM_OPL)": "4dc39e04d63e90b6b4cf88c10a52b46ed4ab5f5f08c25f9c38f4487e795447a0",
+        "OCTA(OPL_BM)": "172bc1b6799f8c861aa388631ee190838b4e050e509a4e847b8c3ea0232ed525",
+        "GT_FAZ": "65dc84d641a6834ad3f39c5dcc66880f6a79c847f45f3a83e33f9c1c134d436a"
+      }
+    },
+    {
+      "case_id": "10470",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 507,
+        "ILM_OPL": 524,
+        "OPL_BM": 525
+      },
+      "parquet_row_idx": {
+        "FULL": 1407,
+        "ILM_OPL": 1424,
+        "OPL_BM": 1425
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3929,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "44db083971ba829e045b3afa26d3a739b7a7a20a9a9ac6bd7dd07af5c8a1a400",
+        "OCTA(ILM_OPL)": "e75b935caf7fecb9fb40e1a27f7b87441ba39450ca0199990faff13df8cf0512",
+        "OCTA(OPL_BM)": "dd38858d72292d63defb08bd060b545a4cbc33c71a3c11a6258741b6c28dbd0f",
+        "GT_FAZ": "5610a4122bbc2af83f2b8e81d5b64f81db7dc3d8d38c1df00c123fb18b370faf"
+      }
+    },
+    {
+      "case_id": "10471",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 526,
+        "ILM_OPL": 527,
+        "OPL_BM": 528
+      },
+      "parquet_row_idx": {
+        "FULL": 1426,
+        "ILM_OPL": 1427,
+        "OPL_BM": 1428
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4931,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "b50c1e5a3bcc97ab8777755a2d2ab5657a8f23acab68ca47fcd7f0503fec349e",
+        "OCTA(ILM_OPL)": "38de89c2aa914dd04a2930d583accd439f89e3d8caf1f979280d350dfa4c93c8",
+        "OCTA(OPL_BM)": "089b6d05e539fc43e8e4fb7a3488bf6b751501ac85349b9576fcff849222f1fa",
+        "GT_FAZ": "b5d2879e3dbee6d5a1f87c085a9b0a85bb3c9dea97b6920cad98c2af07f5d5d7"
+      }
+    },
+    {
+      "case_id": "10472",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 529,
+        "ILM_OPL": 530,
+        "OPL_BM": 531
+      },
+      "parquet_row_idx": {
+        "FULL": 1429,
+        "ILM_OPL": 1430,
+        "OPL_BM": 1431
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3692,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "3dd62faf2504579d5a61267f2d5f1e24dd531457daab46513c0e75a0eea95ed2",
+        "OCTA(ILM_OPL)": "ae2fdff46fd624a5bb5d6aec37a2add55c6747fd29a4a4f7de60534ae025bf7d",
+        "OCTA(OPL_BM)": "34228aa7e6e334c72721121bc4f4b0cc0fbb56c6c63ce4b51a83d868bcdddeda",
+        "GT_FAZ": "abf061c37bb4bba6c3eb9838ed86830c0c2b8f5a0c6387edfdb9a0a830a2de47"
+      }
+    },
+    {
+      "case_id": "10473",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "CNV",
+      "parquet_diagnosis_group": [
+        "nAMD"
+      ],
+      "row_idx_304": {
+        "FULL": 532,
+        "ILM_OPL": 533,
+        "OPL_BM": 534
+      },
+      "parquet_row_idx": {
+        "FULL": 1432,
+        "ILM_OPL": 1433,
+        "OPL_BM": 1434
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4178,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "5b2e5c2434b2d492579bc14983b9dbdd41f67c1924b640cc005970fb783a53bd",
+        "OCTA(ILM_OPL)": "a42dcf7f8042d3e3bd1b037c8feaf13f2c3fe4ab9e4bec2aef02c97ad9c1b051",
+        "OCTA(OPL_BM)": "9ebb4d8135b2468dd677c3dbeb63986975e8b896cdfec4c15e9adc1ea6a40feb",
+        "GT_FAZ": "74d8886ccd6caf814258ba61dd80ffca35fc7f6914931e41d8ed2a09ef1ec6f1"
+      }
+    },
+    {
+      "case_id": "10474",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "CNV",
+      "parquet_diagnosis_group": [
+        "nAMD"
+      ],
+      "row_idx_304": {
+        "FULL": 535,
+        "ILM_OPL": 536,
+        "OPL_BM": 537
+      },
+      "parquet_row_idx": {
+        "FULL": 1435,
+        "ILM_OPL": 1436,
+        "OPL_BM": 1437
+      },
+      "ilm_opl_ref_ncc": 0.995635,
+      "ilm_opl_ref_exact_md5": false,
+      "faz_fg_pixels": 4861,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "55a6c189813147b5111fdd7c5fcba4899c06fb3180f34cde77fcd083c751cde5",
+        "OCTA(ILM_OPL)": "0e309d8aa777adb2910beee61a86fc4d715ea913698e355e2edcf805479dd116",
+        "OCTA(OPL_BM)": "a71fc5e45ba167a3901ee80e5e1ab1e718601587346ad371cadd0ded19cd2e9c",
+        "GT_FAZ": "08f9f9face772eaf31b8eaf64f689660486f5bb1512b09a82b1d2cdb9d6cda46"
+      }
+    },
+    {
+      "case_id": "10475",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 538,
+        "ILM_OPL": 539,
+        "OPL_BM": 508
+      },
+      "parquet_row_idx": {
+        "FULL": 1438,
+        "ILM_OPL": 1439,
+        "OPL_BM": 1408
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4052,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "3d41b9068858f83f32634bafc0e31e7f9a0c40cf3e50eb19f2b7e0b1ab0e48ae",
+        "OCTA(ILM_OPL)": "286a2da3183f0ba4126075e9492bda144c421fee2fe1c9b6e82a3d943f3f0ab8",
+        "OCTA(OPL_BM)": "1fc308ee2a2a8123962b9f36f2545393a01340297722a1b224c6f2506e9deed2",
+        "GT_FAZ": "18d090350dec46217749914f30f7049883feb2d22c5106ccd5166e758caf2969"
+      }
+    },
+    {
+      "case_id": "10476",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 509,
+        "ILM_OPL": 510,
+        "OPL_BM": 511
+      },
+      "parquet_row_idx": {
+        "FULL": 1409,
+        "ILM_OPL": 1410,
+        "OPL_BM": 1411
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 1881,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "28183c2e4390905bd100914c44177eb33459c9d2669868ba8bf3fd81087048f4",
+        "OCTA(ILM_OPL)": "c62317e400ef62530938b81683b5e48b66deb767509d8e9f4520533fffb805db",
+        "OCTA(OPL_BM)": "6dcefa17377933db1fda99c7373f0374c0a67ec262c8bf62e2468e070e86d943",
+        "GT_FAZ": "9112ebd30a6d579ecd5f1483fca0c1319bc93aa0aa2559fa6195236bd00cb55f"
+      }
+    },
+    {
+      "case_id": "10477",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 512,
+        "ILM_OPL": 513,
+        "OPL_BM": 514
+      },
+      "parquet_row_idx": {
+        "FULL": 1412,
+        "ILM_OPL": 1413,
+        "OPL_BM": 1414
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3642,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "2a14acbd45d47a24ffda5e6cb1652306693dfc7d3d872c44de7b4550976816b1",
+        "OCTA(ILM_OPL)": "cb541ce87fc89c2806cfb1a3e81f4982c1e54799fe6d47ae8e2f579b9cf01741",
+        "OCTA(OPL_BM)": "5814e9b0cbde07990a9c7d87ecfe6db9075c29a30ac561dc1c641ef2c894ac04",
+        "GT_FAZ": "98203eae34f5489d7759063986ba0132aff9577e878bd4efa7de3d950acd263a"
+      }
+    },
+    {
+      "case_id": "10478",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 515,
+        "ILM_OPL": 516,
+        "OPL_BM": 517
+      },
+      "parquet_row_idx": {
+        "FULL": 1415,
+        "ILM_OPL": 1416,
+        "OPL_BM": 1417
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3305,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "c8aeca834e950a6c93a7b737b772f8493add1f7bb12ec14018aac921667c768f",
+        "OCTA(ILM_OPL)": "6e2e382686df00e82a24b2cea920b5bbd2e0621d5535296e2074f0d5be1804d1",
+        "OCTA(OPL_BM)": "1ba42d20d61bdcb1e73112b58895d94b1d43d61e35a5fd25420bc1f35f832360",
+        "GT_FAZ": "ae8c303203f7ce05f5a3ae2ea4fcc7ed8ac8494542fb89ebd7cc0065976c1423"
+      }
+    },
+    {
+      "case_id": "10479",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 518,
+        "ILM_OPL": 519,
+        "OPL_BM": 520
+      },
+      "parquet_row_idx": {
+        "FULL": 1418,
+        "ILM_OPL": 1419,
+        "OPL_BM": 1420
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 6308,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "2729ff07329c7724c9ff964b9aa60d219ddefe1a1d4f5dfa1dc9b19121e781e3",
+        "OCTA(ILM_OPL)": "a893aa1255e277921c795f6a8aaf98048cff5c0c0bf243d6134b0fc8cff75c6f",
+        "OCTA(OPL_BM)": "81ba467153261c0d648f19a34b14576b4c04a63f5aafc2fdd4c7d997ad76dd98",
+        "GT_FAZ": "b411d97f7f00a84ef1ccd0e7e52f0ec6be940e552784d4e4caa278b2894ad881"
+      }
+    },
+    {
+      "case_id": "10480",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 521,
+        "ILM_OPL": 522,
+        "OPL_BM": 523
+      },
+      "parquet_row_idx": {
+        "FULL": 1421,
+        "ILM_OPL": 1422,
+        "OPL_BM": 1423
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2378,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "11bc5e517d50c5f4d0f143b53aca456d127b8ddd8747f6fabe5fdb8c4485eb9f",
+        "OCTA(ILM_OPL)": "8a88214f1266b3d0f5ae2ae3045a55ac8bdd3ae14a1a1443e774246ea3e7d17e",
+        "OCTA(OPL_BM)": "19acb3dd9667d496351c0f30a9f5dd405693cd10141c50c56d5d15818e27e154",
+        "GT_FAZ": "328688dff904759de54e9e4eb16ad9e459b02c3f4c77b03e0561b9a37dc78395"
+      }
+    },
+    {
+      "case_id": "10481",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 540,
+        "ILM_OPL": 541,
+        "OPL_BM": 542
+      },
+      "parquet_row_idx": {
+        "FULL": 1440,
+        "ILM_OPL": 1441,
+        "OPL_BM": 1442
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4481,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "cd258198f2e5dc6677c8f8cfde1d43927f5e8248e5b2b0c1fc78f23994558dee",
+        "OCTA(ILM_OPL)": "875e0b3bce79b9e8c9c08886dc15200682c4b4775d3202303b1e3caab9bca102",
+        "OCTA(OPL_BM)": "63bde941390c6fb14538a99567ee7c85d537ab723c80f7e0e70374a886674537",
+        "GT_FAZ": "8a90cf31dc84d8fabfa0742de3035eea69efdf6b31ac7a32e9bbad3cebd55727"
+      }
+    },
+    {
+      "case_id": "10482",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 543,
+        "ILM_OPL": 544,
+        "OPL_BM": 545
+      },
+      "parquet_row_idx": {
+        "FULL": 1443,
+        "ILM_OPL": 1444,
+        "OPL_BM": 1445
+      },
+      "ilm_opl_ref_ncc": 0.999998,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 7026,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "bef9c21491694da7c5ea638fc7a854ac72e58ffd8f2073d045efe4ae21755b7d",
+        "OCTA(ILM_OPL)": "620eae3e0d95cb9a18a997a0989e5aad5c6a7c3da968c26a9f317502ad2e860c",
+        "OCTA(OPL_BM)": "975dc4ad7101ea8a033cbfedd1201821a7e56d7f8257d835a76a48174d62860e",
+        "GT_FAZ": "3ba63e0c64d9c86d514de3a3138bb11a0a79836826d7bab1a4d03ab41f98245b"
+      }
+    },
+    {
+      "case_id": "10483",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 546,
+        "ILM_OPL": 547,
+        "OPL_BM": 548
+      },
+      "parquet_row_idx": {
+        "FULL": 1446,
+        "ILM_OPL": 1447,
+        "OPL_BM": 1448
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 6367,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "a93ebe310acdf03946545bdc246ec19a18e8fcacc6127afc444a7c7095978abd",
+        "OCTA(ILM_OPL)": "e1cf7e2594a6c16415227cdc9d41d9bcb5abcce3a92ee4cf064687b87fcb0ccb",
+        "OCTA(OPL_BM)": "3b256c45b53eff1e7db01902401cb9f95d20af96ef00dc0b1c197e13f354d4d2",
+        "GT_FAZ": "1a848263af97836c15054abf70065c0bd97cb0a019c365224167da385445a762"
+      }
+    },
+    {
+      "case_id": "10484",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 549,
+        "ILM_OPL": 550,
+        "OPL_BM": 551
+      },
+      "parquet_row_idx": {
+        "FULL": 1449,
+        "ILM_OPL": 1450,
+        "OPL_BM": 1451
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2071,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "c46a68d2c30a038a43414da2150b8f08613068b701afe95b1eed6f5d17ff7a57",
+        "OCTA(ILM_OPL)": "48ed8c76730dcfbda89778ecb85a631133e960f6f3745f68a2be0aa9a16c0bc7",
+        "OCTA(OPL_BM)": "78030a096c94b0e07672deeed5aa90cf753e238cb42a8863383823d573161797",
+        "GT_FAZ": "1c6726afc6cc222d54e8865f65a87365caec087ea0a1a5ff3976fa6129b3006e"
+      }
+    },
+    {
+      "case_id": "10485",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 552,
+        "ILM_OPL": 553,
+        "OPL_BM": 554
+      },
+      "parquet_row_idx": {
+        "FULL": 1452,
+        "ILM_OPL": 1453,
+        "OPL_BM": 1454
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3564,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "ae4d0cc703a13a21bfc0c4601f699130b4a4043bd7e57479216adc5ea67972b9",
+        "OCTA(ILM_OPL)": "ff6d2a6c46715501493f15b0012944769fcf9f68a10ffa50bb3376e2e3524ccf",
+        "OCTA(OPL_BM)": "a2a83831abb621a7c265458d875993934816e384cefd561a647294930245522d",
+        "GT_FAZ": "a6e79725b1cf612542590d193f9e037aba0e78e5e051eb39eb082ad95c2ebab4"
+      }
+    },
+    {
+      "case_id": "10486",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 555,
+        "ILM_OPL": 568,
+        "OPL_BM": 569
+      },
+      "parquet_row_idx": {
+        "FULL": 1455,
+        "ILM_OPL": 1468,
+        "OPL_BM": 1469
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 5342,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "5a6c8387436eff25c9e5c092c9265cd3d7c48915a2910050c083e16dc47ff8eb",
+        "OCTA(ILM_OPL)": "ad8ec00f48dd31a6d818335882b29005ff8ee157e858d68cd1a667e89b19cc08",
+        "OCTA(OPL_BM)": "bd5ef3586b9791dc3dbeea7ed55e0623119e150ceba602c15878be957e189145",
+        "GT_FAZ": "b088adcfbcdbe6b7ed54528067d54f0c45e53bfe4d732a239cb599f8975f568e"
+      }
+    },
+    {
+      "case_id": "10487",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 570,
+        "ILM_OPL": 571,
+        "OPL_BM": 572
+      },
+      "parquet_row_idx": {
+        "FULL": 1470,
+        "ILM_OPL": 1471,
+        "OPL_BM": 1472
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 1296,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "604e4617df6cf52b4b0dca651b1049c0a1d10c81a3aadf034932d69474f6aec4",
+        "OCTA(ILM_OPL)": "9abfea4d18aa66f92abe85c231ba8845be3be7f89f293fa3f9f48f5822865062",
+        "OCTA(OPL_BM)": "f9489562d8b83d31eef655e87288ad84f955ddd3d557d496b3b23bb2d130f416",
+        "GT_FAZ": "c9f6c49533ad658fa9b27fd0c6e3f9fa778d4c55c6958cddfe193ddf7a2c877c"
+      }
+    },
+    {
+      "case_id": "10488",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 573,
+        "ILM_OPL": 574,
+        "OPL_BM": 575
+      },
+      "parquet_row_idx": {
+        "FULL": 1473,
+        "ILM_OPL": 1474,
+        "OPL_BM": 1475
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4211,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "815c377dc063ac3de19f283fd61cadce54d4e47b641b6fcdac724d0a5b313ead",
+        "OCTA(ILM_OPL)": "8804f676aa373cd94f4e2268f3ec7c0186f7400f54ef6783762331b1ccf7f732",
+        "OCTA(OPL_BM)": "35ef9c3d25ce9d5d5b3f642b25f4e223004e2519ce0c0c89cd73d4c30b65158c",
+        "GT_FAZ": "aef107b698bf4cdcde4ceb46e43426caae51f67469c4f2e860b245584e0e6550"
+      }
+    },
+    {
+      "case_id": "10489",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 576,
+        "ILM_OPL": 577,
+        "OPL_BM": 578
+      },
+      "parquet_row_idx": {
+        "FULL": 1476,
+        "ILM_OPL": 1477,
+        "OPL_BM": 1478
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3108,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "c410bdf678af1d4450f1a2e1ce6369d0ef43a59ef82397f8e56295c9b081d01c",
+        "OCTA(ILM_OPL)": "93e19c2f31011bb2e4adf2f5ccb035c437f688c2c476e3aee134868e06855209",
+        "OCTA(OPL_BM)": "c599fa97f731c916a66bbf1f61067cb561745b00a463245c4c74e2b01e73916f",
+        "GT_FAZ": "bea533feaf3c3744515c61c793e72c680b282062f03540502bed58c9969e9ef8"
+      }
+    },
+    {
+      "case_id": "10490",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 579,
+        "ILM_OPL": 580,
+        "OPL_BM": 581
+      },
+      "parquet_row_idx": {
+        "FULL": 1479,
+        "ILM_OPL": 1480,
+        "OPL_BM": 1481
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3478,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "d6f0497a308d7cb93426454d45bed68438c8b44580a8e702bb1f3b2a8d9332e1",
+        "OCTA(ILM_OPL)": "edd44866ca00d0e7f9e34300b93c78f02856226ac54c55b63760175ac8f0986d",
+        "OCTA(OPL_BM)": "3943a2ae29f5edc12a15850be8fbb6ab4afb123db78232fb5135a772b70b2879",
+        "GT_FAZ": "7d8297c23e837ff3c71444f36e70594b7565744c51cc5932b68e5b4ba1210eff"
+      }
+    },
+    {
+      "case_id": "10491",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 582,
+        "ILM_OPL": 583,
+        "OPL_BM": 584
+      },
+      "parquet_row_idx": {
+        "FULL": 1482,
+        "ILM_OPL": 1483,
+        "OPL_BM": 1484
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3356,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "55bde40f2e378a0ae650db267dfabcce8b0e138a634fed07f47aa6d3d6278e26",
+        "OCTA(ILM_OPL)": "3fbf6f0b633626523afe601157b9cef9f4aedd3fbf73d16c1b84d8a59cf4ca9b",
+        "OCTA(OPL_BM)": "9186bedde67d0177d0a9b140cfb6818a2ebb61f9cd5ca12adc6ff00ee364ea50",
+        "GT_FAZ": "d278fa3ceedeb45eb0fe95ee95f23f7d84c8b9be51b1668834f178919415f938"
+      }
+    },
+    {
+      "case_id": "10492",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 585,
+        "ILM_OPL": 586,
+        "OPL_BM": 587
+      },
+      "parquet_row_idx": {
+        "FULL": 1485,
+        "ILM_OPL": 1486,
+        "OPL_BM": 1487
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3169,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "e45c214596b9f57f347839831ab2b3228bfc7fba9b9aaeaea78ea75eb2bb2e12",
+        "OCTA(ILM_OPL)": "d7588dcd1bd0b59894acc62a418c3382d730750cd9eff0fdb02f20885876583b",
+        "OCTA(OPL_BM)": "fca866bb51cf876b38485ebaf856bebbb8b110b1064066f424aa18ae235bc747",
+        "GT_FAZ": "e6a61b9eff3cd2b385308b19616fd385f0f4303cd57471e9d044f08f9724c745"
+      }
+    },
+    {
+      "case_id": "10493",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 588,
+        "ILM_OPL": 589,
+        "OPL_BM": 590
+      },
+      "parquet_row_idx": {
+        "FULL": 1488,
+        "ILM_OPL": 1489,
+        "OPL_BM": 1490
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 2352,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "93432d2d6365a40a904fad0b7ad7e23e6085ffa92f03f1823adbeb51640356e6",
+        "OCTA(ILM_OPL)": "ec44c54afe53b51917795d4b135395b0b33e86761db4535ec5409946997d78c0",
+        "OCTA(OPL_BM)": "4ea2b270765b02b919e63e96422c44a1d3b600011eba4379a077305abf561e0e",
+        "GT_FAZ": "4bdea993bb300cd2c0ea8077420c9da030ba9ab3cb13518fd42ec0118a1c4ecf"
+      }
+    },
+    {
+      "case_id": "10494",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 591,
+        "ILM_OPL": 592,
+        "OPL_BM": 593
+      },
+      "parquet_row_idx": {
+        "FULL": 1491,
+        "ILM_OPL": 1492,
+        "OPL_BM": 1493
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4350,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "e40b8a32b126b05a0d54fb171ee8f48d837f3299478d5ef72d47f6bc44565d00",
+        "OCTA(ILM_OPL)": "eb6f97d5115920819b8233f12313b9d2071ed0a0da1aaf3c00aa24886d86df09",
+        "OCTA(OPL_BM)": "f49e1b41ba547f91fee33777da00ff1a26383119b7f7500f0ea260168e29ec0e",
+        "GT_FAZ": "f3031608dd07150dd15538b76e16710fa0a743d9dacf152a839c52def08f4825"
+      }
+    },
+    {
+      "case_id": "10495",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 594,
+        "ILM_OPL": 595,
+        "OPL_BM": 596
+      },
+      "parquet_row_idx": {
+        "FULL": 1494,
+        "ILM_OPL": 1495,
+        "OPL_BM": 1496
+      },
+      "ilm_opl_ref_ncc": 1.000001,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3288,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "ecd52c9521b02d65ac334e30fcf77b00dcbe118c4b435e7837ad9e42931d16b7",
+        "OCTA(ILM_OPL)": "4846bd5f37da92675b608221efa19fe2547b6eb8a3e0f8daea7bea9fc789ceab",
+        "OCTA(OPL_BM)": "1b56d09038a5ba856321c912756c4bc39c01d83970744dc4b75e4984c8ba1680",
+        "GT_FAZ": "b08671fd4fb86d3a4a717069afbbe90e9283b209e4a5519aa55c17c786302da2"
+      }
+    },
+    {
+      "case_id": "10496",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 597,
+        "ILM_OPL": 598,
+        "OPL_BM": 599
+      },
+      "parquet_row_idx": {
+        "FULL": 1497,
+        "ILM_OPL": 1498,
+        "OPL_BM": 1499
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3336,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "d629b455a2c35a2c069b22f30a60327d96810daf83c2721a501bb22fce12097e",
+        "OCTA(ILM_OPL)": "1245071ceba541cd08983061bc791dbfb41a9b28396eeb12af5914ab865a87c0",
+        "OCTA(OPL_BM)": "46221352c6371d65cb679b0b0dd3013c64f7fe8d51051ed1ea52c85a43ba68e2",
+        "GT_FAZ": "23d75e3e57dcf8b422d90a0dfcd1262e2dda01292311c4f9125efe09840111c2"
+      }
+    },
+    {
+      "case_id": "10497",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 556,
+        "ILM_OPL": 557,
+        "OPL_BM": 558
+      },
+      "parquet_row_idx": {
+        "FULL": 1456,
+        "ILM_OPL": 1457,
+        "OPL_BM": 1458
+      },
+      "ilm_opl_ref_ncc": 0.999999,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 1970,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "07c90032a0de77648c8ac68547434b4e8f6953319f1345bdeff75c84153f728a",
+        "OCTA(ILM_OPL)": "850ed999e91e609e74806d21dc4b7b44c8e887338e2e5be2f51b4d5d15477932",
+        "OCTA(OPL_BM)": "04928fbae99b9c12bb6b757f5dffe5d876e413216f1c91de70682d82df0fee25",
+        "GT_FAZ": "2f0953a68199e70df41bad84cf012d0f45bdce54deaccff5e525718f88fb85b4"
+      }
+    },
+    {
+      "case_id": "10498",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 559,
+        "ILM_OPL": 560,
+        "OPL_BM": 561
+      },
+      "parquet_row_idx": {
+        "FULL": 1459,
+        "ILM_OPL": 1460,
+        "OPL_BM": 1461
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3685,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "59ac0f65c37fa392391411f0fee923b5f89c4254e2de0968d7c16e713b495eb3",
+        "OCTA(ILM_OPL)": "2b4694c3cc48c20bf242bdc9f18dfc04d4347df2a0cedc6f6cb7cba7833e9cb4",
+        "OCTA(OPL_BM)": "28f90266adc923d2ffd902f804c4fb098e36da4571e47ee3807025d50c51efb7",
+        "GT_FAZ": "21a1f66dea0bd29f93701a857c6de90b71f9f69f289cf6eda1fdc64e535efb4a"
+      }
+    },
+    {
+      "case_id": "10499",
+      "split": "test",
+      "eye": "OD",
+      "disease_textlabel": "DR",
+      "parquet_diagnosis_group": [
+        "DR"
+      ],
+      "row_idx_304": {
+        "FULL": 562,
+        "ILM_OPL": 563,
+        "OPL_BM": 564
+      },
+      "parquet_row_idx": {
+        "FULL": 1462,
+        "ILM_OPL": 1463,
+        "OPL_BM": 1464
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 4120,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "02d33c95b3bd087d2bc03b2aa694d0b3c2ea8c371741bfbe7780a3391bb5d910",
+        "OCTA(ILM_OPL)": "7f82a41339e46025a2beb45fb908d7573996c2687edbf00f2c7635ee18845a25",
+        "OCTA(OPL_BM)": "69a3eefb4ff993b1b9a71072ca32f7969ee098369a3d399212682deeae7bcebd",
+        "GT_FAZ": "49acf2b8349cadec70bea00244b68edda3480a2bbd780aee3f72764b98bc57ef"
+      }
+    },
+    {
+      "case_id": "10500",
+      "split": "test",
+      "eye": "OS",
+      "disease_textlabel": "NORMAL",
+      "parquet_diagnosis_group": [],
+      "row_idx_304": {
+        "FULL": 565,
+        "ILM_OPL": 566,
+        "OPL_BM": 567
+      },
+      "parquet_row_idx": {
+        "FULL": 1465,
+        "ILM_OPL": 1466,
+        "OPL_BM": 1467
+      },
+      "ilm_opl_ref_ncc": 1.0,
+      "ilm_opl_ref_exact_md5": true,
+      "faz_fg_pixels": 3092,
+      "expected_pixel_sha256": {
+        "OCTA(FULL)": "00d2cd453a0c9a4c2aa846e38c642ee8c6d995c7eb94f9ed40a16f412630dfc2",
+        "OCTA(ILM_OPL)": "0597a001563f85344f2defcb2ff0a3048ffeef2d854a7f0eef39ea211a6fd3b0",
+        "OCTA(OPL_BM)": "b9022d3143c7f53f70a5a902c7153e04f3fe9c24345b0e85451e2d1c1bd6a5fe",
+        "GT_FAZ": "880f26ebd5d404f6fa4dd060bf9f76541dff224ae3e80c8b49ec4fe908ad340d"
+      }
+    }
+  ]
+}

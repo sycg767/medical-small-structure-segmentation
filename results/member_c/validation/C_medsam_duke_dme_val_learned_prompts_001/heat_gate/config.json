@@ -1,0 +1,18 @@
+{
+  "task_id": "duke_dme",
+  "protocol": "learned_heatmap_box_presence_v1",
+  "score_threshold": 0.8262327313423157,
+  "padding": 0.04,
+  "max_boxes": 3,
+  "fallback_size": [
+    0.3138020833333333,
+    0.09274193548387097
+  ],
+  "localizer_sha256": "507fdc0dd69a039872472b0089154f4bd5019f5b928e83938c6d7c4473d76f27",
+  "input_shape": [
+    128,
+    192
+  ],
+  "baseline_checkpoint_sha256": "34b34b78c1d18cb8c6bf84cf9c00e135d6d6c965699f3c0e31ef1bc9dcb5be74",
+  "score": "heat_top_1_over_256"
+}
