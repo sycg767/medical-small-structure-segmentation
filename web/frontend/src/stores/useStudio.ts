@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import type { ComparePreset } from "@/lib/modelGroups";
 import type {
   BenchmarkResponse,
   DatasetInfo,
@@ -13,6 +14,27 @@ import type {
   ViewportLayout,
 } from "@/types";
 
+interface SingleView {
+  display: "highlight" | "mask" | "isolate" | "contour" | "error";
+  advanced: boolean;
+  promptMode: "auto" | "manual";
+}
+
+interface CompareView {
+  display: "highlight" | "mask" | "error";
+  preset: ComparePreset | "custom";
+  selectedIds: ModelId[];
+}
+
+interface BenchmarkView {
+  task: TaskId;
+  metric: "dice" | "hd95" | "iou";
+  chart: "evolution" | "per_task";
+  scope: "representative" | "all" | "oracle";
+  owner: "ALL" | "A" | "B" | "C";
+  registryOpen: boolean;
+}
+
 interface StudioState {
   page: PageId;
   panel: "datasets" | "settings" | "models" | "about" | null;
@@ -22,6 +44,13 @@ interface StudioState {
   datasets: DatasetInfo[];
   models: ModelInfo[];
   benchmarks: BenchmarkResponse | null;
+  // Session-only view preferences survive page unmounts; no medical data is persisted.
+  singleView: SingleView;
+  compareView: CompareView;
+  benchmarkView: BenchmarkView;
+  setSingleView: (patch: Partial<SingleView>) => void;
+  setCompareView: (patch: Partial<CompareView>) => void;
+  setBenchmarkView: (patch: Partial<BenchmarkView>) => void;
 
   // Workspace state
   task: TaskId;
@@ -106,6 +135,12 @@ export const useStudio = create<StudioState>((set) => ({
   datasets: [],
   models: [],
   benchmarks: null,
+  singleView: { display: "highlight", advanced: false, promptMode: "auto" },
+  compareView: { display: "highlight", preset: "all", selectedIds: [] },
+  benchmarkView: { task: "chase_db1", metric: "dice", chart: "per_task", scope: "representative", owner: "ALL", registryOpen: false },
+  setSingleView: (patch) => set(s => ({ singleView: { ...s.singleView, ...patch } })),
+  setCompareView: (patch) => set(s => ({ compareView: { ...s.compareView, ...patch } })),
+  setBenchmarkView: (patch) => set(s => ({ benchmarkView: { ...s.benchmarkView, ...patch } })),
 
   task: "chase_db1",
   model: "medsam",
@@ -155,6 +190,9 @@ export const useStudio = create<StudioState>((set) => ({
     set(s => ({
       model: s.model === "medsam_ft" && !s.models.find(m => m.id === s.model)?.tasks[task]?.available ? "medsam" : s.model,
       task, split,
+      singleView: { ...s.singleView, display: "highlight", promptMode: "auto" },
+      compareView: { ...s.compareView, display: s.compareView.display === "error" ? "highlight" : s.compareView.display },
+      benchmarkView: task !== s.task ? { ...s.benchmarkView, task } : s.benchmarkView,
       // Keep the user's upload if they choose the modality after opening the file.
       ...(s.uploaded && task !== s.task ? {} : {
         uploaded: false, sampleLabel: "", imageUri: null, imageB64: null, imageSize: null,
@@ -168,14 +206,15 @@ export const useStudio = create<StudioState>((set) => ({
       statusError: false,
     })),
   setModel: (model) =>
-    set({
+    set(s => ({
       layout: "single",
       model,
       tool: model === "medsam" || model === "medsam_ft" ? "box" : "pan",
       result: null,
-    }),
+      singleView: { ...s.singleView, display: "highlight", promptMode: "auto" },
+    })),
   setLoadedImage: ({ label, uploaded = false, imageUri, imageB64, width, height, gtUri = null, gtB64 = null }) =>
-    set({
+    set(s => ({
       sampleLabel: label,
       uploaded,
       layout: "single", cursorCoord: null, overlayMode: "fill",
@@ -193,18 +232,29 @@ export const useStudio = create<StudioState>((set) => ({
       pan: { x: 0, y: 0 },
       statusMsg: `已载入 ${label} (${width}×${height})`,
       statusError: false,
-    }),
-  setGt: (gtUri, gtB64) => set({ gtUri, gtB64, result: null, layout: "single", compareResults: [] }),
+      singleView: { ...s.singleView, display: "highlight", promptMode: "auto" },
+      compareView: { ...s.compareView, display: !gtUri && s.compareView.display === "error" ? "highlight" : s.compareView.display },
+    })),
+  setGt: (gtUri, gtB64) => set(s => ({
+    gtUri, gtB64, result: null, layout: "single", compareResults: [],
+    singleView: { ...s.singleView, display: !gtUri && s.singleView.display === "error" ? "highlight" : s.singleView.display },
+    compareView: { ...s.compareView, display: !gtUri && s.compareView.display === "error" ? "highlight" : s.compareView.display },
+  })),
   addBox: (box) =>
     set((s) => ({
       boxes: [...s.boxes, box], compareResults: [], selectedBoxIdx: -1,
       promptSource: "manual",
+      singleView: { ...s.singleView, promptMode: "manual" },
       result: null,
     })),
-  setBoxes: (boxes, promptSource) => set({ boxes, promptSource, compareResults: [], selectedBoxIdx: -1, result: null }),
+  setBoxes: (boxes, promptSource) => set(s => ({
+    boxes, promptSource, compareResults: [], selectedBoxIdx: -1, result: null,
+    singleView: { ...s.singleView, promptMode: promptSource },
+  })),
   removeBox: (idx) =>
     set((s) => ({
       compareResults: [], promptSource: "manual",
+      singleView: { ...s.singleView, promptMode: "manual" },
       boxes: s.boxes.filter((_, i) => i !== idx),
       selectedBoxIdx: -1,
       result: null,

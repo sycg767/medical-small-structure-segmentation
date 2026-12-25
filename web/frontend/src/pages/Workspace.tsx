@@ -34,6 +34,7 @@ import {
 import { SingleImage } from "./SingleImage";
 import { api } from "@/api/client";
 import { Badge, Button } from "@/components/ui/primitives";
+import { ModelSelector } from "@/components/ui/ModelSelector";
 import { composeOverlayCanvas, KonvaViewport, useHtmlImage } from "@/components/viewer/KonvaViewer";
 import { cn, fmtMetric } from "@/lib/utils";
 import { downloadFile } from "@/lib/download";
@@ -774,28 +775,7 @@ export function Workspace() {
               {inspectorTab === "setup" ? (
                 <>
                   <div>
-                    <div className="field-label">分割模型</div>
-                    <label className="select-field">
-                      <Box size={16} />
-                      <select
-                        aria-label="分割模型"
-                        value={s.model}
-                        onChange={(e) => s.setModel(e.target.value as ModelId)}
-                        disabled={busy}
-                      >
-                        {s.models.length === 0 && <option value={s.model}>MedSAM</option>}
-                        {s.models.map((model) => {
-                          const available = model.tasks[s.task]?.available;
-                          return (
-                            <option key={model.id} value={model.id} disabled={!available}>
-                              {model.name}{available ? "" : "（不可用）"}
-                            </option>
-                          );
-                        })}
-                      </select>
-          
-                      <ChevronDown size={15} />
-                    </label>
+                    <ModelSelector disabled={busy} />
                     {modelStatus && !modelStatus.available && <p className="mt-2 text-xs text-amber-800">{modelStatus.reason}</p>}
                     {s.model === "mock" && <p className="mt-2 text-xs text-amber-800">模拟输出，仅供联调</p>}
                   </div>

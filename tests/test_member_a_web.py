@@ -147,3 +147,31 @@ class MemberAWebTests(unittest.TestCase):
             payload.update(change)
             response = self.client.post("/api/segment", json=payload)
             self.assertEqual(response.status_code, 400, response.text)
+
+    def test_two_families_four_versions_preserve_extension_access(self):
+        from web.backend import services
+
+        catalog = self.client.get("/api/models").json()["models"]
+        a_models = [m for m in catalog if m["owner"] == "成员 A"]
+        visible = [m["id"] for m in a_models if m.get("web_visible", True)]
+        self.assertEqual(visible, ["otsu", "adaptive_threshold", "otsu_v2", "adaptive_threshold_v2"])
+        for task in (*TASK_IDS, "octa500_faz"):
+            native = "member_a_v3_gate" if task == "ultrasound" else "member_a_v3"
+            payload = dict(task=task, image=self.image, gt=self.gt)
+            original = self.client.post("/api/segment", json=dict(payload, model=native))
+            presented = self.client.post("/api/segment", json=dict(payload, model="traditional_improved"))
+            self.assertEqual(presented.status_code, 200, presented.text)
+            self.assertEqual(original.status_code, 200, original.text)
+            actual = presented.json()
+            self.assertEqual(actual["mask_png"], original.json()["mask_png"])
+            self.assertEqual(actual["config_sha256"], original.json()["config_sha256"])
+            self.assertEqual(actual["implementation_model_id"], native)
+            self.assertEqual(actual["model_id"], "traditional_improved")
+            exported = self.client.get("/api/export/" + actual["run_id"]).json()
+            self.assertEqual(exported["implementation_model_id"], native)
+            # Restrict this test to A's real algorithms; no neural model mock is
+            # needed to prove the default comparison omits archived variants.
+            with patch.object(services, "get_models", return_value=a_models):
+                compared = self.client.post("/api/compare", json=payload).json()["results"]
+            self.assertEqual([r["model_id"] for r in compared], visible)
+            self.assertTrue(all("error" not in r for r in compared))

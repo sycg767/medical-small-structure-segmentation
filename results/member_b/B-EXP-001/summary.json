@@ -1,0 +1,110 @@
+{
+  "hd95_unit": "px",
+  "all": {
+    "n_images": 8,
+    "n_patients": 4,
+    "n_gt_positive_images": 8,
+    "n_complete_misses": 0,
+    "n_negative_false_positives": 0,
+    "empty_cases": {
+      "both_empty": 0,
+      "gt_only": 0,
+      "pred_only": 0,
+      "both_nonempty": 8
+    },
+    "metrics": {
+      "dice": {
+        "patient_macro": 0.7740618610674764,
+        "image_macro": 0.7740618610674764,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "patient_macro": 0.6319201929641025,
+        "image_macro": 0.6319201929641024,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "patient_macro": 0.7236898742693727,
+        "image_macro": 0.7236898742693727,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "recall": {
+        "patient_macro": 0.8340993173260737,
+        "image_macro": 0.8340993173260737,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "hd95": {
+        "patient_macro": 24.248131134217218,
+        "image_macro": 24.248131134217214,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      }
+    }
+  },
+  "gt_positive": {
+    "n_images": 8,
+    "n_patients": 4,
+    "n_gt_positive_images": 8,
+    "n_complete_misses": 0,
+    "n_negative_false_positives": 0,
+    "empty_cases": {
+      "both_empty": 0,
+      "gt_only": 0,
+      "pred_only": 0,
+      "both_nonempty": 8
+    },
+    "metrics": {
+      "dice": {
+        "patient_macro": 0.7740618610674764,
+        "image_macro": 0.7740618610674764,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "patient_macro": 0.6319201929641025,
+        "image_macro": 0.6319201929641024,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "patient_macro": 0.7236898742693727,
+        "image_macro": 0.7236898742693727,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "recall": {
+        "patient_macro": 0.8340993173260737,
+        "image_macro": 0.8340993173260737,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      },
+      "hd95": {
+        "patient_macro": 24.248131134217218,
+        "image_macro": 24.248131134217214,
+        "n_valid_images": 8,
+        "n_valid_patients": 4,
+        "valid_image_fraction": 1.0
+      }
+    }
+  },
+  "task_id": "chase_db1",
+  "model_id": "unet",
+  "split": "test",
+  "prompt_mode": "none",
+  "scope": "full split",
+  "dataset_version": "chase_db1_v1",
+  "splits_sha256": "5661c87da511c07cf0392af0e11d9700ce5d1e024a6c3d67aa5a355de4ef4103"
+}

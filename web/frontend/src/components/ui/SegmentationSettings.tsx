@@ -23,11 +23,15 @@ export function SegmentationSettings({
   const s = useStudio();
   return (
     <section id="segmentation-settings" aria-label="高级分割设置" className="workflow-settings">
+      <div className="workflow-settings-heading">
+        <h2 className="text-lg font-semibold text-ink">高级设置</h2>
+        <p className="text-xs text-muted">按需配置目标提示、真实标注和图层显示。</p>
+      </div>
       <div className="workflow-settings-grid">
         <section aria-labelledby="prompt-settings-title">
           <h3 id="prompt-settings-title">目标提示</h3>
           {requiresPrompt ? <>
-            <div className="single-tabs" role="group" aria-label="提示方式">
+            <div className="studio-switch" role="group" aria-label="提示方式">
               <button aria-pressed={promptMode === "auto"} disabled={busy} onClick={() => onPromptMode("auto")}>{AUTO_BOX_LABEL}</button>
               <button aria-pressed={promptMode === "manual"} disabled={busy} onClick={() => onPromptMode("manual")}>手动框选</button>
             </div>
@@ -62,12 +66,14 @@ export function SegmentationSettings({
           <h3 id="gt-settings-title">真实标注与评价</h3>
           <Badge variant={s.gtB64 ? "pass" : "neutral"}>{s.gtB64 ? "已配对 GT" : "未提供 GT"}</Badge>
           <p className="text-xs text-muted">真实标注仅用于计算指标和查看误差。上传与原图同尺寸的二值标注后，重新分割即可评价。</p>
-          <label className="upload-button !h-9 !text-sm">
-            <Upload size={15} />{s.gtB64 ? "替换真实标注" : "上传真实标注"}
-            <input type="file" className="sr-only" accept=".png,.tif,.tiff" disabled={busy || !s.imageB64}
-              onChange={e => { onUploadGt(e.target.files?.[0]); e.target.value = ""; }} />
-          </label>
-          {s.gtB64 && <Button variant="ghost" size="sm" disabled={busy} onClick={() => s.setGt(null, null)}>移除标注</Button>}
+          <div className="flex flex-wrap items-center gap-2">
+            <label className={`upload-button !h-10 !text-sm ${busy || !s.imageB64 ? "opacity-50" : ""}`}>
+              <Upload size={15} />{s.gtB64 ? "替换真实标注" : "上传真实标注"}
+              <input type="file" className="sr-only" accept=".png,.tif,.tiff" disabled={busy || !s.imageB64}
+                onChange={e => { onUploadGt(e.target.files?.[0]); e.target.value = ""; }} />
+            </label>
+            {s.gtB64 && <Button variant="ghost" size="sm" disabled={busy} onClick={() => s.setGt(null, null)}>移除标注</Button>}
+          </div>
         </section>
         <section aria-labelledby="layer-settings-title">
           <h3 id="layer-settings-title">图层显示</h3>

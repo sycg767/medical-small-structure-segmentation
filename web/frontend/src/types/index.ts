@@ -1,5 +1,5 @@
 export type TaskId = "chase_db1" | "duke_dme" | "octa500_faz" | "ultrasound";
-export type ModelId = "otsu" | "adaptive_threshold" | "otsu_v2" | "adaptive_threshold_v2" | "member_a_v3" | "member_a_v3_gate" | "unet" | "swin_unet" | "medsam" | "medsam_ft" | "mock";
+export type ModelId = "otsu" | "traditional_improved" | "adaptive_threshold" | "otsu_v2" | "adaptive_threshold_v2" | "member_a_v3" | "member_a_v3_gate" | "unet" | "unetplusplus" | "nnunet" | "segformer_b2" | "swin_unet" | "medsam" | "medsam_ft" | "mock";
 export type PageId = "demo" | "overview" | "workspace" | "comparison" | "datasets" | "benchmark" | "models";
 export type OverlayMode = "fill" | "contour" | "error";
 export type ToolMode = "pan" | "box" | "lens";
@@ -65,6 +65,7 @@ export interface ModelTaskStatus {
 }
 
 export interface ModelInfo {
+  web_visible?: boolean;
   id: ModelId;
   name: string;
   category: string;
@@ -95,6 +96,7 @@ export interface PixelStats {
 }
 
 export interface SegmentResult {
+  implementation_model_id?: ModelId;
   run_id?: string;
   timestamp?: string;
   mask_png: string;

@@ -38,7 +38,10 @@ export const api = {
     req<LoadedSample>(
       `/api/datasets/${taskId}/samples/${encodeURIComponent(sampleId)}?split=${split}`
     ),
-  models: () => req<{ models: ModelInfo[] }>("/api/models"),
+  models: async () => {
+    const response = await req<{ models: ModelInfo[] }>("/api/models");
+    return { models: response.models.filter(model => model.web_visible !== false) };
+  },
   preview: (image: string) =>
     req<{ image_png: string; width: number; height: number }>("/api/preview", { image }),
   autoPrompt: (task: TaskId, image: string) =>
@@ -60,6 +63,7 @@ export const api = {
     gt?: string | null;
     boxes?: number[][];
     prompt_source?: string;
+    models?: string[];
   }) => req<{ task_id: TaskId; results: SegmentResult[] }>("/api/compare", payload),
   benchmarks: () => req<BenchmarkResponse>("/api/benchmarks"),
 };

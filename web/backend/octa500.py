@@ -364,42 +364,7 @@ def predict_octa_joint_lora(image: np.ndarray, device: str, threshold: float = 0
 
 def octa_benchmark_rows() -> list[dict[str, Any]]:
     """Verified OCTA-500 3M FAZ rows from MEDSAM_FAZ_FINAL_COMPARISON.md & MEDSAM_THREE_DATASETS_PROMPT_COMPARISON.md."""
-    pending_models = [
-        ("A-EXP-OCTA-1", "A", "otsu"),
-        ("A-EXP-OCTA-2", "A", "adaptive_threshold"),
-        ("B-EXP-OCTA-1", "B", "unet"),
-        ("B-EXP-OCTA-2", "B", "swin_unet"),
-    ]
     rows: list[dict[str, Any]] = []
-    for exp_id, owner, mid in pending_models:
-        rows.append({
-            "experiment_id": exp_id,
-            "kind": "baseline",
-            "owner": owner,
-            "model_id": mid,
-            "task_id": OCTA_TASK_ID,
-            "prompt_protocol": "none",
-            "status": "PENDING",
-            "result_path": "",
-            "all_n_images": "",
-            "all_n_patients": "",
-            "all_dice": None,
-            "all_iou": None,
-            "all_precision": None,
-            "all_recall": None,
-            "all_hd95": None,
-            "all_hd95_n_valid": "",
-            "all_hd95_coverage": "",
-            "gt_positive_n_images": "",
-            "gt_positive_n_patients": "",
-            "gt_positive_dice": None,
-            "gt_positive_iou": None,
-            "gt_positive_precision": None,
-            "gt_positive_recall": None,
-            "gt_positive_hd95": None,
-            "gt_positive_hd95_n_valid": "",
-            "gt_positive_hd95_coverage": "",
-        })
     # Verified MedSAM baseline (adaptive auto-box EXP-FAZ-005)
     rows.append({
         "experiment_id": "EXP-FAZ-005",

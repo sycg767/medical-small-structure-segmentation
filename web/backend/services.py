@@ -22,7 +22,7 @@ from shared.paths import ROOT, data_root, task_root, weight_path
 from shared.registry import settings as model_settings
 from web.app import auto_prompt as web_auto_prompt
 from web.app import decode, infer, png_uri
-from web.backend import octa500, segmote_service, traditional_service
+from web.backend import member_b_service, octa500, segmote_service, traditional_service
 
 WEB_TASK_IDS: tuple[str, ...] = ("chase_db1", "duke_dme", octa500.OCTA_TASK_ID, "ultrasound")
 
@@ -72,7 +72,7 @@ DATASET_INFO: dict[str, dict[str, Any]] = {
 MODEL_INFO: dict[str, dict[str, Any]] = {
     "otsu": {
         "id": "otsu",
-        "name": "Otsu",
+        "name": "Otsu · 原版",
         "category": "传统阈值",
         "owner": "成员 A",
         "prompt_required": False,
@@ -80,20 +80,13 @@ MODEL_INFO: dict[str, dict[str, Any]] = {
     },
     "adaptive_threshold": {
         "id": "adaptive_threshold",
-        "name": "Adaptive Threshold",
+        "name": "自适应阈值 · 原版",
         "category": "传统阈值",
         "owner": "成员 A",
         "prompt_required": False,
         "summary": "基于局部邻域统计的自适应阈值分割，适合光照不均的眼底与超声图像。",
     },
-    "unet": {
-        "id": "unet",
-        "name": "U-Net",
-        "category": "卷积网络",
-        "owner": "成员 B",
-        "prompt_required": False,
-        "summary": "经典编码器-解码器跳跃连接网络，原则上随机初始化并按任务独立训练。",
-    },
+    "unet": member_b_service.MODEL_META["unet"],
     "swin_unet": {
         "id": "swin_unet",
         "name": "Swin-Unet",
@@ -603,11 +596,16 @@ def _infer_medsam_ft(payload: dict[str, Any], device: str) -> dict[str, Any]:
 def get_models(allow_mock: bool) -> list[dict[str, Any]]:
     models_out = []
     for mid in MODEL_IDS:
+        if mid == "swin_unet":
+            # Member B replaced Swin-Unet with SegFormer-B2 (delivered via member_b_service).
+            continue
         tasks_status = {}
         for tid in WEB_TASK_IDS:
             if tid == octa500.OCTA_TASK_ID:
                 if mid == "medsam":
                     tasks_status[tid] = octa500.octa_native_status()
+                elif mid == "unet":
+                    tasks_status[tid] = member_b_service.status("unet", tid)
                 elif mid in traditional_service.FAZ_WEB_METHODS:
                     tasks_status[tid] = traditional_service.faz_status(mid)
                 else:
@@ -617,6 +615,9 @@ def get_models(allow_mock: bool) -> list[dict[str, Any]]:
                         "config_path": None,
                         "checkpoint_sha256": None,
                     }
+                continue
+            if mid == "unet" and member_b_service.handles("unet", tid):
+                tasks_status[tid] = member_b_service.status("unet", tid)
                 continue
             reason = ""
             cfg_path = None
@@ -635,7 +636,9 @@ def get_models(allow_mock: bool) -> list[dict[str, Any]]:
                 "config_path": cfg_path,
                 "checkpoint_sha256": ckpt_sha,
             }
-        models_out.append({**MODEL_INFO[mid], "tasks": tasks_status})
+        models_out.append({**MODEL_INFO[mid], "tasks": tasks_status, "web_visible": True})
+        if mid == "unet":
+            models_out.extend(member_b_service.catalog(WEB_TASK_IDS))
     models_out.extend(traditional_service.catalog(WEB_TASK_IDS))
     models_out.append({
         "id": "medsam_ft",
@@ -744,6 +747,8 @@ def _infer_medsam_native_fast(payload: dict[str, Any], device: str) -> dict[str,
 def run_segment(payload: dict[str, Any], device: str, allow_mock: bool) -> dict[str, Any]:
     if traditional_service.handles(payload.get("model"), payload.get("task")):
         result = traditional_service.infer_variant(payload)
+    elif member_b_service.handles(payload.get("model"), payload.get("task")):
+        result = member_b_service.infer_model(payload, device, activate_gpu=_activate_on_device)
     elif payload.get("model") == "medsam_ft":
         result = _infer_medsam_ft(payload, device)
     elif payload.get("task") == octa500.OCTA_TASK_ID and payload.get("model") != "mock":
@@ -769,6 +774,8 @@ def run_compare(payload: dict[str, Any], device: str, allow_mock: bool) -> dict[
     for m in models_catalog:
         mid = m["id"]
         if requested and mid not in requested:
+            continue
+        if not requested and not m.get("web_visible", True):
             continue
         tinfo = m["tasks"].get(task_id, {})
         if not tinfo.get("available"):
@@ -800,6 +807,8 @@ def run_compare(payload: dict[str, Any], device: str, allow_mock: bool) -> dict[
             }
             if traditional_service.handles(mid, task_id):
                 res = traditional_service.infer_variant(req_payload)
+            elif member_b_service.handles(mid, task_id):
+                res = member_b_service.infer_model(req_payload, device, activate_gpu=_activate_on_device)
             elif mid == "medsam_ft":
                 res = _infer_medsam_ft(req_payload, device)
             elif task_id == octa500.OCTA_TASK_ID and mid != "mock":
@@ -829,6 +838,8 @@ def get_benchmarks() -> dict[str, Any]:
     if summary_path.is_file():
         with summary_path.open(newline="", encoding="utf-8") as stream:
             for row in csv.DictReader(stream):
+                if row.get("model_id") == "swin_unet" and row.get("status") == "PENDING":
+                    continue
                 parsed = dict(row)
                 for num_key in (
                     "all_dice", "all_iou", "all_precision", "all_recall", "all_hd95",
@@ -841,6 +852,8 @@ def get_benchmarks() -> dict[str, Any]:
     rows.extend(octa500.octa_benchmark_rows())
     rows.extend(segmote_service.segmote_benchmark_rows())
     rows.extend(traditional_service.faz_benchmark_rows())
+    existing_ids = {r["experiment_id"] for r in rows}
+    rows.extend(member_b_service.benchmark_rows(existing_ids))
     registry_rows = []
     if registry_path.is_file():
         with registry_path.open(newline="", encoding="utf-8") as stream:

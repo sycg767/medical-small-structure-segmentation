@@ -2,6 +2,102 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  .benchmark-page, .comparison-page {
+    @apply mx-auto w-full min-w-0 space-y-6 px-4 py-6 sm:px-6 lg:px-8;
+    max-width: 2080px;
+  }
+  .benchmark-page > header, .comparison-page > header { padding-bottom: 4px; }
+  .benchmark-page .text-ink, .comparison-page .text-ink { color: #1e293b; }
+  .benchmark-task-card { box-shadow: 0 2px 6px rgb(15 23 42 / 3%); }
+  .benchmark-task-card:hover { box-shadow: 0 3px 10px rgb(15 23 42 / 7%); }
+  .benchmark-card-routes { @apply mt-3 grid grid-cols-3 divide-x divide-rule/70 border-t border-rule/70 pt-3; }
+  .benchmark-card-routes > span { @apply flex flex-wrap items-baseline justify-center gap-x-2 gap-y-0.5 px-1; }
+  .benchmark-switch, .studio-switch { @apply flex flex-wrap items-center gap-0.5 rounded-lg border border-rule bg-app p-0.5 text-xs; }
+  .benchmark-switch button, .studio-switch button { @apply rounded-md px-2.5 py-1.5 text-muted; min-height: 34px; }
+  .benchmark-switch button:hover, .studio-switch button:hover { @apply bg-wash text-ink; }
+  .benchmark-switch button[aria-pressed="true"], .studio-switch button[aria-pressed="true"] { @apply bg-brand-soft font-semibold text-brand; }
+  .benchmark-switch .benchmark-oracle[aria-pressed="true"] { @apply bg-amber-50 text-amber-800; }
+  .studio-switch button:disabled { @apply cursor-not-allowed opacity-40; }
+  .comparison-panel-heading { @apply flex flex-wrap items-center justify-between gap-3 border-b border-rule px-5 py-4; }
+  .comparison-presets { @apply flex flex-wrap items-center gap-3 border-b border-rule bg-field px-5 py-3; }
+  .comparison-model-groups { @apply grid grid-cols-1 gap-4 p-5 lg:grid-cols-3; }
+  .comparison-model-group { @apply min-w-0 rounded-lg border border-rule bg-field p-4; }
+  .comparison-model-options { @apply grid grid-cols-2 gap-2; }
+  .comparison-model-options[data-route="C"] { @apply grid-cols-1; }
+  .comparison-model-option { @apply flex min-w-0 items-start gap-2 rounded-md border border-rule bg-panel px-3 py-2 text-left text-sm text-muted disabled:cursor-not-allowed disabled:opacity-50; min-height: 42px; }
+  .comparison-model-option:hover:not(:disabled) { @apply border-brand-line text-ink; }
+  .comparison-model-option[aria-pressed="true"] { @apply border-brand-line bg-brand-soft font-medium text-ink; }
+  .comparison-check { @apply mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded border border-rule bg-panel; }
+  .comparison-model-option[aria-pressed="true"] .comparison-check { @apply border-brand bg-brand text-white; }
+  .comparison-gallery-heading { @apply flex flex-wrap items-center justify-between gap-3; }
+  .comparison-view-controls { @apply flex flex-wrap items-center gap-2; }
+  .comparison-notice { @apply flex items-center gap-2 rounded-lg border border-brand-line bg-brand-soft px-4 py-3 text-sm text-brand; }
+  .comparison-page .comparison-grid { gap: 12px; border: 0; background: transparent; overflow: visible; grid-auto-rows: clamp(300px, 36vh, 460px); }
+  .comparison-page .comparison-grid[data-count="2"] { grid-auto-rows: clamp(320px, 42vh, 560px); }
+  .comparison-page .image-viewport { @apply rounded-lg border border-rule; }
+  .comparison-page .viewport-hud { max-width: calc(100% - 28px); }
+  .comparison-page .viewport-hud .font-semibold { white-space: normal; line-height: 1.4; }
+  .comparison-page .viewport-hud p { @apply font-sans; white-space: normal; }
+  .comparison-metrics table { min-width: 1180px; }
+  .comparison-metrics th { white-space: nowrap; }
+  .comparison-metrics th:first-child { min-width: 250px; }
+  .comparison-metrics td { padding-block: 14px; font-size: 14px; line-height: 1.55; }
+  .comparison-metrics :is(td, th):nth-child(n+3) { text-align: right; }
+  .benchmark-detail-filters { @apply flex flex-wrap items-center justify-between gap-3 border-y border-rule bg-field px-5 py-3; }
+  .benchmark-filter-field { @apply flex flex-wrap items-center gap-2; }
+  .benchmark-detail-table { min-width: 980px; }
+  .benchmark-detail-table th { white-space: nowrap; }
+  .benchmark-detail-table tbody td { padding-block: 14px; }
+  .benchmark-detail-table td.font-mono { font-size: 14px; }
+  .benchmark-registry-scroll { max-height: 520px; border-radius: 0 0 12px 12px; }
+  .benchmark-registry thead { position: sticky; top: 0; z-index: 1; }
+  .benchmark-registry summary:hover { @apply bg-field; }
+  .benchmark-registry summary { border-radius: 12px; }
+  .benchmark-registry summary svg { transition: transform .15s; }
+  .benchmark-registry[open] summary svg { transform: rotate(180deg); }
+  .benchmark-registry .registry-collapse-label, .benchmark-registry[open] .registry-expand-label { display: none; }
+  .benchmark-registry[open] .registry-collapse-label { display: inline; }
+  .benchmark-comparison { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+  .benchmark-chart { height: 280px; margin-top: 16px; }
+  .benchmark-matrix table { min-width: 760px; }
+  .benchmark-matrix tbody td { padding-top: 10px; padding-bottom: 10px; font-size: 14px; }
+  .benchmark-matrix th { white-space: nowrap; }
+  .benchmark-page table:not(.registry-table) td { line-height: 1.55; }
+  .benchmark-page button[aria-pressed] { min-height: 32px; }
+  .benchmark-page [role="region"]:focus-visible, .comparison-page [role="region"]:focus-visible { outline: 3px solid #245fa8; outline-offset: -3px; }
+}
+@media (min-width: 1440px) {
+  .benchmark-comparison { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); align-items: stretch; }
+  .benchmark-routes { display: flex; flex-direction: column; }
+  .benchmark-page, .comparison-page { padding-block: 28px; }
+  .benchmark-routes .benchmark-chart { flex: 1 0 300px; height: 0; min-height: 300px; }
+}
+@media (max-width: 639px) {
+  .benchmark-page, .comparison-page { padding: 16px 12px; }
+  .benchmark-chart { height: 240px; }
+  .benchmark-page .benchmark-comparison > div { padding-inline: 12px; }
+  .benchmark-page .benchmark-comparison > .benchmark-matrix { padding-inline: 0; }
+  .benchmark-detail-heading, .benchmark-detail-filters { padding-inline: 12px; }
+  .benchmark-task-switch, .benchmark-filter-field { width: 100%; }
+  .benchmark-task-switch, .benchmark-route-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .benchmark-filter-field { align-items: stretch; flex-direction: column; gap: 6px; }
+  .benchmark-scope-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .benchmark-scope-switch button { padding-inline: 4px; }
+  .benchmark-registry-scroll { max-height: 65dvh; }
+  .comparison-actions, .comparison-view-controls { width: 100%; }
+  .comparison-actions > button { flex: 1; }
+  .comparison-panel-heading, .comparison-presets { padding-inline: 12px; }
+  .comparison-model-groups { padding: 12px; gap: 12px; }
+  .comparison-model-group { padding: 12px; }
+  .comparison-model-option { padding-inline: 8px; font-size: 13px; }
+  .comparison-presets .studio-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .comparison-presets .studio-switch > button:last-child { grid-column: 1 / -1; }
+  .comparison-view-controls .studio-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  .comparison-view-controls > button { width: 100%; }
+  .comparison-page .comparison-grid, .comparison-page .comparison-grid[data-count="2"] { grid-auto-rows: 320px; }
+}
+
 @layer base {
   :root { color-scheme: light; }
   body { @apply bg-app text-base text-ink antialiased; }
@@ -277,44 +373,51 @@
 /* The guided workflow keeps setup, images and result provenance in one page.
    The existing multi-view workbench remains available for detailed inspection. */
 @layer components {
-  .workflow-page { @apply mx-auto flex w-full max-w-[1680px] flex-1 flex-col gap-4 px-4 py-4 sm:px-6; }
-  .workflow-heading { @apply flex shrink-0 flex-wrap items-baseline gap-x-4 gap-y-1; }
-  .workflow-heading h1 { @apply text-xl font-semibold tracking-tight; }
-  .workflow-heading p { @apply text-sm text-muted; }
-  .workflow-setup { @apply grid shrink-0 gap-3; grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.7fr); }
-  .workflow-card { @apply flex min-w-0 flex-col gap-3 rounded-lg border border-rule bg-panel p-4; }
-  .workflow-card h2, .workflow-result-heading h2 { @apply flex items-center gap-2 text-base font-semibold; }
+  .workflow-page { @apply mx-auto flex w-full min-w-0 max-w-[2080px] flex-1 flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8; }
+  .workflow-page .text-ink { color: #1e293b; }
+  .workflow-heading { @apply flex shrink-0 flex-wrap items-center justify-between gap-4; }
+  .workflow-heading h1 { @apply text-2xl font-semibold tracking-tight text-ink sm:text-[28px]; }
+  .workflow-heading p { @apply mt-2 text-sm text-muted; }
+  .workflow-setup { @apply grid shrink-0 gap-4; grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.7fr); }
+  .workflow-card { @apply flex min-w-0 flex-col gap-4 rounded-lg border border-rule bg-panel p-5; }
+  .workflow-card h2, .workflow-result-heading h2 { @apply flex items-center gap-2 text-lg font-semibold text-ink; }
   .workflow-step { @apply inline-flex h-6 min-w-6 items-center justify-center rounded bg-brand-soft px-1 text-xs font-semibold tabular-nums text-brand; }
-  .workflow-image-summary { @apply space-y-0.5 text-sm; }
-  .workflow-model-controls { @apply grid items-end gap-3; grid-template-columns: minmax(120px, 0.8fr) minmax(180px, 1.6fr) auto; }
+  .workflow-image-summary { @apply mt-auto space-y-1 rounded-md border border-rule bg-field px-3 py-2.5 text-sm; }
+  .workflow-model-controls { @apply grid items-start gap-3; grid-template-columns: minmax(120px, 0.8fr) minmax(180px, 1.6fr) auto; }
+  .workflow-model-controls > button { margin-top: 26px; }
+  .workflow-version-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .workflow-field { @apply flex min-w-0 flex-col gap-1.5; }
   .workflow-field > span { @apply text-xs font-medium text-muted; }
   .workflow-field select { @apply h-11 w-full min-w-0 rounded-md border border-rule bg-field px-2 text-sm text-ink; }
-  .workflow-config-note { @apply flex items-center justify-between gap-2; }
+  .workflow-config-note { @apply flex flex-wrap items-center justify-between gap-2 border-t border-rule pt-3; }
   .workflow-config-note > button { @apply shrink-0; }
-  .workflow-settings { @apply shrink-0 space-y-3 rounded-lg border border-rule bg-panel p-4; }
-  .workflow-settings-grid { @apply grid grid-cols-1 gap-5 lg:grid-cols-3; }
-  .workflow-settings-grid > section { @apply min-w-0 space-y-3; }
-  .workflow-settings h3 { @apply text-sm font-semibold; }
-  .workflow-settings .single-tabs { @apply w-fit; }
+  .workflow-settings { @apply shrink-0 space-y-4 rounded-lg border border-rule bg-panel p-5; }
+  .workflow-settings-heading { @apply flex flex-wrap items-center justify-between gap-2; }
+  .workflow-settings-grid { @apply grid grid-cols-1 gap-4 lg:grid-cols-3; }
+  .workflow-settings-grid > section { @apply min-w-0 space-y-3 rounded-lg border border-rule bg-field p-4; }
+  .workflow-settings h3 { @apply text-sm font-semibold text-ink; }
+  .workflow-settings .studio-switch { @apply w-fit; }
   .workflow-settings .upload-button { @apply w-fit; }
   .workflow-notice { @apply shrink-0 rounded-md border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-800; }
-  .workflow-result { @apply flex min-w-0 flex-1 flex-col; }
-  .workflow-result-heading { @apply mb-2 flex shrink-0 flex-wrap items-center justify-between gap-2; }
-  .workflow-view-tools { @apply flex shrink-0 flex-wrap items-center gap-1 rounded-t-lg border border-b-0 border-rule bg-panel p-1.5; }
-  .workflow-view-tools + .workflow-view { @apply rounded-t-none; }
-  .workflow-view { min-height: 300px; flex: 1 0 300px; }
-  .workflow-view .single-zoom { top: auto; bottom: 12px; right: 50%; transform: translateX(50%); }
-  .workflow-view .single-zoom button { opacity: 1; }
+  .workflow-notice-error { @apply border-rose-200 bg-rose-50 text-rose-700; }
+  .workflow-result { @apply flex min-w-0 flex-1 flex-col gap-3; }
+  .workflow-result-heading { @apply flex shrink-0 flex-wrap items-center justify-between gap-3; }
+  .workflow-display-toolbar { @apply flex shrink-0 flex-wrap items-center justify-between gap-3; }
+  .workflow-zoom button { @apply flex min-w-9 items-center justify-center; }
+  .workflow-view-tools { @apply flex shrink-0 flex-wrap items-center gap-1 rounded-lg border border-rule bg-panel p-1.5; }
+  .workflow-page .workflow-view { min-height: 360px; flex: 1 0 clamp(360px, 42vh, 560px); gap: 12px; border: 0; background: transparent; }
+  .workflow-view .image-viewport { @apply rounded-lg border border-rule; }
   .workflow-view .viewport-hud { max-width: 90% !important; }
   .workflow-awaiting { @apply py-3 text-center text-sm text-muted; }
-  .workflow-result-summary { @apply mt-3 shrink-0 space-y-2 rounded-lg border border-rule bg-panel p-3; }
-  .workflow-result-meta { @apply flex flex-wrap items-center justify-between gap-x-4 gap-y-1; }
+  .workflow-result-summary { @apply shrink-0 rounded-lg border border-rule bg-panel; }
+  .workflow-summary-heading { @apply flex flex-wrap items-center justify-between gap-2 border-b border-rule px-5 py-4; }
+  .workflow-result-meta { @apply flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-3; }
   .workflow-result-summary .single-metrics { @apply m-0 rounded-none border-0 border-y; }
-  .workflow-result-summary .metric-strip { @apply py-2; }
-  .workflow-result-actions { @apply flex flex-wrap items-center justify-between gap-2; }
-  .workflow-result-actions .single-tabs { @apply flex-wrap; }
-  .workflow-result-actions .single-tabs button { @apply px-3 disabled:opacity-40; }
+  .workflow-result-summary .metric-strip { @apply py-4; }
+  .workflow-result-summary .metric-strip > div { display: block; }
+  .workflow-result-summary .metric-strip dt { font-size: 13px; }
+  .workflow-result-summary .metric-strip dd { margin-top: 4px; font-size: 24px; }
+  .workflow-result-actions { @apply flex flex-wrap items-center justify-between gap-3 px-5 py-4; }
   .workflow-export { @apply relative; }
   .workflow-export summary { @apply flex h-10 cursor-pointer list-none items-center gap-2 rounded-md border border-rule bg-field px-3 text-sm font-semibold hover:bg-wash; }
   .workflow-export > div { @apply absolute bottom-full right-0 z-30 mb-2 w-44 rounded-lg border border-rule bg-panel p-1.5 shadow-lg; }
@@ -324,18 +427,30 @@
 @media (max-width: 1000px) {
   .workflow-setup { grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.4fr); }
   .workflow-model-controls { grid-template-columns: minmax(110px, 0.8fr) minmax(0, 1.2fr); gap: 8px; }
-  .workflow-model-controls > button { grid-column: 1/-1; }
+  .workflow-model-controls > button { grid-column: 1/-1; margin-top: 0; }
 }
 @media (max-width: 740px) {
-  .workflow-page { padding: 12px; gap: 12px; }
-  .workflow-heading p { font-size: 13px; }
+  .workflow-page { padding: 16px 12px; gap: 20px; }
   .workflow-setup { grid-template-columns: 1fr; }
   .workflow-card { padding: 12px; }
-  .workflow-view { min-height: 340px; }
-  .workflow-view.has-result { min-height: 620px; }
+  .workflow-page .workflow-view { min-height: 340px; flex-basis: 340px; }
+  .workflow-page .workflow-view.has-result { min-height: 692px; }
   .workflow-config-note { flex-wrap: wrap; }
   .workflow-result-actions > div { width: 100%; }
   .workflow-result-actions > div:last-child > button { flex: 1; }
   .workflow-result-meta > span { font-size: 12px; }
-  .workflow-result-summary { padding: 10px; }
+  .workflow-image-actions > :is(button, label) { flex: 1; }
+  .workflow-settings { padding: 12px; }
+  .workflow-settings-grid > section { padding: 12px; }
+  .workflow-summary-heading, .workflow-result-meta, .workflow-result-actions { padding-inline: 12px; }
+  .workflow-display-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  .workflow-display-switch button { padding-inline: 6px; }
+  .workflow-result-summary .metric-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 16px; }
+  .workflow-result-summary .metric-strip > div { grid-column: span 2; padding-inline: 4px; }
+  .workflow-result-summary .metric-strip > div:nth-child(n+4) { grid-column: span 3; }
+  .workflow-result-summary .metric-strip > div:nth-child(4) { border-left: 0; }
+  .workflow-result-summary .metric-strip dd { font-size: 20px; }
+}
+@media (min-width: 1440px) {
+  .workflow-page:not(.presenting) { padding-block: 28px; }
 }

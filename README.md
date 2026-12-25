@@ -1,6 +1,6 @@
 # 微小结构医学图像分割系统
 
-三人共同使用 CHASE_DB1、Duke DME 和 Ultrasound，比较 Otsu、自适应阈值、U-Net、Swin-Unet 与 MedSAM。协作规范是 [v1.4 项目规范](docs/PROJECT_SPEC.md)，实验接口与指标延续 v1.3。三组现有 MedSAM 结果可在 [实验汇总](results/benchmark_summary.csv) 核查。
+三人共同覆盖 CHASE_DB1（眼底血管）、Duke DME（OCT 积液）、OCTA-500 3M FAZ（中心凹无血管区）与 Ultrasound（超声臂丛神经）四项任务，对比传统阈值（Otsu、自适应阈值及 V2 改进）、专用深度网络（U-Net、U-Net++、nnU-Net 2D、SegFormer-B2）与医学基础模型（原版 MedSAM、MedSAM + Joint-LoRA + SegMoTE）共 **10 个线上可执行模型**。协作规范见 [v1.4 项目规范](docs/PROJECT_SPEC.md)，接口与指标延续 v1.3，汇总结果可在 [实验汇总](results/benchmark_summary.csv) 核查。
 
 ## 运行
 
@@ -29,19 +29,30 @@ python scripts/verify_all.py
 
 界面采用浅色医学科研风：灰白操作区、蓝色主操作和深色影像画布，关键文字及指标针对课堂展示放大。配色约定与验证记录见 [Web 展示样式](docs/WEB_VISUAL_STYLE.md)。
 
-在已准备好所选模型、数据和权重的环境中运行。新版使用已有的 FastAPI 后端和 Node.js 构建工具，后端同时提供静态页面与推理接口。首次运行需要安装依赖，前端源码变更后需重新构建。
+在已准备好所选模型、数据和权重的环境中运行。新版使用 FastAPI 后端与 React + Vite 前端，后端同时提供静态页面与推理接口。首次克隆拉取后，按以下步骤即可完整启动全部 10 个模型（无本地数据集时也可直接上传任意单帧 PNG/JPEG/TIFF 影像实时分割）：
 
 ```bash
+# 1. 安装基础与三路线推理依赖（建议 Python 3.12 虚拟环境；GPU 用户先装对应 CUDA 版 PyTorch）
 python -m pip install fastapi==0.139.2 uvicorn==0.51.0
 python -m pip install -r requirements/traditional.txt
+python -m pip install -r requirements/medsam.txt
+python -m pip install -r requirements/member_b.txt
+
+# 2. 一键拉取并 SHA-256 校验全部 10 模型权重（官方 MedSAM + Release SegMoTE + 成员 B Git LFS），并安装 nnunetv2
+python scripts/fetch_weights.py --install-nnunet
+
+# 3. 构建前端并启动服务（有 CUDA 时将 cpu 改为 cuda:0）
 npm --prefix web/frontend ci
 npm --prefix web/frontend run build
-python -m web.backend.main --host 127.0.0.1 --port 8000 --device cpu --no-mock
+python -m web.backend.main --host 127.0.0.1 --port 8000 --device cuda:0 --no-mock
 ```
 
-打开 [本机工作站](http://127.0.0.1:8000/)。有可用 CUDA 环境时可改为 `--device cuda:0`。演示时保留 `--no-mock`，未接入的模型会显示为不可用。
+打开 [本机工作站](http://127.0.0.1:8000/)。无 GPU 环境可将 `--device cuda:0` 改为 `--device cpu`。演示时保留 `--no-mock`，可随时用 `python scripts/fetch_weights.py --verify-only` 复核本机全部权重完整性。
 
-成员 A 的 Otsu、自适应阈值、两种增强版和传统 V3 已接入眼底、Duke、超声与 FAZ；超声另提供 V3 置信度门控版本。它们在 CUDA 服务中仍明确使用 CPU，支持单图分割、模型对比与导出。FAZ 五种方法使用 `OCTA(ILM_OPL)`，已按官方 140/10/50 划分完成验证集选参及全量测试，详见 [FAZ 复跑报告](docs/MEMBER_A_FAZ_OFFICIAL_REPORT.md)。其余交付来源与验证范围见 [A 接入记录](docs/MEMBER_A_WEB_INTEGRATION.md)。
+**三大路线与 10 个线上可执行模型：**
+- **成员 A · 传统阈值（CPU）**：**Otsu** 与 **自适应阈值** 各自提供 **原版 / V2 改进版** 切换（共 4 个版本）。FAZ 复跑见 [实验报告](docs/MEMBER_A_FAZ_OFFICIAL_REPORT.md)；展示与验证见 [A 接入记录](docs/MEMBER_A_WEB_INTEGRATION.md)。
+- **成员 B · 专用深度网络**：**U-Net**（随机初始化基线）、**U-Net++**（超声深监督 + HNM + 面积过滤）、**nnU-Net 2D**（四任务均分 0.7228，FAZ 0.9800）与 **SegFormer-B2**（替代原计划 Swin-Unet），四项任务全自动无提示推理，代码路由见 [member_b_service.py](web/backend/member_b_service.py)。
+- **成员 C · 医学基础模型与微调**：**原版 MedSAM**（支持手动框选与自动生成框）及 **MedSAM + Joint-LoRA + SegMoTE**（冻结 ViT-B 底座 + 27 MiB 增量权重，四任务无外部框自动分割，详见 [联合微调报告](docs/MEDSAM_JOINT_LORA_SEGMOTE_REPORT.md)）。
 
 - **图像分割**　按“01 选择影像 → 02 配置与分割 → 03 查看与保存结果”完成演示。支持示例选择及单帧 PNG、JPEG、TIFF 上传，显示影像来源、尺寸及完整模型名称。首次加载优先选用本机可用的 MedSAM 微调版；提示方式按模型能力展示。完成后自动滚动到结果区，集中显示方法、提示来源、推理耗时、GT 状态与单图指标。支持彩色叠加、二值掩膜、提取目标、轮廓和误差分布，并可保存原图尺寸的 PNG、指标 CSV 和结果 JSON。
 - **模型对比**　在同一张图上运行已接入的模型，查看预测、真实标注和单图指标。没有真实标注时不计算质量指标。

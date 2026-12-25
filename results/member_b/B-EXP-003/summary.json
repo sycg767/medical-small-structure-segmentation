@@ -1,0 +1,110 @@
+{
+  "hd95_unit": "px",
+  "all": {
+    "n_images": 813,
+    "n_patients": 7,
+    "n_gt_positive_images": 325,
+    "n_complete_misses": 59,
+    "n_negative_false_positives": 214,
+    "empty_cases": {
+      "both_empty": 274,
+      "gt_only": 59,
+      "pred_only": 214,
+      "both_nonempty": 266
+    },
+    "metrics": {
+      "dice": {
+        "patient_macro": 0.5409595310291729,
+        "image_macro": 0.5397387294737879,
+        "n_valid_images": 813,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "patient_macro": 0.5006076593804298,
+        "image_macro": 0.5003334716972149,
+        "n_valid_images": 813,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "patient_macro": 0.35009513123399655,
+        "image_macro": 0.41191310524553393,
+        "n_valid_images": 480,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 0.5904059040590406
+      },
+      "recall": {
+        "patient_macro": 0.41363098239726886,
+        "image_macro": 0.46831795381410674,
+        "n_valid_images": 325,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 0.3997539975399754
+      },
+      "hd95": {
+        "patient_macro": 80.50100799228376,
+        "image_macro": 79.02225958447656,
+        "n_valid_images": 266,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 0.32718327183271834
+      }
+    }
+  },
+  "gt_positive": {
+    "n_images": 325,
+    "n_patients": 7,
+    "n_gt_positive_images": 325,
+    "n_complete_misses": 59,
+    "n_negative_false_positives": 0,
+    "empty_cases": {
+      "both_empty": 0,
+      "gt_only": 59,
+      "pred_only": 0,
+      "both_nonempty": 266
+    },
+    "metrics": {
+      "dice": {
+        "patient_macro": 0.4512128741830247,
+        "image_macro": 0.5071002678836602,
+        "n_valid_images": 325,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      },
+      "iou": {
+        "patient_macro": 0.36157840045968354,
+        "image_macro": 0.4085264999687252,
+        "n_valid_images": 325,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      },
+      "precision": {
+        "patient_macro": 0.6879406142194063,
+        "image_macro": 0.7433018440520913,
+        "n_valid_images": 266,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 0.8184615384615385
+      },
+      "recall": {
+        "patient_macro": 0.41363098239726886,
+        "image_macro": 0.46831795381410674,
+        "n_valid_images": 325,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 1.0
+      },
+      "hd95": {
+        "patient_macro": 80.50100799228376,
+        "image_macro": 79.02225958447656,
+        "n_valid_images": 266,
+        "n_valid_patients": 7,
+        "valid_image_fraction": 0.8184615384615385
+      }
+    }
+  },
+  "task_id": "ultrasound",
+  "model_id": "unet",
+  "split": "test",
+  "prompt_mode": "none",
+  "scope": "full split",
+  "dataset_version": "ultrasound_v1",
+  "splits_sha256": "c3c5f051950cb0f7c4460a3497f6314b7c38d1cb158675cefabb78b25da25298"
+}
