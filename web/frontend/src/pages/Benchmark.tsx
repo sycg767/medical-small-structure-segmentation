@@ -11,6 +11,7 @@ import {
   YAxis,
 } from "recharts";
 import { Badge, Panel } from "@/components/ui/primitives";
+import { MedSAMAblationSection } from "@/components/benchmark/MedSAMAblationSection";
 import { fmtMetric } from "@/lib/utils";
 import { ORACLE_LABEL, promptProtocolLabel } from "@/lib/promptProtocol";
 import {
@@ -653,6 +654,9 @@ export function Benchmark() {
           </p>
         </Panel>
       </section>
+
+      {/* Zone 2.5: Paper-Style (Booktabs) MedSAM Ablation & Cross-Dataset Generalization */}
+      <MedSAMAblationSection data={benchmarks?.medsam_ablation} />
 
       {/* Zone 3: Focused Single-Task Five-Metric Leaderboard */}
       <Panel className="benchmark-detail overflow-hidden">

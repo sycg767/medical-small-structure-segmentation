@@ -170,16 +170,20 @@ class MedSAMSegMoTE(nn.Module):
         encoder_lora_rank: int = 8,
         encoder_lora_alpha: int = 16,
         interm_block_idx: int = 2,
+        use_ppt: bool = True,
         use_early_vit: bool = True,
         use_mote: bool = True,
+        use_segmote_head: bool = True,
     ) -> None:
         super().__init__()
         self.sam = sam
         self.num_experts = num_experts
         self.ppt_tokens = ppt_tokens
         self.interm_block_idx = interm_block_idx
+        self.use_ppt = use_ppt
         self.use_early_vit = use_early_vit
         self.use_mote = use_mote
+        self.use_segmote_head = use_segmote_head
 
         transformer_dim = int(sam.mask_decoder.transformer_dim)
         vit_dim = int(sam.image_encoder.blocks[0].norm1.normalized_shape[0])
@@ -244,6 +248,21 @@ class MedSAMSegMoTE(nn.Module):
             for _ in range(num_experts)
         ])
 
+        # Freeze inactive ablation modules so parameter_counts() reflects true active trainable params
+        if not self.use_ppt:
+            self.ppt.requires_grad_(False)
+        if not self.use_early_vit:
+            self.compress_vit_feat.requires_grad_(False)
+        if not self.use_mote:
+            self.mote_layers.requires_grad_(False)
+        if not self.use_segmote_head:
+            self.expert_tokens.requires_grad_(False)
+            self.mote_layers.requires_grad_(False)
+            self.compress_vit_feat.requires_grad_(False)
+            self.expert_embedding_encoder.requires_grad_(False)
+            self.expert_feature_fusion.requires_grad_(False)
+            self.expert_output_mlps.requires_grad_(False)
+
     def _capture_interm(self, _module: nn.Module, _inp: tuple[Tensor, ...], out: Tensor) -> None:
         self._interm_feat = out
 
@@ -272,22 +291,54 @@ class MedSAMSegMoTE(nn.Module):
         if interm is None:
             raise RuntimeError("Failed to capture intermediate ViT features")
 
-        # PPT: generate feature-conditioned sparse prompt tokens
-        ppt_sparse = self.ppt(image_embeddings)  # (B, P, 256)
+        # PPT: generate feature-conditioned sparse prompt tokens (or omit when use_ppt=False)
         _, dense_prompt = self.sam.prompt_encoder(points=None, boxes=None, masks=None)
         dense_prompt = dense_prompt.expand(b, -1, -1, -1)
 
         md = self.sam.mask_decoder
         n_base = 1 + md.num_mask_tokens  # iou_token + 4 mask_tokens = 5
         base_tokens = torch.cat([md.iou_token.weight, md.mask_tokens.weight], dim=0)
-        exp_tokens = self.expert_tokens.weight
-        output_tokens = torch.cat([base_tokens, exp_tokens], dim=0).unsqueeze(0).expand(b, -1, -1)
-        tokens = torch.cat([output_tokens, ppt_sparse], dim=1)  # (B, n_base + E + P, 256)
 
         # Prepare spatial image embeddings & positional encodings
         src = image_embeddings + dense_prompt
         pos_src = self.sam.prompt_encoder.get_dense_pe().expand(b, -1, -1, -1)
         bsz, c, h, w = src.shape
+
+        # Pure MedSAM Mask Decoder path (without SegMoTE expert tokens/head; optional PPT)
+        if not self.use_segmote_head:
+            tokens = base_tokens.unsqueeze(0).expand(b, -1, -1)
+            if self.use_ppt:
+                ppt_sparse = self.ppt(image_embeddings)  # (B, P, 256)
+                tokens = torch.cat([tokens, ppt_sparse], dim=1)
+            hs, src_out = md.transformer(src, pos_src, tokens)
+            src_2d = src_out.transpose(1, 2).view(bsz, c, h, w)
+            upscaled = md.output_upscaling(src_2d)  # (B, 32, 256, 256)
+            mask_token_0 = hs[:, 1, :]
+            base_hyper = md.output_hypernetworks_mlps[0](mask_token_0).unsqueeze(1)
+            ub, uc, uh, uw = upscaled.shape
+            low_res_logits = (base_hyper @ upscaled.view(ub, uc, uh * uw)).view(ub, 1, uh, uw)
+            logits = F.interpolate(low_res_logits.float(), size=target_size, mode="bilinear", align_corners=False)
+            uniform_probs = torch.full(
+                (bsz, self.num_experts),
+                1.0 / self.num_experts,
+                device=images_u8_or_f32.device,
+                dtype=torch.float32,
+            )
+            return {
+                "logits": logits,
+                "low_res_logits": low_res_logits,
+                "balance_loss": torch.zeros((), device=images_u8_or_f32.device, dtype=torch.float32),
+                "router_probs": uniform_probs,
+                "moe_idx": uniform_probs.argmax(dim=-1),
+            }
+
+        exp_tokens = self.expert_tokens.weight
+        output_tokens = torch.cat([base_tokens, exp_tokens], dim=0).unsqueeze(0).expand(b, -1, -1)
+        if self.use_ppt:
+            ppt_sparse = self.ppt(image_embeddings)  # (B, P, 256)
+            tokens = torch.cat([output_tokens, ppt_sparse], dim=1)  # (B, n_base + E + P, 256)
+        else:
+            tokens = output_tokens  # (B, n_base + E, 256)
 
         # Run SAM TwoWayTransformer with MoTE routing injected on expert tokens
         transformer = md.transformer

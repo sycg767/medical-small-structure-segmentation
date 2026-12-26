@@ -14,7 +14,8 @@ TEXT_SUFFIXES = {".py", ".sh", ".json", ".txt", ".md", ".html", ".js", ".ts", ".
 PUBLIC_RESULTS = {
     "summary.json", "config.json", "run_meta.json", "README.md",
     "experiment_registry.csv", "benchmark_summary.csv",
-    "ablation_summary.json", "overall_summary.json", "test_summary.json", "drive_zero_shot_summary.json",
+    "ablation_summary.json", "full_ablation_summary.json", "extended_ablation_summary.json",
+    "overall_summary.json", "test_summary.json", "drive_zero_shot_summary.json",
 }
 PUBLIC_RELEASES = {"dataset_meta.json", "dataset_files.sha256", "splits.csv", "excluded_samples.csv", "index.json"}
 PRIVATE_NAMES = {"kaggle.json", ".netrc", ".npmrc", "credentials.json", "credentials", "secret", "secrets", "token.json"}

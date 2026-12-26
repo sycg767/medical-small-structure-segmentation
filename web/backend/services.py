@@ -865,4 +865,5 @@ def get_benchmarks() -> dict[str, Any]:
         "pending": len(rows) - passed,
         "rows": rows,
         "registry": registry_rows,
+        "medsam_ablation": segmote_service.medsam_ablation_payload(),
     }

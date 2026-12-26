@@ -52,7 +52,7 @@ python -m web.backend.main --host 127.0.0.1 --port 8000 --device cuda:0 --no-moc
 **三大路线与 10 个线上可执行模型：**
 - **成员 A · 传统阈值（CPU）**：**Otsu** 与 **自适应阈值** 各自提供 **原版 / V2 改进版** 切换（共 4 个版本）。FAZ 复跑见 [实验报告](docs/MEMBER_A_FAZ_OFFICIAL_REPORT.md)；展示与验证见 [A 接入记录](docs/MEMBER_A_WEB_INTEGRATION.md)。
 - **成员 B · 专用深度网络**：**U-Net**（随机初始化基线）、**U-Net++**（超声深监督 + HNM + 面积过滤）、**nnU-Net 2D**（四任务均分 0.7228，FAZ 0.9800）与 **SegFormer-B2**（替代原计划 Swin-Unet），四项任务全自动无提示推理，代码路由见 [member_b_service.py](web/backend/member_b_service.py)。
-- **成员 C · 医学基础模型与微调**：**原版 MedSAM**（支持手动框选与自动生成框）及 **MedSAM + Joint-LoRA + SegMoTE**（冻结 ViT-B 底座 + 27 MiB 增量权重，四任务无外部框自动分割，详见 [联合微调报告](docs/MEDSAM_JOINT_LORA_SEGMOTE_REPORT.md)）。
+- **成员 C · 医学基础模型与微调**：**原版 MedSAM**（支持手动框选与自动生成框）及 **MedSAM + Joint-LoRA + SegMoTE**（冻结 ViT-B 底座 + 27 MiB 增量权重，四任务无外部框自动分割，详见 [联合微调与完整消融报告](docs/MEDSAM_JOINT_LORA_SEGMOTE_REPORT.md) 与 [四模态统一 MoTE 报告](docs/MEDSAM_SEGMOTE_UNIFIED_REPORT.md)；完整论文三线表消融与跨中心 DRIVE 零样本泛化已集成至 Web「实验分析」页）。
 
 - **图像分割**　按“01 选择影像 → 02 配置与分割 → 03 查看与保存结果”完成演示。支持示例选择及单帧 PNG、JPEG、TIFF 上传，显示影像来源、尺寸及完整模型名称。首次加载优先选用本机可用的 MedSAM 微调版；提示方式按模型能力展示。完成后自动滚动到结果区，集中显示方法、提示来源、推理耗时、GT 状态与单图指标。支持彩色叠加、二值掩膜、提取目标、轮廓和误差分布，并可保存原图尺寸的 PNG、指标 CSV 和结果 JSON。
 - **模型对比**　在同一张图上运行已接入的模型，查看预测、真实标注和单图指标。没有真实标注时不计算质量指标。
@@ -68,9 +68,9 @@ python -m web.backend.main --host 127.0.0.1 --port 8000 --device cuda:0 --no-moc
 
 ## 验收入口
 
-- [协作流程与任务进度](docs/COLLABORATION_GUIDE.md)
+- [协作流程与任务进度](docs/COLLABORATION_GUIDE.md) · [答辩方案与讲稿](docs/DEFENSE_SCRIPT.md)（[PPT 方案](docs/PPT_DEFENSE_PLAN.md)）
 - [接口](docs/INTERFACE_SPEC.md) · [指标](docs/EVALUATION_PROTOCOL.md) · [实验协议](docs/EXPERIMENT_PROTOCOL.md)
-- [15 组实验登记](results/experiment_registry.csv) · [自动生成的结果总表](results/benchmark_summary.csv)
+- [15 组实验登记](results/experiment_registry.csv) · [自动生成的结果总表](results/benchmark_summary.csv) · [MedSAM 全套消融报告](docs/MEDSAM_JOINT_LORA_SEGMOTE_REPORT.md) · [多模态 MoTE 消融报告](docs/MEDSAM_SEGMOTE_UNIFIED_REPORT.md)
 - [重构前审计](reports/project_audit/INITIAL_PROJECT_AUDIT.md) · [本次初始化验收](reports/project_audit/REPOSITORY_INITIALIZATION_REPORT.md)
 
 医学图像、真实标注、预测文件、权重和本机凭据存放于 Git 忽略目录。仓库同步代码、经过审计的匿名冻结清单、校验值及可分享的汇总证据。数据和代码出处见 [数据协议](docs/DATASET_PROTOCOL.md) 和各模型配置。
